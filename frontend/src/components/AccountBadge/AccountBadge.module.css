@@ -1,0 +1,14 @@
+.badge {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 28px;
+  height: 28px;
+  color: var(--sub);
+  border-radius: var(--radius-pill);
+}
+
+.badge[data-mark='Funded'] { color: var(--brand); }
+.badge[data-mark='Passed'] { background: var(--tint-green-bg); color: var(--green); }
+.badge[data-mark='Blown'] { background: var(--tint-red-bg); color: var(--red); }
+.badge[data-mark='Closed'] { background: var(--tint-neutral-bg); }

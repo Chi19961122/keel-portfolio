@@ -1,0 +1,387 @@
+.review {
+  min-width: 0;
+  container-type: inline-size;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--line);
+}
+
+.header,
+.summary,
+.extremes,
+.empty,
+.dates {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.header {
+  justify-content: space-between;
+}
+
+.weekNav {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  gap: 6px;
+  width: min(100%, 386px);
+}
+:global(html[lang='en']) .weekNav { width: min(100%, 458px); }
+
+.dates {
+  margin: 0;
+  font-weight: 500;
+  justify-content: center;
+  gap: 3px 10px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.dates time { white-space: nowrap; }
+.dates > span { text-align: center; text-wrap: balance; }
+
+.dates strong {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 18px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.empty {
+  justify-content: center;
+  padding: 20px 0 8px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.days {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: clamp(3px, .5cqi, 8px);
+  padding-block: 16px 4px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.day {
+  min-width: 0;
+  min-height: 80px;
+  border-radius: var(--radius-input);
+  color: var(--sub);
+  padding: 10px 0;
+  display: grid;
+  grid-template-rows: auto auto minmax(22px, 1fr);
+  align-items: center;
+  justify-items: center;
+  gap: 5px;
+  transition: background-color var(--dur-fast), transform var(--dur-fast) var(--ease);
+}
+.day[aria-current='date'] { background: var(--wash); }
+.day[aria-current='date'] b { color: var(--warm); }
+/* 週內七根摺線共用一條零軸，長度按絕對金額等比例。 */
+.crease { width: 100%; height: clamp(84px, 12svh, 146px); display: block; position: relative; }
+.crease::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--line-strong);
+}
+.crease i {
+  width: clamp(24px, 4.5cqi, 64px);
+  height: 50%;
+  position: absolute;
+  left: 50%;
+  bottom: 50%;
+  translate: -50%;
+  transform-origin: center bottom;
+}
+.crease i[data-side='-1'] { transform: scaleY(-1); }
+.crease i[data-side='0'] { height: 3px; translate: -50% 50%; background: currentColor; }
+.day:is(:hover, :focus-visible) { background: var(--wash); }
+.day:is(:hover, :focus-visible) .crease i { filter: drop-shadow(0 2px 3px var(--paper-shade)); }
+.day[data-tone='green'] { color: var(--green); }
+.day[data-tone='red'] { color: var(--red); }
+.day[data-tone='ink'] { color: var(--ink); }
+.day time { display: flex; align-items: baseline; gap: 6px; font-size: 12px; color: var(--sub); }
+.day b { font-size: 16px; font-weight: 500; }
+.day[data-tone] b { color: var(--ink); }
+.day data { font-size: clamp(12px, 1.3cqi, 16px); font-weight: 500; overflow-wrap: anywhere; max-width: 100%; }
+.sign { display: none; }
+@container (max-width: 630px) {
+  .day { display: flex; flex-direction: column; gap: 2px; min-height: 68px; padding-block: 6px; }
+  .day time { flex-direction: column; align-items: center; gap: 2px; font-size: 12px; }
+  .crease { height: 76px; }
+  .day data { display: none; }
+  .sign { display: block; min-height: clamp(14px, 4.36cqi, 18.2px); font: 510 clamp(11px, 3.35cqi, 14px)/1.3 var(--font-figure); letter-spacing: -.04em; }
+  .sign[data-long] { font-size: clamp(10px, 2.88cqi, 13px); }
+}
+@container (max-width: 340px) {
+  .day { min-width: 0; }
+  .sign { letter-spacing: -.065em; }
+  .sign[data-long] { font-size: 10px; font-variant-numeric: proportional-nums; }
+}
+
+.metrics {
+  --net-size: 25px;
+  min-height: 92px;
+  margin: 6px 0 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 14px 0;
+  gap: 12px;
+}
+
+.metrics dt {
+  min-height: 18px;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.metrics dd {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin: 5px 0 0;
+  overflow-wrap: anywhere;
+}
+
+.metrics > div:nth-child(2) { container-type: inline-size; }
+.metrics data {
+  font-size: min(var(--net-size), 183cqi / max(1, var(--length) - 1));
+  white-space: nowrap;
+  font-weight: 445;
+}
+.review > .summary { min-height: 44px; }
+
+/* 週損益與七天明細相鄰，按日選取時仍依序走過七天。空週保留整列。 */
+@media (min-width: 1081px) {
+  .review {
+    display: grid;
+    grid-template-columns: minmax(190px, 1fr) minmax(0, 3fr);
+    gap: 16px 4%;
+  }
+  .review > :is(.header, .summary, .behavior, .empty) { grid-column: 1 / -1; }
+  .review .days {
+    grid-area: 2 / 2;
+    padding: 0;
+    align-items: center;
+  }
+  .metrics {
+    grid-area: 2 / 1;
+    --net-size: clamp(38px, 4.5vw, 72px);
+    grid-template-columns: auto minmax(0, 1fr);
+    margin: 0;
+    padding: 0;
+    gap: 12px 22px;
+  }
+  .metrics > :has(data) { grid-area: 1 / 1 / 2 / -1; }
+  .metrics > :not(:has(data)) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 7px;
+  }
+  .metrics dd { margin: 0; font-size: 19px; }
+  .metrics { align-content: center; }
+  .metrics >:has(data) dd { color: var(--ink); }
+  .metrics data { font-family: var(--font-figure); font-weight: 385; line-height: 1.11; --minor-scale: .64em; }
+}
+
+.metrics .flat {
+  color: var(--sub);
+  font: 12px var(--font-ui);
+}
+
+.summary,
+.none,
+.columns .header {
+  font-size: 12.5px;
+  color: var(--sub);
+}
+
+.extremes {
+  margin-right: auto;
+  gap: 6px 12px;
+}
+
+.trade {
+  display: inline-grid;
+  grid-template-columns: auto minmax(0, auto) minmax(0, 1fr) auto;
+  min-height: 44px;
+  gap: 8px;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-input);
+  font: 500 14px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  color: var(--ink);
+}
+.trade strong { font: 500 13px var(--font-mono); }
+.trade svg { color: var(--brand); }
+.trade data { text-align: right; }
+.trade:hover { background: var(--pill); }
+.trade:active { box-shadow: inset 0 0 0 1px var(--brand); }
+
+.positive { color: var(--green); }
+.negative { color: var(--red); }
+
+.manualCopy {
+  flex-basis: 100%;
+}
+
+.manualCopy textarea {
+  margin-top: 8px;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--pill);
+  color: var(--ink);
+  padding: 12px;
+  font: 13px/1.5 var(--font-mono);
+  resize: vertical;
+}
+
+.behavior {
+  margin-top: 12px;
+}
+
+.behavior > .header {
+  min-height: 44px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+
+.progress {
+  justify-self: start;
+  min-width: 0;
+  min-height: 44px;
+  max-width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  border-radius: var(--radius-input);
+  padding: 7px 13px;
+  font: 500 13px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  background: var(--pill);
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
+}
+
+.progress svg { color: var(--brand); flex: none; }
+.progress strong { font-size: 15px; }
+.progress time {
+  font-family: var(--font-mono);
+  color: var(--sub);
+  padding-left: 10px;
+  border-left: 1px solid var(--line-strong);
+}
+.progress[data-complete] svg:first-child { color: var(--green); }
+.progress[aria-busy="true"] { cursor: wait; color: var(--sub); }
+.progress:not([aria-disabled]):hover { box-shadow: inset 0 0 0 1px var(--brand); }
+
+
+.none {
+  margin: 10px 0 0;
+  line-height: 1.5;
+}
+
+.columns {
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.columns h4 {
+  font-size: 13px;
+  margin: 0;
+  color: var(--ink);
+}
+
+.samples {
+  margin-top: 6px;
+  width: 100%;
+  font-size: 12.5px;
+  border-collapse: collapse;
+  text-align: right;
+}
+
+.samples th,
+.samples td {
+  padding-block: 8px;
+  font-weight: 500;
+  border-top: 1px solid var(--line);
+}
+
+.samples td {
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  padding-left: 8px;
+  overflow-wrap: anywhere;
+}
+
+.samples thead {
+  color: var(--sub);
+  font-size: 11.5px;
+}
+
+.samples th:first-child {
+  text-align: left;
+  overflow-wrap: anywhere;
+  max-width: 11em;
+}
+
+.samples .small { color: var(--sub); }
+
+.sampleNote {
+  grid-column: 1 / -1;
+  font-size: 11.5px;
+  color: var(--sub);
+  margin-top: -12px;
+}
+
+.bar {
+  position: absolute;
+  bottom: 3px;
+  right: 0;
+  height: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .metrics { --net-size: clamp(18px, 6.6vw, 27px); grid-template-columns: 1fr 1.7fr 1fr; gap: 8px; }
+  .metrics dd { font-size: 17px; }
+  .metrics > div:nth-child(2) { text-align: center; }
+  .metrics > div:nth-child(2) dt { justify-content: center; }
+  .metrics > div:last-child { text-align: right; }
+  .metrics > div:last-child dt { justify-content: end; }
+  .dates strong { font-size: 13px; }
+  .review > .header { flex-wrap: nowrap; gap: 6px; }
+  .progress { padding-inline: 8px; gap: 5px; font-size: 12px; }
+  .progress strong { font-size: 13px; }
+  .progress > span { max-width: 10ch; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .review .weekNav { width: 100%; gap: 4px; }
+  .dates { flex-direction: column; font-size: clamp(10px, 3.2vw, 12px); }
+  .review > .summary { min-height: 94px; gap: 6px; }
+  .empty { padding-top: 12px; }
+  .extremes { flex: 1 1 184px; min-width: 0; }
+  .trade { width: 100%; padding-inline: 9px; gap: 6px; }
+}
+
+@container (max-width: 354px) {
+  .progress time { display: none; }
+}

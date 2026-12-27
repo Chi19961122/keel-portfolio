@@ -1,0 +1,641 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* 圖示加數字與零筆文字共用行高，避免切換字型時推動下方篩選列。 */
+.tradeCount {
+  display: flex;
+  line-height: 1.4;
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 22px);
+  flex: 0 0 340px;
+  margin-inline: 0 clamp(8px, 2.9vw, 52px);
+  min-width: 180px;
+  max-width: 28%;
+}
+.outcomes button {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-height: 54px;
+  min-width: 0;
+  font: 500 18px/1.1 var(--font-figure);
+  letter-spacing: -.035em;
+  color: var(--ink);
+  text-align: start;
+  padding: 1px 4px;
+  border-radius: 5px;
+}
+.outcomes b { font-size: 12px; margin-right: .6em; font-weight: 500; color: var(--sub); }
+.outcomes button > span:first-child { overflow-wrap: anywhere; }
+.outcomes button:disabled { color: var(--sub); }
+.outcomes button[aria-pressed=true], .outcomes button[aria-pressed=true] b { color: var(--warm); font-weight: 600; }
+.outcomes button:hover:not(:disabled) { background-color: var(--wash); }
+@media (max-width: 1060px) {
+  .outcomes {
+    flex: none;
+    max-width: 100%;
+    width: 100%;
+    gap: 6vw;
+    margin: 0;
+  }
+  .outcomes button {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 2px;
+    gap: 10px;
+  }
+}
+@media (max-width: 640px) {
+  .outcomes { gap: clamp(10px, 3.75vw, 19px); margin-block: -6px; }
+  .outcomes button { font-size: 16px; gap: 6px; }
+  .outcomes b { margin-right: .42em; }
+  .outcomes button > span:first-child { line-height: 1.25; }
+}
+
+.filterPanel:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+  padding-block: 12px 0;
+  border-top: 1px solid var(--line);
+  gap: 6px;
+}
+
+.filters, .dateRow {
+  display: flex;
+  align-items: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+
+/* 商品/標籤搜尋框 */
+.notice, .error { font-size: 14px; color: var(--green); overflow-wrap: anywhere; }
+.error { color: var(--red); }
+.imports { display: flex; align-items: center; gap: 6px; }
+.imports button[data-tone='soft']:not(:hover) { background: transparent; }
+
+.searchTools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  width: 394px;
+  max-width: 100%;
+}
+
+.searchTools > div:not([data-filter-field], .imports) { flex: 1 1 228px; }
+.reset { display: flex; flex: none; width: 44px; min-height: 44px; margin-left: auto; }
+.statusRow {
+  display: flex;
+  align-items: center;
+  gap: 6px 18px;
+  min-height: 44px;
+  margin-block: -10px;
+}
+.statusRow > [role='note'] { flex: none; }
+.statusRow > .keywordHint { margin-left: auto; }
+
+.keywordHint {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+/* 可排序表頭 */
+.sortable {
+  cursor: pointer;
+  user-select: none;
+}
+
+.sortable button {
+  font: inherit;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 3px;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0;
+  white-space: nowrap;
+}
+
+.num.sortable button { justify-content: flex-end; }
+.sortable button span { font-size: 10px; width: 1em; }
+@media (pointer: coarse) {
+  .sortable button { min-height: 44px; min-width: 44px; }
+}
+
+.sortable:hover {
+  color: var(--ink);
+}
+
+.tagPills, .tagGroup {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.tagGroup + .tagGroup::before {
+  content: '';
+  width: 1px;
+  height: 16px;
+  background: var(--line);
+}
+
+/* 已套用的條件保留底色，其他標籤以文字排列。 */
+.tagPill {
+  min-height: 39px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  padding: 6px 12px;
+  border-radius: var(--radius-input);
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.tagPill:hover {
+  color: var(--ink);
+  background: var(--pill);
+}
+
+.tagPill[aria-pressed='true'] {
+  background: rgb(var(--brand-rgb) / 0.1);
+  color: var(--brand);
+}
+
+/* 篩選結果小計（桌面） */
+.summary {
+  --total-size: clamp(32px, 3.7vw, 58px);
+  display: grid;
+  flex: 0 0 clamp(242px, 23.5vw, 368px);
+  grid-template-columns: minmax(0, 1fr) clamp(70px, 6.4vw, 98px);
+  align-items: end;
+  gap: clamp(14px, 1.45vw, 24px);
+  margin-inline-end: clamp(12px, 1.8vw, 30px);
+  font-variant-numeric: tabular-nums;
+}
+
+.summaryItem {
+  display: grid;
+  min-width: 0;
+  grid-template-columns: 100%;
+  justify-items: end;
+  gap: 3px;
+  text-align: right;
+  color: var(--sub);
+  font-size: 12px;
+  container-type: inline-size;
+}
+.summaryItem strong {
+  font: 420 min(var(--total-size), 186cqi / max(1, var(--length, 1) - 1))/1.04 var(--font-figure);
+  color: var(--ink);
+  letter-spacing: -.02em;
+  white-space: nowrap;
+}
+.summaryItem:first-child strong {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--total-size) * 1.04);
+}
+.summaryItem + .summaryItem strong { font-size: min(30cqi, 26px); letter-spacing: -.04em; }
+
+.tableCard, .cardResults {
+  scroll-margin-block-start: 14px;
+}
+
+@media (min-width: 901px) {
+  .tableCard, .cardResults { scroll-margin-block-start: 95px; }
+}
+
+.tableCard {
+  overflow: auto;
+}
+
+@media (max-width: 900px) {
+  .searchTools {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+.cardSort {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--sub);
+  font-size: 12.5px;
+}
+
+.cardSort > div { flex: 1; max-width: 268px; }
+
+@media (max-width: 1060px) {
+  .cardList {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 308px), 1fr));
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .swipeCard {
+    position: relative;
+    border-radius: 14px;
+    overflow: clip;
+    overflow-wrap: anywhere;
+  }
+
+  .swipeActions {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    justify-content: flex-end;
+    border-radius: 14px;
+    overflow: hidden;
+  }
+
+  .swipeAction {
+    width: 68px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    color: var(--brand-fill-ink);
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .swipeEdit {
+    color: var(--brand-fill-ink);
+    background: var(--brand-fill);
+  }
+
+  .swipeDelete {
+    color: var(--card);
+    background: var(--red);
+  }
+
+  .swipeFace {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+    text-align: left;
+    background: var(--card);
+    border-radius: 14px;
+    padding: 12px 14px 2px;
+    cursor: pointer;
+    touch-action: pan-y pinch-zoom;
+    -webkit-tap-highlight-color: transparent;
+    transition: transform 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .swipeFace:active:not(:has(button:active)) { background: var(--pill); }
+  .swiped { user-select: none; transform: translateX(-136px); }
+  .swiped .cardActions, .swiped .tagChip { visibility: hidden; }
+
+  .cardTop {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px 9px;
+  }
+
+  .cardBadge {
+    width: 33px;
+    height: 33px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+  }
+  .cardSym {
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cardDate {
+    font: 12px var(--font-ui);
+    color: var(--sub);
+  }
+
+  .cardAccount {
+    margin-top: 2px;
+    font-size: 12px;
+    color: var(--sub);
+  }
+
+  .cardRight {
+    margin-left: auto;
+    text-align: right;
+    max-width: 100%;
+  }
+
+  .cardPnl {
+    font-size: 18px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cardR {
+    font-size: 12px;
+    color: var(--sub);
+    margin-top: 2px;
+  }
+
+  .cardMeta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin: 8px 0;
+    font-size: 12px;
+    color: var(--sub);
+  }
+
+  .cardFlow { margin-right: auto; }
+
+  .cardBottom {
+    margin-top: auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+  }
+  .cardMeta { flex: 1 1 155px; min-width: 0; }
+  .cardActions { margin-left: auto; }
+}
+
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.dateCol { width: 8.7%; }
+.accountCol { width: 14%; }
+.symbolCol { width: 7.4%; }
+.sideCol { width: 5.5%; }
+.priceCol { width: 9.9%; }
+.qtyCol { width: 5.8%; }
+.moneyCol { width: 11.8%; }
+.rCol { width: 7.5%; }
+.actionsCol { width: 126px; }
+
+.table thead th {
+  text-align: left;
+  padding: 2px 10px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sub);
+  border-bottom: 1px solid var(--line);
+}
+
+.num {
+  text-align: right !important;
+}
+
+.row {
+  cursor: pointer;
+  /* 表格列 hover 底色過渡（Motion G） */
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.row[data-located], .swipeFace[data-located] {
+  background-color: color-mix(in srgb, var(--sun) 8%, var(--bg));
+  box-shadow: inset 3px 0 var(--sun);
+}
+
+.row:hover {
+  background: var(--pill);
+}
+
+.table tbody td {
+  padding: 8px 10px;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--ink);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* 商品、損益是掃讀重點。價格、口數和 R 值對齊右側，保留分位。 */
+.table tbody .mono {
+  text-align: right;
+  overflow-wrap: anywhere;
+  color: var(--sub);
+  font-size: 14px;
+}
+
+.table tbody .booked { font-size: 16px; font-weight: 500; letter-spacing: -.02em; }
+.table tbody .tradeDate { color: var(--sub); }
+.table tbody .sym { overflow-wrap: anywhere; }
+
+.sym { font-size: 16px; font-weight: 600; letter-spacing: -.02em; }
+
+/* 帳戶欄（#22，可稽核每筆記在哪個帳戶）：非數值文字，不用 mono，用 --sub 降低視覺權重
+   （這欄是稽核用的背景資訊，不是主要判讀依據，不該跟 P&L／R 值搶視覺份量）。 */
+.table tbody .account {
+  max-width: 200px;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* C1 LONG/SHORT 徽章：tint 底色無框（11px 與 Dashboard 徽章同步，字級下緣統一抬升） */
+.badge {
+  display: inline-grid;
+  place-items: center;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+}
+
+.tags {
+  display: flex;
+  max-width: 190px;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.tagChip {
+  display: inline-grid;
+  place-items: center;
+  min-height: 38px;
+  min-width: 38px;
+  max-width: 100%;
+  padding: 0;
+  border-radius: var(--radius-input);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--sub);
+}
+
+.tagChip > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  max-width: 100%;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  padding: 4px 8px;
+  border-radius: inherit;
+  background: rgb(var(--brand-rgb) / 0.06);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.tagChip svg { flex-shrink: 0; }
+.tagChip:hover > span { box-shadow: inset 0 0 0 1px var(--brand); }
+.tagChip[aria-pressed="true"] > span {
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+}
+
+@media (pointer: coarse) {
+  .tagChip { min-width: 44px; min-height: 44px; }
+}
+
+@media (min-width: 1061px) and (max-width: 1260px) {
+  .table thead th, .table tbody td { padding-inline: 6px; }
+  .table { font-size: 12.5px; }
+  .table tbody .mono { font-size: 13px; }
+  .table tbody .booked { font-size: 14px; }
+  .actionsCol { width: 118px; }
+  .dateCol { width: 8%; }
+  .symbolCol { width: 6.8%; }
+  .qtyCol { width: 5.4%; }
+  .priceCol { width: 9.2%; }
+  .moneyCol { width: 11.3%; }
+  .table tbody .account { max-width: 132px; }
+}
+
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.showing {
+  font-size: 12.5px;
+  color: var(--sub);
+  font-family: var(--font-figure);
+}
+
+.perPage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pager {
+  width: min(100%, 320px);
+  margin-inline-start: auto;
+}
+
+@media (min-width: 641px) and (max-width: 710px) {
+  .page .heading { gap: 7px; }
+  .page .heading h1 { font-size: 23px; }
+  .summary { flex-basis: 220px; }
+}
+
+/* ── 手機（≤640px）Trade Log 工具列與篩選：橫向捲動列，對齊桌面功能密度 ──
+   放檔尾唯一區塊、其後無同權重規則，避免媒體查詢被後段反蓋。 */
+@media (max-width: 640px) {
+  .page { gap: 12px; }
+  .page .heading { gap: 7px; }
+  .page .heading:lang(en) h1 { font-size: clamp(19px, 5vw, 24px); }
+
+  /* 事件與來源排在多空旁，策略獨立一列，長清單可橫向捲動。 */
+  .filters { gap: 5px; }
+  .tagPills { display: contents; }
+  .tagGroup:not(.strategyGroup) { gap: 2px; }
+  .tagGroup:not(.strategyGroup) .tagPill { padding-inline: 6px; gap: 4px; }
+  .tagGroup + .strategyGroup::before { display: none; }
+  .strategyGroup {
+    width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 5px;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .strategyGroup::-webkit-scrollbar {
+    display: none;
+  }
+  .tagPill {
+    flex-shrink: 0;
+    padding: 8px;
+    max-width: calc(100vw - 60px);
+  }
+
+  .summary {
+    --total-size: clamp(18px, 5.75vw, 26px);
+    flex-basis: 43%;
+    grid-template-columns: 100%;
+    gap: 3px;
+    margin: 0;
+  }
+  .summaryItem { display: flex; align-items: center; gap: 5px; font-size: 11px; justify-content: flex-end; }
+  :global(html[lang='en']) .summaryItem:first-child { min-height: 28px; }
+  .summaryItem strong { font-size: min(var(--total-size), 147cqi / max(1, var(--length, 1) - 1)); }
+  .summaryItem + .summaryItem strong { font-size: 13px; }
+  .statusRow { display: grid; grid-template-columns: minmax(0, 1fr) 44px; margin-block: -8px; gap: 1px 8px; }
+  .statusRow > .reset { grid-column: 2; grid-row: 1; }
+  .statusRow > .keywordHint { grid-column: 1 / -1; margin: 0; }
+  .cardList { gap: 0; }
+  .swipeCard { border-radius: 0; border-top: 1px solid var(--line); }
+  .swipeFace { border-radius: 0; background: var(--bg); padding: 14px 0 6px; }
+  .cardMeta { margin: 4px 0; }
+  .cardDate, .cardFlow, .cardPnl { font-variant-numeric: tabular-nums; }
+
+  .searchTools { gap: 5px; }
+  .imports { gap: 2px; }
+  .searchTools > div:not([data-filter-field], .imports) { flex: 1 1 0; }
+  .searchTools > .imports { flex: none; }
+
+  .dateRow {
+    gap: 8px;
+  }
+}
+@media (min-width: 1061px) {
+  .filterPanel:not([hidden]) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: 6px 24px;
+  }
+  .filters { display: contents; }
+  .tagPills { grid-column: 1 / -1; grid-row: 2; }
+  .dateRow { grid-column: 2; grid-row: 1; column-gap: 10px; }
+  .tagPill { min-height: 36px; }
+}

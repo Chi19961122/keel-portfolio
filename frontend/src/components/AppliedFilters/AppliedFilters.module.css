@@ -1,0 +1,26 @@
+.applied {
+  display: flex;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.applied button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  min-height: 44px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-input);
+  color: var(--brand);
+  background: var(--pill);
+  font: 600 12px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+.applied button:hover { background: var(--line); }
+
+.applied svg { flex-shrink: 0; }
+.applied span { min-width: 0; }

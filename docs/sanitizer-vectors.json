@@ -1,0 +1,303 @@
+{
+  "$schema": "chi-tradelog sanitizer cross-stack vectors v2",
+  "$comment": [
+    "前後端日記 notes 消毒器的共用測試向量。權威白名單清單見 docs/ENGINEERING_SYSTEM.md 2.5。",
+    "vectors[].expected 是前端出貨的 lib/sanitizeNotes.ts（DOMPurify 3.4.18 + afterSanitizeAttributes hook）實跑輸出，非手打。",
+    "本檔由 frontend/scripts/gen-sanitizer-vectors.ts 產生：npm run vectors:update。",
+    "不要手改 expected／frontend 欄位——frontend/src/lib/sanitizeVectors.test.ts 會比對實際輸出，手改只會讓它變紅。",
+    "後端（C#／AngleSharp）跑同一份 input。語意必須一致：拔屬性 vs 拔節點這類差異是真 bug。",
+    "屬性順序、<br> vs <br />、實體編碼這類純序列化差異兩邊各自 golden，但必須滿足",
+    "各自冪等 f(f(x))==f(x) 與跨邊收斂 be(fe(x))==be(x)、fe(be(x))==fe(x)。",
+    "任一邊要改白名單，兩邊同一個 commit 一起改（比照前後端計算鏡射的規矩）。"
+  ],
+  "generatedBy": "frontend/scripts/gen-sanitizer-vectors.ts",
+  "vectors": [
+    {
+      "id": "01",
+      "name": "既有截圖（帶 styleImages 寫的 inline style）——最重要，src 不見＝使用者截圖消失",
+      "input": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\" style=\"max-width:100%;border-radius:8px;display:block;margin:10px 0\">",
+      "expected": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\">",
+      "idempotent": true
+    },
+    {
+      "id": "02",
+      "name": "SVG data URI——SVG 可夾腳本，放行等於白名單破功",
+      "input": "<img src=\"data:image/svg+xml;base64,PHN2Zz48c2NyaXB0PmFsZXJ0KDEpPC9zY3JpcHQ+PC9zdmc+\">",
+      "expected": "<img>",
+      "idempotent": true
+    },
+    {
+      "id": "03",
+      "name": "img on* 事件屬性",
+      "input": "<img src=\"x\" onerror=\"alert(1)\">",
+      "expected": "<img>",
+      "idempotent": true
+    },
+    {
+      "id": "04",
+      "name": "script 標籤（內容也不得保留）",
+      "input": "<script>alert(1)</script>",
+      "expected": "",
+      "idempotent": true
+    },
+    {
+      "id": "05",
+      "name": "javascript: 連結（文字要保留）",
+      "input": "<a href=\"javascript:alert(1)\">x</a>",
+      "expected": "<a>x</a>",
+      "idempotent": true
+    },
+    {
+      "id": "06",
+      "name": "toolbar 產生的粗體／斜體／底線",
+      "input": "<b>bold</b><i>it</i><u>u</u>",
+      "expected": "<b>bold</b><i>it</i><u>u</u>",
+      "idempotent": true
+    },
+    {
+      "id": "07",
+      "name": "contentEditable 打字產生的 div／br",
+      "input": "<div>a<br>b</div>",
+      "expected": "<div>a<br>b</div>",
+      "idempotent": true
+    },
+    {
+      "id": "08",
+      "name": "style 元素（內容也不得保留）",
+      "input": "<style>body{display:none}</style>",
+      "expected": "",
+      "idempotent": true
+    },
+    {
+      "id": "09",
+      "name": "span 的 style 含 url() 資料外送寫法",
+      "input": "<span style=\"background:url(https://evil/x)\">t</span>",
+      "expected": "<span>t</span>",
+      "idempotent": true
+    },
+    {
+      "id": "10",
+      "name": "貼上富文字帶進來的清單",
+      "input": "<ul><li>a</li></ul>",
+      "expected": "<ul><li>a</li></ul>",
+      "idempotent": true
+    },
+    {
+      "id": "11",
+      "name": "遠端 img（tracking pixel）",
+      "input": "<img src=\"https://evil.example/px.gif\">",
+      "expected": "<img>",
+      "idempotent": true
+    },
+    {
+      "id": "12",
+      "name": "mXSS——兩套 parser 最容易分歧的一條，務必實測不要推導",
+      "input": "<math><mtext><table><mglyph><style><img src=x onerror=alert(1)>",
+      "expected": "",
+      "idempotent": true
+    },
+    {
+      "id": "13",
+      "name": "外連必須被強制補上 rel",
+      "input": "<a href=\"https://example.com\" target=\"_blank\">link</a>",
+      "expected": "<a href=\"https://example.com\" target=\"_blank\" rel=\"noopener noreferrer\">link</a>",
+      "idempotent": true
+    },
+    {
+      "id": "14",
+      "name": "來源自帶的 rel 必須被丟棄",
+      "input": "<a href=\"https://example.com\" rel=\"evil\">x</a>",
+      "expected": "<a href=\"https://example.com\">x</a>",
+      "idempotent": true
+    },
+    {
+      "id": "15",
+      "name": "表格 caption／colspan／align——覆寫全域 URI 正則會靜默吃掉這些",
+      "input": "<table><caption>c</caption><tbody><tr><td colspan=\"2\" align=\"left\">x</td></tr></tbody></table>",
+      "expected": "<table><caption>c</caption><tbody><tr><td colspan=\"2\" align=\"left\">x</td></tr></tbody></table>",
+      "idempotent": true
+    },
+    {
+      "id": "16",
+      "name": "img 的尺寸與替代文字屬性",
+      "input": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\" width=\"300\" height=\"200\" alt=\"chart\">",
+      "expected": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\" width=\"300\" height=\"200\" alt=\"chart\">",
+      "idempotent": true
+    },
+    {
+      "id": "17",
+      "name": "偽裝成圖片的 data:text/html",
+      "input": "<img src=\"data:text/html;base64,PHNjcmlwdD5hbGVydCgxKTwvc2NyaXB0Pg==\">",
+      "expected": "<img>",
+      "idempotent": true
+    },
+    {
+      "id": "18",
+      "name": "大小寫／前置空白繞過",
+      "input": "<img src=\"  DaTa:image/SVG+xml;base64,PHN2Zz4=\">",
+      "expected": "<img>",
+      "idempotent": true
+    },
+    {
+      "id": "19",
+      "name": "iframe",
+      "input": "<iframe src=\"https://evil\"></iframe>",
+      "expected": "",
+      "idempotent": true
+    },
+    {
+      "id": "20",
+      "name": "空字串",
+      "input": "",
+      "expected": "",
+      "idempotent": true
+    },
+    {
+      "id": "22",
+      "name": "走勢標記只隨合規內嵌截圖保留",
+      "input": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\" data-review=\"v1.abc\"><span data-review=\"bad\">text</span><img src=\"x\" data-review=\"bad\">",
+      "expected": "<img src=\"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD\" data-review=\"v1.abc\"><span>text</span><img>",
+      "idempotent": true
+    },
+    {
+      "id": "21",
+      "name": "hr／標題／引用",
+      "input": "<h2>t</h2><hr><blockquote>q</blockquote>",
+      "expected": "<h2>t</h2><hr><blockquote>q</blockquote>",
+      "idempotent": true
+    }
+  ],
+  "parserVectors": {
+    "$comment": [
+      "這幾條的結果由 HTML parser 決定，不是白名單決定——看白名單清單會得到錯誤結論。",
+      "例如 head／svg／noscript 都在 DOMPurify 的 FORBID_CONTENTS 裡，內容卻活著，",
+      "因為 parser 在消毒器走訪之前就把子節點搬出去了。P3（video）是對照組：子節點沒被搬走，就照清單丟。",
+      "**請勿「照清單修正」**——那會把兩邊改成不一致。要改先量。"
+    ],
+    "agreed": [
+      {
+        "id": "P1",
+        "name": "head 內的 p 被 parser 推進 body",
+        "input": "<head><p>h</p></head>",
+        "expected": "<p>h</p>",
+        "note": "兩邊一致。AngleSharp 與瀏覽器都照 HTML5 spec 做同樣的搬移。"
+      },
+      {
+        "id": "P2",
+        "name": "p 中斷 svg 的 foreign content",
+        "input": "<svg><p>s</p></svg>",
+        "expected": "<p>s</p>",
+        "note": "兩邊一致。理由同 P1。注意 svg 同時在 FORBID_TAGS 與 FORBID_CONTENTS 裡，內容卻活著——差別出在 parser 搬移。"
+      },
+      {
+        "id": "P3",
+        "name": "video 的子節點沒被搬走（P1/P2 的對照組）",
+        "input": "<video><p>v</p></video>",
+        "expected": "",
+        "note": "兩邊一致，且照 FORBID_CONTENTS 連內容一起丟。這條的存在是為了證明 P1/P2 的差別出在 parser 而非白名單。"
+      },
+      {
+        "id": "P4",
+        "name": "template 內容位於獨立 fragment",
+        "input": "<template><p>t</p></template>",
+        "expected": "",
+        "note": "兩邊一致。"
+      },
+      {
+        "id": "P5",
+        "name": "title",
+        "input": "<title>x</title>",
+        "expected": "",
+        "note": "兩邊一致。"
+      },
+      {
+        "id": "P6",
+        "name": "selectedcontent（DOMPurify 3.x 新增的 DoS 緩解）",
+        "input": "<selectedcontent><p>x</p></selectedcontent>",
+        "expected": "",
+        "note": "兩邊一致。後端原本漏列此標籤，2026-07 補上。"
+      }
+    ]
+  },
+  "divergent": {
+    "$comment": [
+      "noscript：已知且刻意接受的前後端差異，**不要寫成單一 golden**。",
+      "根因：兩邊 parser 的 scripting flag 不同。前端經 DOMParser 建立 inert document（scripting disabled），",
+      "子節點被當標記解析並搬到 noscript 外，實測 noscript.innerHTML === \"\" —— 消毒器看到時子樹已經不在，",
+      "因此前端**無法**用 hook 收斂。後端 AngleSharp 是 scripting enabled，子節點是單一原始文字節點。",
+      "為何不把 noscript 從後端的「連內容一起丟」清單拿掉：實測過，拿掉之後除純文字與空標籤外，",
+      "其餘全部變成跳脫文字（例如 &lt;script&gt;alert(1)&lt;/script&gt; 會顯示在使用者畫面上），",
+      "是比現狀更難看的新分歧。兩邊都只能靠字串預處理硬收，代價大於效益。",
+      "接受的前提：方向是後端較嚴（後端丟、前端留），且正常 UI 路徑 fe() 先跑，noscript 不會抵達後端。",
+      "前提失效的偵測點：fe(be(x)) 收斂測試。那條紅了就代表本決議失效，必須重新評估。",
+      "安全性不受影響：noscript 內的 script 在前端仍為 \"\"，遠端 img 仍被拔成 <img>，內層照樣逐一過白名單。"
+    ],
+    "scope": "noscript 內的所有內容型別（純文字／inline／區塊級），不限於區塊級標記",
+    "cases": [
+      {
+        "id": "D1",
+        "input": "<noscript>plain text</noscript>",
+        "frontend": "plain text",
+        "backend": "",
+        "agreed": false
+      },
+      {
+        "id": "D2",
+        "input": "<noscript><b>bold</b></noscript>",
+        "frontend": "<b>bold</b>",
+        "backend": "",
+        "agreed": false
+      },
+      {
+        "id": "D3",
+        "input": "<noscript><p>n</p></noscript>",
+        "frontend": "<p>n</p>",
+        "backend": "",
+        "agreed": false
+      },
+      {
+        "id": "D4",
+        "input": "<noscript><div>d</div></noscript>",
+        "frontend": "<div>d</div>",
+        "backend": "",
+        "agreed": false
+      },
+      {
+        "id": "D5",
+        "input": "<noscript><img src=\"https://evil/x.gif\"></noscript>",
+        "frontend": "<img>",
+        "backend": "",
+        "agreed": false
+      },
+      {
+        "id": "D6",
+        "input": "<noscript><script>alert(1)</script></noscript>",
+        "frontend": "",
+        "backend": "",
+        "agreed": true
+      },
+      {
+        "id": "D7",
+        "input": "<noscript></noscript>",
+        "frontend": "",
+        "backend": "",
+        "agreed": true
+      }
+    ]
+  },
+  "largeVector": {
+    "id": "L1",
+    "name": "長 base64 round-trip——真實截圖是數十萬字元，短假字串測不出序列化問題",
+    "$comment": [
+      "刻意不把 base64 內嵌進本 JSON（會讓檔案膨脹到數百 KB、每次 diff 都無法閱讀）。",
+      "兩邊測試各自讀 sourceFile、base64 編碼後代入 template 組出 input。",
+      "sourceFile 是 repo 內既有的真實截圖（PNG）；repo 內沒有 JPEG 素材，而 jpeg/png",
+      "走的是白名單裡同一條分支。要換成真正的 compressImageFile() JPEG 產物時，",
+      "只要改 sourceFile 與 mime，兩邊測試程式碼都不必動。"
+    ],
+    "sourceFile": "docs/screenshots/journal.png",
+    "mime": "image/png",
+    "inputTemplate": "<img src=\"data:{mime};base64,{base64}\" style=\"max-width:100%\">",
+    "expectedTemplate": "<img src=\"data:{mime};base64,{base64}\">"
+  }
+}

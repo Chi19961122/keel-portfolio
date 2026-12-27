@@ -1,0 +1,21 @@
+.root {
+  position: relative;
+  min-width: 0;
+}
+
+/* 基底樣式：呼叫端透過 triggerClassName 疊加既有輸入框視覺（padding/border/background）。 */
+.trigger {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+}
+
+.placeholder {
+  color: var(--sub);
+}
+
+.chevron { color: var(--sub); margin-inline-start: auto; }
+.trigger[aria-expanded='true'] .chevron { transform: rotate(180deg); }

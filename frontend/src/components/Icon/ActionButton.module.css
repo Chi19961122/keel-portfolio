@@ -1,0 +1,70 @@
+.action {
+  --diameter: 44px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: var(--diameter);
+  height: var(--diameter);
+  line-height: 1;
+  border-radius: 50%;
+  background: transparent;
+  padding: 0;
+  color: var(--icon);
+  transition: scale var(--dur-fast) var(--ease), box-shadow var(--dur-fast), background-color var(--dur-fast);
+}
+
+.action[data-size='sm'] { --diameter: 38px; }
+.action[data-size='lg'] { --diameter: 52px; }
+.action[data-tone='soft'], .action:hover { background: var(--pill); color: var(--brand); }
+.action[data-tone='primary'], .action[aria-pressed='true'], .action[aria-expanded='true'] {
+  color: var(--brand-fill-ink);
+  background: var(--brand-fill);
+}
+
+.action[data-tone='danger'] { color: var(--red); }
+.action[data-tone='primary']:enabled:hover { background: var(--warm); color: var(--brand-fill-ink); }
+.action[data-tone='danger']:hover { background: var(--tint-red-bg); }
+.action[data-tone='destructive'] { background: var(--red); color: var(--card); }
+
+.action:is([data-tone='primary'], [data-tone='soft'], [data-tone='destructive']):enabled:hover {
+  box-shadow: 0 0 0 3px var(--wash);
+}
+
+.action[data-tone='destructive']:enabled:hover { box-shadow: 0 0 0 4px rgb(var(--red-rgb) / 0.13); }
+.action:disabled, .action[aria-disabled='true'] { opacity: 0.5; cursor: not-allowed; }
+.action[aria-busy='true'] { opacity: 0.8; cursor: wait; }
+.action[aria-busy='true'] svg { animation: turn 850ms linear infinite; }
+@keyframes turn { to { rotate: 1turn; } }
+
+.action > span {
+  position: absolute;
+  right: 0;
+  top: -2px;
+  background: var(--ink);
+  color: var(--card);
+  border-radius: var(--radius-pill);
+  padding: 3px 5px;
+  font: 600 11px var(--font-ui);
+}
+
+.action[data-tone='primary']:has(> span) {
+  display: inline-flex;
+  align-items: center;
+  width: auto;
+  padding: 0 16px;
+  gap: 6px;
+  border-radius: var(--radius-pill);
+}
+.action[data-tone='primary'] > span {
+  position: static;
+  background: none;
+  padding: 0;
+  color: inherit;
+  font: 600 16px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (pointer: coarse) {
+  .action[data-size='sm'] { --diameter: 44px; }
+}

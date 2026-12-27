@@ -1,0 +1,18 @@
+.horizontal, .vertical {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--ink);
+  flex: none;
+  font: 630 clamp(25px, 2.45vw, 34px)/1 var(--font-brand);
+}
+.vertical { font-size: 36px; }
+.icon { display: block; width: 1.17em; height: 1.07em; }
+.word { letter-spacing: -0.056em; margin-right: -0.056em; }
+@media (max-width: 640px) {
+  .horizontal { font-size: 21px; gap: 6px; }
+}
+@media (max-width: 379px) {
+  .horizontal .word { display: none; }
+  .horizontal .icon { width: 28px; height: 26px; }
+}

@@ -1,0 +1,151 @@
+.root {
+  min-width: 0;
+  position: relative;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  transition: border-color var(--dur-fast), background-color var(--dur-fast);
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--pill);
+  color: var(--ink);
+  font-size: 14px;
+}
+.trigger:not(:disabled):hover { border-color: var(--line-strong); }
+.trigger[aria-expanded='true'] { background: var(--card); border-color: var(--ink); }
+.trigger[aria-invalid='true'] { border-color: var(--red); }
+.trigger:disabled { color: var(--sub); }
+.trigger:disabled .chevron { visibility: hidden; }
+.chevron { color: var(--sub); transition: rotate var(--dur-base) var(--ease); }
+.trigger[aria-expanded=true] .chevron { rotate: .5turn; color: var(--ink); }
+
+.trigger[data-filter] {
+  justify-content: center;
+  gap: 7px;
+  font-size: 13px;
+  color: var(--icon);
+  padding-inline: 9px;
+}
+.trigger:not(:disabled) > span {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.trigger[data-filter][data-selected] {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+@container (width < 164px) {
+  .trigger[data-filter] { padding-inline: 6px; gap: 4px; }
+  .trigger[data-filter]:not([data-filter=candle]) > svg:first-child { display: none; }
+}
+@container (width < 116px) {
+  .trigger[data-filter=candle] .placeholder { display: none; }
+}
+@container (width < 102px) {
+  .trigger[data-filter][data-selected] > svg:first-child { display: none; }
+}
+
+.compact {
+  min-height: 36px;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 0;
+  font-size: 12px;
+  font-weight: 600;
+  background: transparent;
+}
+
+.compact:hover, .compact[aria-expanded='true'] { background: var(--pill); }
+.compact.active { background: rgb(var(--brand-rgb) / 0.1); }
+.compact:hover .placeholder { color: var(--ink); }
+
+.value, .placeholder, .option {
+  min-width: 0;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.trigger svg {
+  flex-shrink: 0;
+}
+
+.value {
+  font-weight: 600;
+}
+
+/* combobox 模式（searchable）：觸發鈕本身是輸入框。 */
+.searchInput {
+  text-align: left;
+  font-weight: 600;
+  cursor: text;
+}
+
+.searchInput::placeholder {
+  color: var(--sub);
+  font-weight: 400;
+}
+
+.placeholder {
+  color: var(--sub);
+}
+
+/* portal 到 document.body，用 position:fixed 定位（見 useFloatingPosition）；
+   跳出 Modal .panel 的 overflow-y:auto 容器，避免展開時撐出捲軸。
+   top/left/width/bottom 由 Dropdown.tsx 依觸發鈕位置以 inline style 決定。 */
+.menu {
+  z-index: 60;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 6px;
+  box-shadow: var(--dropdown-shadow);
+  transform-origin: top;
+  animation: unfold var(--dur-fast) var(--ease);
+}
+
+.option {
+  cursor: pointer;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 18px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px 8px 13px;
+  border-radius: var(--radius-input);
+  font: 400 14px/1.4 var(--font-ui);
+  color: var(--ink);
+  transition: background-color var(--dur-fast);
+}
+.option span { overflow-wrap: anywhere; }
+.optionHighlight { background: var(--pill); }
+.optionActive {
+  color: var(--warm);
+  font-weight: 600;
+}
+.optionActive svg { color: var(--warm); }
+.menu[data-placement='above'] { transform-origin: bottom; }
+@keyframes unfold {
+  from { opacity: 0; transform: scaleY(.975); }
+}
+@media (max-width: 800px), (pointer: coarse) {
+  .option { min-height: 46px; }
+  .trigger:not(.compact, [data-filter]) { font-size: 16px; }
+}
+@media (forced-colors: active) {
+  .optionHighlight { outline: 2px solid Highlight; outline-offset: -2px; }
+  .trigger[data-selected] { border-color: Highlight; }
+}

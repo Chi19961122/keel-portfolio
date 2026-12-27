@@ -1,0 +1,69 @@
+.field {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.caption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  line-height: 18px;
+}
+.label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sub);
+}
+
+.control { position: relative; }
+
+.input {
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 13px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--pill);
+  color: var(--ink);
+  font-size: 16px;
+}
+
+.control:has(.reveal) .input { padding-right: 64px; }
+.input[aria-invalid="true"] { border-color: var(--red); }
+
+.reveal {
+  position: absolute;
+  inset-block: 1px;
+  right: 3px;
+  min-width: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-input);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.fieldError {
+  color: var(--red);
+  font-size: 12px;
+  line-height: 18px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.reveal:hover {
+  color: var(--ink);
+  background: var(--line);
+}
+
+.input:focus-visible {
+  border-color: var(--brand);
+  outline-width: 1px;
+  outline-offset: 0;
+  background: var(--card);
+}

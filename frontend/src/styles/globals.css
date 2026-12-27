@@ -1,0 +1,260 @@
+@import './tokens.css';
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  background: var(--bg);
+  color: var(--ink);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  /* 主題切換色彩過渡（Motion A）：只過渡色彩屬性，引用 motion tokens */
+  transition:
+    background-color var(--dur-base) var(--ease),
+    color var(--dur-base) var(--ease);
+}
+
+#root {
+  min-height: 100vh;
+}
+
+button, input, select, textarea {
+  font-variant-numeric: tabular-nums;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input {
+  font-family: inherit;
+}
+
+/* 移除數字輸入框的原生上下 spinner；鍵盤 ↑↓ 仍可調整數值，
+   不另做自訂 stepper 按鈕（見 tradeForm 使用者回饋）。 */
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type='number'] {
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+
+/* 保留核取方塊原生的鍵盤與狀態語意。高對比模式沿用系統繪製。 */
+@media (forced-colors: none) {
+  :where(input[data-check]) {
+    appearance: none;
+    display: inline-grid;
+    place-content: center;
+    border: 1px solid var(--line-strong);
+    border-radius: 5px;
+    background: var(--card);
+    transition: background-color var(--dur-fast), border-color var(--dur-fast);
+  }
+  :where(input[data-check]:enabled) { cursor: pointer; }
+  :where(input[data-check]:enabled:hover) { border-color: var(--brand); }
+  :where(input[data-check]:checked) {
+    background: var(--brand-fill);
+    border-color: var(--brand-fill);
+  }
+  :where(input[data-check]:checked)::before {
+    content: '';
+    width: 8px;
+    height: 4px;
+    border-left: 2px solid var(--brand-fill-ink);
+    border-bottom: 2px solid var(--brand-fill-ink);
+    transform: translateY(-1px) rotate(-45deg);
+  }
+  :where(input[data-check]:disabled) { opacity: .55; }
+}
+
+/* 代碼與需要逐字比對的欄位保留等寬。 */
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* 隱藏的名稱仍提供給讀屏軟體，圖示本身不承載翻譯。 */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+  border: 0;
+}
+
+html {
+  scroll-padding-block: calc(var(--bar-height) + 10px) calc(var(--dock-height) + 18px);
+  accent-color: var(--warm);
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+  html:has(header [role='note']) { scroll-padding-top: calc(var(--bar-height) + 46px); }
+}
+
+:where(button, a, [role='button']) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: background-color var(--dur-fast), color var(--dur-fast), scale var(--dur-fast) var(--ease);
+}
+
+:where(button:not(:disabled, [aria-disabled='true']), [role='button']):active {
+  opacity: .8;
+}
+
+/* 點擊時只讓獨立的圖示回應，表格、金額和表單的邊緣維持對齊。 */
+:where(button:not(:disabled, [aria-disabled='true']):has(> svg:only-child)):active {
+  scale: .96;
+}
+
+:where(button:disabled, [aria-disabled='true']) {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--warm);
+  outline-offset: 2px;
+}
+
+:where(button > svg) {
+  display: block;
+  flex: none;
+}
+
+.page-container {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 32px var(--gutter) calc(48px + var(--dock-height));
+}
+
+.app-shell {
+  min-height: 100svh;
+}
+
+.app-shell[data-overview] .app-content {
+  padding-top: 0;
+}
+
+@media (min-width: 641px) {
+  /* 捲軸佔寬的系統也讓長短頁面使用同一個內容寬度。 */
+  html { scrollbar-gutter: stable; }
+  .app-shell[data-overview] .app-content { padding-bottom: calc(42px + var(--dock-height)); }
+}
+
+.app-fab { display: none; }
+
+@media (max-width: 900px) {
+  .page-container { padding-block-start: 20px; }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    height: 100dvh;
+    min-height: 0;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+    padding-bottom: calc(var(--dock-height) + 2px);
+  }
+
+  .app-content {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-gutter: stable;
+    -webkit-overflow-scrolling: touch;
+    width: 100%;
+    scroll-padding-block: 12px;
+    margin: 0;
+    padding-block: 16px 28px;
+  }
+
+  .app-fab {
+    display: inline-grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    margin-inline-start: 4px;
+    background: var(--brand-fill);
+    color: var(--brand-fill-ink);
+    border-radius: 50%;
+  }
+}
+
+/* 鍵盤只遮住可視區時，讓頁面或浮層中的末行有空間可上移。 */
+[data-note-occluded]::after {
+  content: '';
+  display: block;
+  height: var(--note-inset);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--line-strong);
+  border-radius: 999px;
+}
+
+/*
+ * Reduced-motion 全域降噪（Motion 鐵律 2）：使用者要求減少動態時，
+ * 直接套用最後位置。全域覆寫非零 duration 會讓原本沒有轉場的欄位也延遲一幀。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/*
+ * Skip to content（鍵盤可達性）：Tab 的第一站，平時移出視口、focus 時浮出。
+ * 只動 transform；main#main-content 需 tabIndex=-1 讓錨點跳轉後 focus 落點正確。
+ */
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 100;
+  padding: 9px 14px;
+  border-radius: var(--radius-input);
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

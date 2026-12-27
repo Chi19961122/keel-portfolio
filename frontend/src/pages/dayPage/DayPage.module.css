@@ -1,0 +1,208 @@
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: 36px;
+  row-gap: 20px;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+.header, .dayNav, .titleWrap, .context, .stats { display: flex; align-items: center; }
+.header, .context, .stats { grid-column: 1 / -1; gap: 16px; }
+.scene { width: 62px; }
+.titleWrap { gap: 4px 14px; flex-wrap: wrap; }
+.title { font: 470 var(--page-title)/1.15 var(--font-display); letter-spacing: -.045em; margin: 0; }
+.weekday, .noTrades { font-size: 14px; color: var(--sub); }
+.dayNav { margin-left: auto; }
+.stats {
+  --stat-size: clamp(23px, 2.4vw, 34px);
+  display: grid;
+  grid-template-columns: min(45%, 240px) min(27%, 150px) minmax(0, 1fr);
+  gap: clamp(8px, 2.1vw, 32px);
+  border-bottom: 1px solid var(--line);
+  padding-block: 6px 24px;
+}
+.stat { min-width: 0; container-type: inline-size; }
+.statLabel { display: flex; align-items: center; min-height: 18px; font-size: 13px; line-height: 18px; color: var(--sub); }
+.statValue {
+  margin-top: 6px;
+  font: 440 clamp(13px, 163cqi / var(--digits), var(--stat-size))/1.2 var(--font-display);
+  line-height: calc(1.2 * var(--stat-size));
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.noTrades { padding-block: 22px; }
+.section { min-width: 0; position: relative; --daily-toolbar-end: 48px; }
+.section .expand { position: absolute; inset-inline-end: 0; top: 8px; }
+.section [contenteditable] { min-height: calc(7 * var(--rule-height)); max-height: min(52vh, 720px); }
+@media (min-width: 961px) {
+  .page { grid-template-columns: minmax(330px, 0.82fr) minmax(0, 1.18fr); }
+  .section + .section { border-left: 1px solid var(--line); padding-left: 32px; }
+}
+
+/* ── 交易清單：一筆一列，有筆記的在同一列下方展開 ───── */
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.trade {
+  display: grid;
+  /* 方向徽章／商品／價格／R／損益；筆記獨占第二行（第 2 欄起） */
+  grid-template-columns: 34px minmax(50px, 1fr) minmax(0, auto) minmax(0, auto) minmax(0, auto);
+  column-gap: 12px;
+  row-gap: 6px;
+  align-items: center;
+  overflow-wrap: anywhere;
+  padding: 16px 8px;
+  margin: 0 -8px;
+  width: calc(100% + 16px);
+  border-radius: var(--radius-input);
+  border-top: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+
+.list li:first-child .trade {
+  border-top-color: transparent;
+}
+
+.trade:hover {
+  background: var(--pill);
+}
+
+.trade:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: -2px;
+}
+
+.badge { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; }
+
+.symCell {
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.sym {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.meta {
+  color: var(--sub);
+  font-size: 11.5px;
+  white-space: nowrap;
+}
+
+.prices {
+  font-family: var(--font-mono);
+  color: var(--sub);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.r {
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+  color: var(--sub);
+  text-align: right;
+}
+
+.pnl {
+  font: 500 16px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* 筆記：第二行，從商品欄起跨到最右 */
+.account {
+  grid-column: 2 / -1;
+  color: var(--sub);
+  font-size: 11.5px;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  grid-column: 2 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.snippet {
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.chip {
+  padding: 2px 8px;
+  border-radius: var(--radius-input);
+  background: var(--pill);
+  color: var(--sub);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* 錯誤檢討：紅字，不只靠顏色（文字本身就是錯誤名稱） */
+.chipMistake {
+  background: rgb(var(--red-rgb) / 0.1);
+  color: var(--red);
+}
+
+.shots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--sub);
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  .page { gap: 14px; }
+  .scene, .header .addTrade { display: none; }
+  .header { gap: 10px; }
+  .title { font-size: clamp(18px, 5.2vw, 23px); }
+  .weekday { font-size: 12px; }
+  .stats { --stat-size: 21px; padding-block: 14px; grid-template-columns: minmax(0, 1fr) 24% 19%; }
+  .statLabel { font-size: 12px; }
+  .noTrades { padding-block: 12px; }
+  .section [contenteditable] { min-height: calc(4 * var(--rule-height)); }
+  .trade {
+    grid-template-columns: auto minmax(0, 1fr) minmax(70px, max-content);
+    gap: 5px 8px;
+    margin-inline: 0;
+    padding-inline: 0;
+    width: 100%;
+  }
+
+  .symCell { gap: 2px 6px; }
+  .prices { grid-area: 2 / 1 / 3 / 3; font-size: 11px; }
+  .r { grid-area: 2 / 3; }
+  .pnl { grid-area: 1 / 3; }
+  .pnl, .r { max-width: 46vw; overflow-wrap: anywhere; }
+  .note, .account { grid-column: 1 / -1; }
+}

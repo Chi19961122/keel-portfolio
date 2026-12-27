@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keel · Trading Journal</title>
+    <meta name="description" content="Explore a read-only futures trading journal with fictional data. Keel 期貨交易日誌，唯讀示範版。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!--
+      防閃爍：CSS 載入前先套用已儲存的主題。刻意是外部檔案而非 inline script——
+      CSP 下 `script-src 'self'` 會擋掉 inline script，改用 hash 則會讓前後端互相綁死。
+      必須維持 classic script（不可加 defer / async / type="module"），否則會在首次繪製後才跑。
+    -->
+    <script src="/theme-init.js"></script>
+    <!-- iOS 聚焦輸入框的自動放大抑制（只影響 iOS，保留手動縮放），理由見該檔註解 -->
+    <script src="/ios-viewport.js"></script>
+    <link rel="preload" as="font" type="font/woff2" href="/src/assets/geist.woff2" crossorigin />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

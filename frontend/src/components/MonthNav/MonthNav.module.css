@@ -1,0 +1,2 @@
+.nav { display: flex; align-items: center; gap: 6px; }
+@media (max-width: 420px) { .nav { gap: 2px; } }

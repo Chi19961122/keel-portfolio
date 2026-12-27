@@ -1,0 +1,46 @@
+.banner {
+  position: relative;
+  flex: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--sub);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  padding-left: 12px;
+  white-space: nowrap;
+  background: var(--wash);
+  box-shadow: inset 0 0 0 1px var(--line);
+  border-radius: var(--radius-pill);
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.open {
+  display: grid;
+  position: relative;
+  place-items: center;
+  width: 44px;
+  height: 36px;
+  border-left: 1px solid var(--line);
+  border-radius: 0 20px 20px 0;
+  color: var(--brand);
+}
+
+.open::after { content: ''; position: absolute; inset: -4px 0; }
+.open:hover { background: var(--card); }
+
+@media (max-width: 900px) {
+  .banner { grid-column: 1 / -1; grid-row: 2; margin-bottom: 4px; }
+  .badge { font-size: 11px; padding-left: 10px; gap: 5px; }
+  .open { height: 32px; }
+  .open::after { inset-block: -6px; }
+}
+@media (max-width: 374px) {
+  .badge > svg { display: none; }
+  .badge { font-size: 10.5px; padding-left: 6px; gap: 4px; }
+}

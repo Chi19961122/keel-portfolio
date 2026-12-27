@@ -1,0 +1,37 @@
+# Local caches and generated output
+**/[Bb]in/
+**/[Oo]bj/
+**/TestResults/
+**/artifacts/
+**/node_modules/
+**/*.tsbuildinfo
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+frontend/.vite/
+backend/src/Chi.TradeLog.Api/wwwroot/
+.vs/
+.idea/
+.vscode/
+.DS_Store
+*.user
+*.suo
+*.log
+*.zip
+*.bundle
+*.trx
+# Deployment or local-only configuration
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+**/appsettings.*.json
+.fly/
+
+# Generated from a verified, disposable portfolio container
+/frontend/showcase/data.json
+/frontend/dist-showcase/
+
+# Local Fly portfolio app name, never a credential
+/.keel-portfolio-fly-app

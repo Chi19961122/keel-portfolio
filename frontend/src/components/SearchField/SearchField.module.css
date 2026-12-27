@@ -1,0 +1,69 @@
+.field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 228px;
+  min-width: 0;
+  padding: 0 2px 0 10px;
+  background: var(--card);
+  color: var(--sub);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+}
+
+.field:focus-within {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.field input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  font-size: 13px;
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+  outline: 0;
+}
+
+.field:focus-within > svg { color: var(--brand); }
+
+.field input::placeholder {
+  color: var(--sub);
+}
+
+.field input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.field:has(button) input { padding-inline-end: 40px; }
+.field button {
+  position: absolute;
+  inset-inline-end: 2px;
+  color: var(--sub);
+  border-radius: var(--radius-input);
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: grid;
+  place-items: center;
+}
+
+.field button:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .field input {
+    font-size: 16px;
+    min-height: 42px;
+  }
+
+  .field button {
+    width: 40px;
+    height: 40px;
+  }
+}

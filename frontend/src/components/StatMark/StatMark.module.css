@@ -1,0 +1,9 @@
+.mark {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.mark > svg { color: var(--icon); }

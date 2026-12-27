@@ -1,0 +1,97 @@
+.form {
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+}
+
+.amountRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 46px;
+}
+
+.amountRow .input { padding-inline: 8px; }
+.amountRow .saveError { text-align: end; }
+.preview {
+  container-type: inline-size;
+  min-width: 0;
+  text-align: end;
+}
+
+.preview output {
+  font: 420 min(34px, 167cqi / var(--length))/1.12 var(--font-figure);
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.input[aria-invalid="true"] {
+  border-color: var(--red);
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 21px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.label { color: var(--icon); display: flex; }
+.field:focus-within .label { color: var(--brand); }
+
+.input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 15px;
+  font-family: var(--font-ui);
+}
+
+.input.mono {
+  font-family: var(--font-figure); font-variant-numeric: tabular-nums;
+}
+
+.textarea {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--pill);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-family: var(--font-ui);
+  resize: vertical;
+  min-height: 64px;
+}
+
+.textarea::placeholder,
+.input::placeholder {
+  color: var(--sub);
+}
+
+/* 存檔失敗的就地訊息（樣式比照 AddEditTradeModal 的 .validationHint） */
+.saveError {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: var(--red);
+}
+
+.footerSpacer {
+  flex: 1;
+}
+
+
+@media (max-width: 640px) {
+  .input, .textarea { font-size: 16px; }
+  .preview output { font-size: min(27px, 166cqi / var(--length)); }
+}

@@ -1,0 +1,60 @@
+.ruler {
+  --light: var(--paper-light);
+  --middle: var(--paper-mid);
+  --edge: color-mix(in srgb, var(--paper-shadow), var(--ink) 25%);
+  --pitch: 8px;
+  --angle: 90deg;
+  display: block;
+  position: relative;
+  height: 14px;
+  width: 100%;
+  isolation: isolate;
+}
+.ruler::before {
+  content: '';
+  position: absolute;
+  inset: 50% 0 auto;
+  height: 1px;
+  background: var(--line);
+}
+.ruler > span { display: none; }
+.ruler[data-value] > span {
+  display: block;
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--extent);
+  height: 100%;
+  min-width: 1px;
+  transform: skewX(-9deg);
+  background:
+    linear-gradient(to bottom, rgb(255 255 255 / .18), transparent 40%, rgb(0 0 0 / .07)),
+    repeating-linear-gradient(var(--angle),
+      var(--edge) 0, var(--middle) 22%, var(--light) 29%,
+      var(--light) 31%, var(--middle) 87%, var(--edge) 100%);
+  background-size: auto, var(--pitch) 100%;
+  box-shadow: inset 0 1px var(--paper-lip), .5px 1.5px 1.5px var(--paper-shade);
+  transition: width var(--dur-enter) var(--ease), height var(--dur-enter) var(--ease);
+}
+.ruler[data-active] {
+  --light: color-mix(in srgb, var(--sun), white 36%);
+  --middle: var(--sun);
+  --edge: color-mix(in srgb, var(--sun), black 25%);
+}
+.ruler[data-vertical] {
+  height: 100%;
+  --angle: 90deg;
+  --pitch: 8px;
+}
+.ruler[data-vertical]::before { display: none; }
+.ruler[data-vertical] > span {
+  inset: auto auto 0 50%;
+  width: 100%;
+  height: var(--extent);
+  min-height: 2px;
+  translate: -50%;
+  transform: none;
+}
+@media (forced-colors: active) {
+  .ruler[data-value] > span { background: CanvasText; }
+  .ruler[data-active] > span { background: Highlight; }
+}

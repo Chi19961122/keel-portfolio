@@ -1,0 +1,49 @@
+.receipt {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 3px solid var(--brand);
+  border-radius: var(--radius-card);
+}
+
+.receipt [role="status"] {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 320px;
+  color: var(--sub);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.receipt strong {
+  color: var(--ink);
+}
+
+.receipt button,
+.restore[data-restore] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  min-width: 38px;
+  min-height: 40px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  border-radius: var(--radius-input);
+  white-space: normal;
+}
+
+.receipt .restore,
+.restore[data-restore] {
+  background: var(--pill);
+}
+
+.receipt button:hover,
+.restore[data-restore]:hover {
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}

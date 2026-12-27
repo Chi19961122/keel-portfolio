@@ -1,0 +1,226 @@
+.card {
+  container-type: inline-size;
+  min-width: 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+/* 將商品與策略排在同一側，另一側保留完整分佈，平板以下依序堆疊。 */
+@media (min-width: 1081px) {
+  .buckets { grid-column: 2; grid-row: 1 / span 2; }
+}
+
+.header {
+  display: flex;
+  gap: 4px 12px;
+  align-items: center;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.header h3 {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 auto 0 0;
+  font: 600 18px var(--font-display);
+  color: var(--ink);
+}
+
+.header strong {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.note, .message {
+  margin: 8px 0 12px;
+  color: var(--sub);
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.note summary {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 38px;
+  color: var(--brand);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  overflow-wrap: anywhere;
+  list-style: none;
+  border-radius: var(--radius-input);
+}
+
+.note summary::-webkit-details-marker { display: none; }
+.note summary svg { transition: transform var(--dur-fast) var(--ease); }
+.note[open] summary svg { transform: rotate(180deg); }
+@media (pointer: coarse) { .note summary { min-height: 44px; } }
+
+.message {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  padding: 32px 8px;
+}
+
+.columns, .row {
+  display: grid;
+  width: 100%;
+  grid-template-columns: minmax(98px, 1fr) minmax(0, 1.2fr) 46px 104px 13px;
+  column-gap: 8px;
+  align-items: center;
+  padding: 5px 3px;
+  text-align: right;
+  color: var(--sub);
+  font-size: 11.5px;
+}
+
+.columns > :first-child {
+  grid-column: 1 / 3;
+  text-align: left;
+}
+
+.columns {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.row {
+  font: 500 14px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.row:not(:disabled) {
+  color: var(--ink);
+}
+
+.row:hover:not(:disabled), .toggle:hover {
+  background: var(--pill);
+}
+
+.row:disabled {
+  cursor: default;
+}
+
+.row svg {
+  color: var(--sub);
+}
+
+.symbol, .range {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.symbol, .row strong {
+  font-weight: 600;
+}
+
+.track {
+  display: grid;
+  align-items: center;
+}
+
+.track > span { height: 10px; }
+.row:is(:hover, :focus-visible):not(:disabled) .track > span {
+  --light: color-mix(in srgb, var(--sun), white 36%);
+  --middle: var(--sun);
+  --edge: color-mix(in srgb, var(--sun), black 25%);
+}
+
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin-top: 12px;
+  color: var(--ink);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--line-strong);
+  padding: 8px 12px;
+  font-size: 12.5px;
+}
+
+.wrap {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 54dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-block: 1px solid var(--line);
+}
+
+.detail li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  padding: 12px 6px 12px 0;
+  line-height: 1.6;
+}
+
+.detail li + li {
+  border-top: 1px solid var(--line);
+}
+
+.detail li div div, .detail li span {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.detail li > .wrap > span {
+  font-family: var(--font-mono);
+}
+
+.labels { display: flex; flex-wrap: wrap; gap: 3px 10px; overflow-wrap: anywhere; }
+
+.figures {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: 14px;
+  max-width: 210px;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .detail li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 42%);
+    gap: 3px 8px;
+    align-items: start;
+  }
+  .detail li > .wrap { grid-row: 1 / 3; }
+  .detail li > button { justify-self: end; }
+  .row, .toggle { min-height: 44px; }
+}
+
+@container (max-width: 390px) {
+  .row, .columns {
+    grid-template-columns: minmax(0, 1fr) 36px 90px 13px;
+    padding-inline: 0;
+    column-gap: 5px;
+  }
+  .columns > :first-child { grid-column: 1; }
+  .track {
+    grid-area: 2 / 1 / 3 / 2;
+    margin-block: 4px;
+  }
+  .track > span {
+    height: 8px;
+  }
+  .range { font-size: 12px; }
+}

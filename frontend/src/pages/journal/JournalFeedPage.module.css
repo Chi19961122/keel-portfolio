@@ -1,0 +1,494 @@
+.wrap { display: flex; flex-direction: column; gap: 22px; }
+.head { flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--line); }
+.toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  flex: 0 1 clamp(666px, 60vw, 864px);
+  justify-content: flex-end;
+}
+.toolbar[hidden] { display: none; }
+@media (max-width: 1119px) {
+  .toolbar { order: 5; flex: 1 1 100%; justify-content: flex-start; }
+}
+.search { flex: 1 1 122px; max-width: 340px; min-width: 0; margin-inline-start: auto; }
+.searchCount { color: var(--sub); font-size: 14px; }
+.wrap mark { background: rgb(var(--amber-rgb) / 0.26); color: var(--ink); }
+.rangeControls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.filters { display: flex; padding: 3px; gap: 2px; background: var(--pill); border-radius: 16px; }
+.filterPill { width: 50px; height: 40px; color: var(--icon); border-radius: 13px; display: grid; place-items: center; }
+.filterPill:hover { color: var(--brand); }
+.filterActive, .filterActive:hover { background: var(--brand-fill); color: var(--brand-fill-ink); }
+.body { display: grid; grid-template-columns: clamp(296px, 30%, 420px) minmax(0, 1fr); gap: clamp(22px, 3vw, 48px); }
+.sidebar {
+  position: sticky;
+  top: calc(var(--bar-height) + 18px);
+  align-self: start;
+  min-width: 0;
+  border-inline-end: 1px solid var(--line);
+  padding: 0 clamp(16px, 2.7vw, 48px) 0 0;
+}
+.body[hidden] { display: none; }
+.main, .wrap [role="tabpanel"] { min-width: 0; }
+.cal { padding-block: 0 18px; }
+.calHead, .calNav, .calStat { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
+.calMonth { min-width: 0; overflow-wrap: anywhere; }
+.calMonth button, .expand {
+  font: 470 clamp(16px, 1.4vw, 20px)/1.25 var(--font-figure);
+  color: var(--ink);
+  letter-spacing: -.025em;
+  padding: 0;
+  min-height: 42px;
+}
+.calMonth button { min-width: min(8.8em, 100%); }
+.calMonth button::before { inset: 0; }
+.expand { display: inline-flex; align-items: center; gap: 6px; text-align: left; }
+.expand svg, .calMonth svg { color: var(--sub); flex-shrink: 0; }
+.calNav { gap: 2px; }
+.calGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px 3px;
+  padding-block: 14px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.calWeekday { color: var(--sub); font: 500 12px var(--font-ui); text-align: center; padding-bottom: 8px; }
+.calCell, .calDay { min-width: 0; min-height: 36px; aspect-ratio: 1; }
+.calDay {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  position: relative;
+  padding: 0;
+  background: transparent;
+  border-radius: 50%;
+  font: 400 14px var(--font-ui);
+  color: var(--sub);
+}
+.calDayEntry { color: var(--ink); font-weight: 600; }
+.calDay[data-tone="green"] { color: var(--green); }
+.calDay[data-tone="red"] { color: var(--red); }
+.calGrid .calDaySelected::after { background: var(--sun); }
+.calDayEntry::after { content: ''; position: absolute; bottom: 10%; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
+.calDay:hover, .calDay[aria-current='date'] { box-shadow: inset 0 0 0 1px var(--brand); }
+.calGrid .calDaySelected,
+.weekGrid [aria-pressed='true'] {
+  border-radius: var(--radius-input);
+  background: linear-gradient(160deg, var(--key-top), var(--key-face));
+  color: var(--ink);
+  font-weight: 600;
+  box-shadow: inset 0 0 0 1px rgb(var(--brand-rgb) / .09), 0 2px 0 var(--key-edge), 0 6px 12px -5px var(--key-shadow);
+}
+.calGrid .calDaySelected::before, .weekGrid [aria-pressed='true']::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  width: 13px;
+  left: 50%;
+  transform: translateX(-50%) skewX(-20deg);
+  height: 3px;
+  background: repeating-linear-gradient(90deg, var(--sun) 0 3px, transparent 3px 5px);
+}
+.weekGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+  padding-block: 2px 16px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.weekGrid button {
+  display: grid;
+  place-items: center;
+  gap: 3px;
+  min-width: 0;
+  position: relative;
+  padding: 10px 0;
+  min-height: 61px;
+  font: 450 18px/1.15 var(--font-figure);
+  font-variant-numeric: tabular-nums;
+}
+.weekGrid button span { font: 500 12px/1.2 var(--font-ui); color: var(--sub); }
+.weekGrid [aria-current='date'] span { color: var(--warm); }
+.weekGrid [data-recorded]::after {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ink);
+  position: absolute;
+  bottom: 4px;
+}
+@media (forced-colors: active) {
+  .weekGrid [aria-pressed='true'], .calGrid .calDaySelected { outline: 2px solid Highlight; }
+}
+.calStats { display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--line); padding-top: 16px; gap: 8px; }
+.calScope, .calStatLabel { font-size: 13px; color: var(--sub); }
+.calStat { flex-wrap: wrap; }
+.calStatValue { font: 445 25px var(--font-figure); letter-spacing: -.035em; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.datePills { display: none; }
+
+.feed {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pageNav {
+  width: min(100%, 384px);
+  margin-inline: auto;
+  margin-bottom: 12px;
+}
+
+.pageNav:last-child {
+  margin-block: 16px 0;
+}
+
+.continued {
+  color: var(--sub);
+  font-size: 12px;
+}
+
+.main,
+.dayGroup {
+  scroll-margin-top: 16px;
+}
+
+.dayHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.dayHeadLeft {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+  /* button 版型還原（點日期進當日頁） */
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .dayHeadLeft:hover .dayDate {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+
+.dayDate {
+  font: 455 clamp(24px, 2.2vw, 35px)/1.22 var(--font-display);
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+
+.dayWeekday {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.dayStats {
+  display: inline-flex;
+  max-width: 100%;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 5px;
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sub);
+}
+
+.dayStatsDot {
+  color: var(--faint);
+  font-weight: 400;
+}
+
+.dayNoTrades {
+  font-size: 11.5px;
+  color: var(--sub);
+  flex-shrink: 0;
+}
+
+.dayItems {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+/* 有交易但沒寫總結的日子：安靜的補寫入口（rest 純文字，hover 轉 ink） */
+.dayItems [contenteditable] { min-height: calc(7 * var(--rule-height)); }
+
+@media (max-width: 640px) {
+  .dayItems [contenteditable] { min-height: calc(5 * var(--rule-height)); }
+}
+
+.daily {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  text-align: left;
+  background: transparent;
+  padding: 2px 0 4px;
+  width: 100%;
+}
+
+.dailyTop {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.moodBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: var(--radius-input);
+  border: none;
+}
+
+.moodPos {
+  background: rgb(var(--brand-rgb) / 0.12);
+  color: var(--brand);
+}
+
+.moodWarn {
+  background: rgb(var(--amber-rgb) / 0.14);
+  color: var(--amber);
+}
+
+/* serif 例外：每日總結正文（board 11 核可，見 DESIGN_GUIDELINES 第 3 節） */
+.dailyBody {
+  font-family: var(--font-display);
+  font-size: 15px;
+  line-height: 1.75;
+  color: var(--ink);
+  margin: 0;
+}
+
+/* 單筆日記卡 */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 0;
+  text-align: left;
+  width: 100%;
+  border-top: 1px solid var(--line);
+}
+.card:hover, .daily:hover { background: var(--pill); }
+.cardTop {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+  align-items: center;
+  gap: 8px;
+}
+
+.badge { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; }
+
+.badgeLong {
+  background: var(--long-badge-bg);
+  color: var(--long-badge-ink);
+}
+
+.badgeShort {
+  background: var(--short-badge-bg);
+  color: var(--short-badge-ink);
+}
+
+.cardSym {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.cardR {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+.account {
+  font-size: 11.5px;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+
+.cardPnl {
+  max-width: 100%;
+  font: 600 17px var(--font-ui);
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+.cardSnippet,
+.foundSnippet {
+  font-size: 15px;
+  color: var(--sub);
+  line-height: 1.5;
+}
+
+.cardSnippet,
+.foundSnippet,
+.dailyBody,
+.tag,
+.moodBadge {
+  overflow-wrap: anywhere;
+}
+
+.cardSnippet {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.cardTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 9px;
+  border-radius: var(--radius-input);
+  background: var(--pill);
+  border: none;
+  color: var(--sub);
+}
+
+.tag.emotion {
+  background: rgb(var(--brand-rgb) / 0.1);
+  color: var(--brand);
+}
+
+.tagMistake {
+  background: rgb(var(--red-rgb) / 0.1);
+  color: var(--red);
+}
+
+.cardShots {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sub);
+}
+
+/* 空狀態 */
+.empty { display: grid; justify-items: center; gap: 14px; padding: 32px 12px; }
+.emptyTitle { color: var(--sub); font-size: 15px; }
+@media (max-width: 900px) {
+  .body {
+    display: block;
+  }
+  .sidebar { display: none; }
+  .sidebar[data-week] {
+    display: block;
+    position: relative;
+    top: auto;
+    border: 0;
+    padding: 0;
+    margin-bottom: 8px;
+  }
+  .sidebar .cal, .week { max-width: 520px; margin-inline: auto; }
+  .calGrid { gap: 1px; }
+  .calCell, .calDay { min-height: 40px; max-height: 52px; aspect-ratio: auto; }
+  .calStatValue { font-size: 20px; }
+  .calNav > button { width: 42px; height: 42px; }
+  .cal { padding-bottom: 8px; }
+  .search { max-width: none; }
+  /* 放大鏡就是搜尋欄，觸控與鍵盤沿用同一個 input、焦點及輸入法。 */
+  .toolbar[data-compact] { flex: 0 0 44px; order: 0; }
+  .toolbar[data-compact] .filters, .toolbar[data-compact] .rangeControls { display: none; }
+  .toolbar[data-compact] .search > div {
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    padding: 0;
+    justify-content: center;
+    background: var(--pill);
+    border-radius: 50%;
+    color: var(--ink);
+  }
+  .toolbar[data-compact] input {
+    cursor: pointer;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    border-radius: inherit;
+  }
+  .datePills {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 12px;
+    margin-bottom: 6px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .datePills::-webkit-scrollbar {
+    display: none;
+  }
+  .datePill {
+    flex-shrink: 0;
+    padding: 10px 14px;
+    min-height: 40px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--pill);
+    color: var(--sub);
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .datePillActive,
+  .datePillActive:hover {
+    background: var(--nav-active-bg);
+    border-color: var(--nav-active-bg);
+    color: var(--nav-active-text);
+  }
+}
+
+@media (max-width: 640px) {
+  .wrap {
+    gap: 10px;
+  }
+  .dayDate { font-size: 22px; }
+  .head { padding-bottom: 8px; }
+  .toolbar { gap: 6px; }
+  .filters { flex: 0 0 auto; }
+  .search { flex: 1 1 94px; order: 1; }
+  .rangeControls { order: 2; width: 100%; gap: 4px; flex-wrap: nowrap; }
+  .filterPill {
+    flex: 1 0 auto;
+    min-height: 40px;
+    padding: 6px 9px;
+    width: 44px;
+  }
+  .dayHead {
+    row-gap: 6px;
+  }
+  .feed {
+    gap: 18px;
+  }
+}

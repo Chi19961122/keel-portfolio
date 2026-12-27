@@ -1,0 +1,145 @@
+.panel {
+  --day-size: 33px;
+  position: fixed;
+  z-index: 60;
+  padding: 10px 12px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--card);
+  color: var(--ink);
+  box-shadow: var(--dropdown-shadow);
+}
+
+.header,
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.header {
+  margin-bottom: 6px;
+}
+
+.nav,
+.day {
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  border-radius: var(--radius-input);
+}
+
+.nav {
+  width: 34px;
+  height: 34px;
+  color: var(--sub);
+}
+
+.month {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: var(--radius-input);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.month[aria-expanded=true] svg { transform: rotate(180deg); }
+.month:hover, .months button:hover { background: var(--wash); }
+.nav:disabled { opacity: .42; }
+
+/* 四、五、六週與挑月份時共用高度。即使面板往上展開也不推動翻頁鈕。 */
+.grid, .months { height: calc(22px + 6 * (var(--day-size) + 2px)); }
+.months { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.months button { border-radius: var(--radius-input); font-size: 16px; }
+.months button[aria-pressed=true] { background: var(--brand-fill); color: var(--brand-fill-ink); }
+.months button[aria-current=date] { text-decoration: underline; text-underline-offset: .28em; }
+.grid {
+  grid-template-rows: 22px;
+  grid-auto-rows: 1fr;
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 2px;
+}
+
+.weekday {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--sub);
+  padding-bottom: 4px;
+}
+
+.day {
+  height: 100%;
+  font: 500 13px var(--font-mono);
+}
+
+.day[aria-current='date'] {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.nav:hover,
+.day:hover {
+  background: var(--pill);
+}
+
+.day.selected {
+  background: var(--radar-fill);
+  color: var(--brand);
+  border-radius: 0;
+}
+
+.day.end {
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  font-weight: 600;
+}
+
+.panel button:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 1px;
+  z-index: 1;
+}
+
+.caption {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  margin-top: 10px;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+.caption span {
+  color: var(--ink);
+  font: 500 12px/1.5 var(--font-mono);
+}
+
+.footer {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.footer button {
+  min-height: 34px;
+}
+
+.footer button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+@media (max-height: 480px) {
+  .panel { --day-size: 28px; }
+}

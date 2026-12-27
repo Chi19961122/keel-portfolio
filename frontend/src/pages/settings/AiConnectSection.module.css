@@ -1,0 +1,96 @@
+.section {
+  container-type: inline-size;
+  min-width: 0;
+}
+
+.section, .form, .copyField, .endpoint {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.section { gap: 16px; }
+
+.create, .copyRow, .tokenRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.copyRow { align-items: flex-start; }
+
+.create > :first-child, .copyRow > :first-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.label {
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.secret {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line);
+  background: var(--pill);
+  color: var(--ink);
+  font: 13px var(--font-mono);
+  resize: none;
+  overflow-wrap: anywhere;
+}
+
+.tokens {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tokenRow {
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.identity {
+  flex: 1 1 210px;
+  min-width: 0;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.identity > strong {
+  color: var(--ink);
+  font-size: 14px;
+  margin-right: 8px;
+}
+
+.identity :global(.mono) {
+  font-variant-numeric: tabular-nums;
+}
+
+.note, .wrap, .warning {
+  margin: 0;
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.warning { color: var(--red); }
+
+@container (max-width: 520px) {
+  .create { flex-direction: column; align-items: stretch; }
+}
+
+@media (max-width: 640px) {
+  .secret { font-size: 16px; }
+}

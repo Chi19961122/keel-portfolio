@@ -1,0 +1,10 @@
+.eclipse {
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: linear-gradient(90deg, transparent 50%, currentColor 50%);
+  transition: rotate var(--dur-enter) var(--ease);
+}
+button[aria-pressed='true'] .eclipse { rotate: 180deg; }
+@media (forced-colors: active) { .eclipse { border-left-width: 9px; } }

@@ -1,0 +1,10 @@
+.field {
+  flex: 0 0 auto;
+  min-width: 0;
+  width: 164px;
+  container-type: inline-size;
+}
+.field[data-filter-field='candle'] { width: 106px; }
+@media (max-width: 640px) {
+  .field[data-filter-field='candle'] { width: 76px; }
+}

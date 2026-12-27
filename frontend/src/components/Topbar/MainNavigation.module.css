@@ -1,0 +1,90 @@
+/* 依開放分頁均分位置。只有紙鍵和橙色壓痕移動，圖示與點擊區域都留在原位。 */
+.nav {
+  --key: 44px;
+  --rail: 0px;
+  display: grid;
+  grid-template-columns: repeat(var(--count), minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  position: relative;
+  grid-area: 1 / 2;
+  width: clamp(336px, 31vw, 426px);
+  height: 54px;
+  isolation: isolate;
+}
+
+
+.nav::before, .nav::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  left: calc(var(--rail) + (100% - 2 * var(--rail)) * (var(--active) + .5) / var(--count));
+  translate: -50% -50%;
+  transition: left 300ms var(--ease);
+}
+.nav::before {
+  top: calc(50% - 1px);
+  width: var(--key);
+  height: var(--key);
+  border-radius: 14px;
+  background: linear-gradient(168deg, var(--key-top), var(--key-face) 82%);
+  box-shadow:
+    inset 0 0 0 1px rgb(var(--brand-rgb) / .07),
+    inset 0 1px 1px rgb(255 255 255 / .36),
+    0 1.5px 0 var(--key-edge), 0 4px 7px -1px var(--key-shadow);
+}
+/* 三道短摺，與每日紙輪的三摺同向。 */
+.nav::after {
+  top: calc(50% + var(--key) / 2 - 5px);
+  width: 15px;
+  height: 3.5px;
+  background: repeating-linear-gradient(90deg, var(--sun), var(--sun) 3px, transparent 3px, transparent 5.2px);
+  transform: skewX(-18deg);
+}
+
+.item {
+  display: grid;
+  place-items: center;
+  position: relative;
+  width: 100%;
+  height: 48px;
+  min-width: 0;
+  padding: 0;
+  color: var(--icon);
+  border-radius: 15px;
+  transition: color var(--dur-fast), scale var(--dur-fast), background-color var(--dur-base);
+}
+.item svg { transition: translate var(--dur-enter) var(--ease); }
+.item[aria-current='page'] { background-color: var(--key-pressed); color: var(--ink); }
+.item[aria-current='page'] svg { stroke-width: 1.95; translate: 0 -3px; }
+@media (hover: hover) {
+  .item:hover:not([aria-current]) { color: var(--ink); }
+  .item:hover:not([aria-current]) svg { translate: 0 -2px; }
+}
+.nav:has(.item[aria-current]:active)::before { box-shadow: inset 0 0 0 1px var(--line); }
+
+@media (max-width: 1040px) {
+  .nav {
+    --rail: 8px;
+    --key: min(42px, (100vw - 32px) / var(--count));
+    position: fixed;
+    inset: auto 0 var(--dock-gap);
+    margin-inline: auto;
+    grid-area: auto;
+    z-index: 24;
+    width: min(422px, 100% - 16px);
+    height: calc(var(--dock-height) - var(--dock-gap));
+    padding-inline: var(--rail);
+    border-radius: 21px;
+    background: color-mix(in srgb, var(--pill) 83%, transparent);
+    box-shadow: inset 0 0 0 1px rgb(var(--brand-rgb) / .07), inset 0 1.5px 0 rgb(255 255 255 / .24), var(--dock-shadow);
+    backdrop-filter: blur(20px);
+  }
+}
+@media (max-width: 370px) {
+  .nav { --rail: 4px; width: calc(100% - 8px); --key: min(41px, (100vw - 24px) / var(--count)); }
+}
+@media (forced-colors: active) {
+  .nav { border: 1px solid CanvasText; }
+  .item[aria-current='page'] { outline: 2px solid Highlight; }
+}

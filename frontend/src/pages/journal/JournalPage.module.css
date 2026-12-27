@@ -1,0 +1,31 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: var(--page-title);
+  font-weight: 515;
+  letter-spacing: -.035em;
+  margin: 0;
+}
+
+.card {
+  border-top: 1px solid var(--line);
+  padding: 24px 0;
+}
+
+/* 手機延用內容外緣。 */
+@media (max-width: 640px) {
+  .card {
+    padding: 14px 0;
+  }
+}

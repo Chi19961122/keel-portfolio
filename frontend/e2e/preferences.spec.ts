@@ -1,0 +1,31 @@
+import { expect, test } from '@playwright/test';
+
+test('顯示偏好在重整和手機版都保留，下一個登入者從自己的設定開始', async ({ page }) => {
+  await page.goto('/', { waitUntil: 'domcontentloaded' });
+  const customize = page.getByRole('button', { name: 'Customize' });
+  const metrics = page.getByRole('group', { name: 'Overview metrics' });
+  const maxdd = page.getByRole('switch', { name: 'Max Drawdown', exact: true });
+  const cents = page.getByRole('switch', { name: 'Show cents', exact: true });
+  await customize.click();
+  await expect(maxdd).toBeChecked();
+  await expect(cents).not.toBeChecked();
+  await cents.click();
+  await maxdd.click();
+  await page.keyboard.press('Escape');
+  await expect(metrics).not.toContainText('Max Drawdown');
+  await page.setViewportSize({ width: 375, height: 800 });
+  await page.reload({ waitUntil: 'domcontentloaded' });
+  await customize.click();
+  await expect(maxdd).not.toBeChecked();
+  await expect(cents).toBeChecked();
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.getByRole('button', { name: 'User menu · KD' }).click();
+  await page.getByRole('button', { name: 'Log Out' }).click();
+  await page.getByLabel('Email', { exact: true }).fill('another@example.invalid');
+  await page.getByLabel('Password', { exact: true }).fill('whatever123');
+  await page.getByRole('button', { name: 'Log In', exact: true }).click();
+  await customize.click();
+  await expect(maxdd).toBeChecked();
+  await expect(cents).not.toBeChecked();
+});

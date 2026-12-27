@@ -1,0 +1,91 @@
+.entry {
+  display: flex;
+  gap: 8px;
+  max-width: 420px;
+}
+
+.add {
+  padding: 10px 14px;
+  color: var(--nav-active-text);
+  background: var(--nav-active-bg);
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: var(--radius-input);
+}
+
+.add:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.error,
+.pending {
+  margin-top: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--red);
+}
+
+.pending {
+  color: var(--sub);
+}
+
+.wrap {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+/* C1 可刪除 tag chip：rest 純文字（無底無框）／hover 淡底 */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 3px 2px 12px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  border-radius: var(--radius-input);
+  background: var(--pill);
+  border: 1px solid var(--line);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+  transition: background var(--dur-fast) var(--ease);
+}
+
+.chip:not(:has(button)) {
+  padding: 8px 12px;
+}
+
+.remove {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--icon);
+  flex: 0 0 32px;
+  height: 32px;
+}
+
+.remove:hover {
+  background: var(--card);
+  border-radius: var(--radius-input);
+  color: var(--red);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  min-height: 40px;
+  padding: 7px 12px;
+  border-radius: var(--radius-input);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+}
+
+.input::placeholder {
+  color: var(--sub);
+}

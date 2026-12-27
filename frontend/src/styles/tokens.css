@@ -1,0 +1,145 @@
+/* Keel 日輪。紙面、墨色和日橙的用途見 DESIGN_GUIDELINES.md。 */
+@font-face {
+  font-family: 'Geist';
+  src: url('../assets/geist.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root, :root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f5f2;
+  --card: #fff;
+  --pill: #ebebe6;
+  --ink: #1d1e1d;
+  --sub: #63645f;
+  --icon: #50514c;
+  --faint: #85867f;
+  --line: #dadbd4;
+  --line-strong: #adaea7;
+  --wash: rgb(35 33 26 / 0.055);
+  --sun: #ff5015;
+  --warm: #bd3600;
+  --paper-light: #fffefa;
+  --paper-mid: #e9e8e4;
+  --paper-shadow: #c4c3be;
+  --paper-crease: rgb(48 39 28 / .36);
+  --paper-shade: rgb(58 46 34 / .26);
+  --paper-lip: rgb(255 255 251 / .8);
+  --brand-rgb: 29 30 29;
+  --brand-fill-ink: #fff;
+  --green-rgb: 0 107 86;
+  --red-rgb: 175 56 40;
+  --amber-rgb: 128 79 16;
+  --tint-green-bg: #dcefe7;
+  --tint-red-bg: #fbe7df;
+  --short-badge-bg: #f5ead6;
+  --modal-shadow: 0 2px 4px rgb(29 30 29 / 0.04), 0 24px 74px rgb(37 35 24 / 0.2);
+  --dropdown-shadow: 0 2px 4px rgb(29 30 29 / 0.04), 0 14px 38px rgb(37 35 24 / 0.12);
+  --overlay: rgb(22 21 19 / 0.36);
+  --key-edge: rgb(64 47 25 / .12);
+  --key-shadow: rgb(54 42 20 / .13);
+  --key-top: #fff;
+  --key-face: #fbfbf8;
+  --key-pressed: rgb(64 47 25 / .025);
+  --dock: rgb(255 255 252 / 0.9);
+  --dock-shadow: 0 1px 3px rgb(29 30 29 / 0.05), 0 8px 28px rgb(35 32 21 / 0.09);
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #1a1b1d;
+  --card: #242527;
+  --pill: #303133;
+  --ink: #f1f1ef;
+  --sub: #bfc0bd;
+  --icon: #cdcecb;
+  --faint: #969793;
+  --line: #393b3d;
+  --line-strong: #686a6c;
+  --wash: rgb(252 252 252 / 0.08);
+  --sun: #ff6f35;
+  --warm: #ff8249;
+  --paper-light: #a1a2a2;
+  --paper-mid: #676868;
+  --paper-shadow: #343638;
+  --paper-crease: rgb(4 4 4 / .45);
+  --paper-shade: rgb(0 0 0 / .65);
+  --paper-lip: rgb(255 255 251 / .28);
+  --brand-rgb: 241 241 239;
+  --brand-fill-ink: #1a1b1d;
+  --green-rgb: 139 215 190;
+  --red-rgb: 248 163 145;
+  --amber-rgb: 248 211 148;
+  --tint-green-bg: #1e3330;
+  --tint-red-bg: #3c2926;
+  --short-badge-bg: #3c332a;
+  --modal-shadow: 0 24px 72px rgb(0 0 0 / 0.5);
+  --dropdown-shadow: 0 12px 36px rgb(0 0 0 / 0.42);
+  --overlay: rgb(0 0 0 / 0.64);
+  --key-edge: rgb(0 0 0 / .5);
+  --key-shadow: rgb(0 0 0 / .38);
+  --key-top: #47484b;
+  --key-face: #323337;
+  --key-pressed: rgb(255 255 255 / .04);
+  --dock: rgb(39 40 42 / 0.94);
+  --dock-shadow: 0 8px 26px rgb(0 0 0 / 0.24);
+}
+
+:root {
+  --preview-day: #f5f5f2;
+  --preview-night: #1a1b1d;
+  --brand: rgb(var(--brand-rgb));
+  --brand-fill: var(--brand);
+  --green: rgb(var(--green-rgb));
+  --red: rgb(var(--red-rgb));
+  --amber: rgb(var(--amber-rgb));
+  --chart-green: var(--green);
+  --chart-red: var(--red);
+  --chart-amber: var(--amber);
+  --chart-brand: var(--brand);
+  --nav-active-bg: var(--brand-fill);
+  --nav-active-text: var(--brand-fill-ink);
+  --radar-fill: rgb(var(--brand-rgb) / 0.11);
+  --radar-line: var(--line-strong);
+  --long-badge-bg: var(--pill);
+  --long-badge-ink: var(--brand);
+  --short-badge-ink: var(--amber);
+  --tint-neutral-bg: var(--pill);
+  --tint-neutral-ink: var(--sub);
+  --tint-green-ink: var(--green);
+  --tint-red-ink: var(--red);
+  --score-gradient: linear-gradient(90deg, var(--red), var(--amber), var(--green));
+  --font-ui: 'Geist', -apple-system, 'Segoe UI', 'PingFang TC', 'Microsoft JhengHei UI', 'Microsoft JhengHei', system-ui, sans-serif;
+  --font-mono: 'Cascadia Mono', Consolas, 'SFMono-Regular', ui-monospace, monospace;
+  --font-display: var(--font-ui);
+  --font-figure: var(--font-ui);
+  --page-title: clamp(28px, 2.6vw, 41px);
+  --font-brand: 'Geist', var(--font-ui);
+  --radius-pill: 999px;
+  --radius-card: 18px;
+  --radius-input: 12px;
+  --maxw: 1600px;
+  --gutter: clamp(28px, 5vw, 100px);
+  --bar-height: clamp(68px, 8.8svh, 94px);
+  --dock-gap: 0px;
+  --dock-height: 0px;
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-enter: 260ms;
+  --ease: cubic-bezier(0.18, 0.8, 0.26, 1);
+}
+@media (max-width: 1040px) {
+  :root {
+    --dock-gap: calc(12px + env(safe-area-inset-bottom, 0px));
+    --dock-height: calc(58px + var(--dock-gap));
+  }
+}
+@media (max-width: 900px) {
+  :root {
+    --bar-height: 56px;
+    --dock-gap: calc(9px + env(safe-area-inset-bottom, 0px));
+    --dock-height: calc(56px + var(--dock-gap));
+    --gutter: clamp(14px, 4.5vw, 28px);
+  }
+}

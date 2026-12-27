@@ -1,0 +1,13 @@
+services:
+  portfolio:
+    build: .
+    image: keel-portfolio:local
+    ports:
+      - "${KEEL_BIND:-127.0.0.1}:${KEEL_PORT:-3000}:8080"
+    environment:
+      - KEEL_PREVIEW_HOST
+    mem_limit: 512m
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 10s

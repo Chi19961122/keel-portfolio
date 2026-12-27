@@ -1,0 +1,76 @@
+.pageWrap,
+.sectionWrap,
+.overlayPanel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: var(--sub);
+}
+
+.pageWrap {
+  padding: 80px 24px;
+  min-height: 320px;
+}
+
+.sectionWrap {
+  padding: 32px 20px;
+}
+
+.overlayBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--overlay);
+  backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.overlayPanel {
+  padding: 32px 28px;
+  max-width: calc(100vw - 32px);
+  max-height: 100%;
+  overflow-y: auto;
+  justify-content: safe center;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: var(--modal-shadow);
+}
+
+.icon {
+  color: var(--red);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  color: var(--ink);
+  font-size: clamp(22px, 2vw, 29px);
+  line-height: 1.25;
+  letter-spacing: -.025em;
+}
+
+.sectionWrap .title,
+.overlayPanel .title {
+  font-size: 18px;
+}
+
+.message {
+  font-size: 13px;
+  color: var(--sub);
+  max-width: 360px;
+  line-height: 1.6;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}

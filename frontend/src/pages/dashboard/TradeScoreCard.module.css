@@ -1,0 +1,113 @@
+.card {
+  --radar-height: 240px;
+  min-height: calc(204px + var(--radar-height));
+  min-width: 0;
+  border-top: 1px solid var(--line);
+  padding-block: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -.025em;
+}
+
+.chart { height: var(--radar-height); }
+@media (max-width: 400px) {
+  .card { --radar-height: clamp(172px, 100vw - 146px, 240px); }
+}
+.emptyAxes {
+  display: grid;
+  align-content: center;
+  margin: 0;
+  flex: 1;
+  font-size: 13px;
+  color: var(--sub);
+}
+.emptyAxes div {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 0;
+}
+.emptyAxes div + div { border-top: 1px solid var(--line); }
+.emptyAxes dd { margin: 0; }
+.heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 44px; gap: 6px; }
+.scoreValue { font: 500 26px var(--font-figure); letter-spacing: -.035em; font-variant-numeric: tabular-nums; }
+.scoreValue small { font-size: 13px; color: var(--sub); }
+.gradientBar {
+  position: relative;
+  width: 78%;
+  margin: 8px auto;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--score-gradient);
+}
+
+.marker {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--ink);
+  border: 2px solid var(--card);
+  transform: translate(-50%, -50%);
+}
+
+/* 分數說明（持續可見，非 hover-only）：資訊性文字用 --sub（對比契約） */
+.caption {
+  font-size: 12px;
+  color: var(--sub);
+  text-align: center;
+  margin-inline: auto;
+  max-width: 42ch;
+  text-wrap: balance;
+  line-height: 1.5;
+}
+
+.details {
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+
+.details summary {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  min-height: 44px;
+  gap: 8px;
+  margin: 0 auto;
+  cursor: pointer;
+  border-radius: var(--radius-pill);
+  color: var(--brand);
+  list-style: none;
+}
+.details summary::-webkit-details-marker { display: none; }
+.details summary:hover { background: var(--pill); }
+.details[open] summary svg:last-child { transform: rotate(180deg); }
+
+.details dl { margin: 4px 0 0; }
+
+.details dl > div {
+  padding-block: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.details dt { font-weight: 600; }
+
+.details dd {
+  margin: 4px 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  color: var(--sub);
+}
+
+.details dd span:last-child { white-space: nowrap; }

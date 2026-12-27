@@ -1,0 +1,345 @@
+.page { display: flex; flex-direction: column; gap: 22px; }
+
+.kpiRow {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr 1fr .85fr;
+  gap: clamp(14px, 2vw, 30px);
+  margin: 0;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 6px;
+  min-width: 0;
+  padding: 12px;
+  text-align: left;
+  overflow-wrap: anywhere;
+  container-type: inline-size;
+}
+
+.metric:first-child { padding-inline-start: 0; }
+/* 淨額是主要數字。成本和出金可直接篩選，底色跟隨選取狀態。 */
+.metric:first-child .value { font-size: clamp(24px, 15.2cqi, 68px); font-weight: 380; color: var(--ink); --minor-scale: .64em; }
+.metric > [aria-hidden='true']:last-child { margin-block-start: auto; }
+.kpiRow > .metric:last-child { align-items: flex-end; text-align: end; }
+button.metric {
+  border-radius: var(--radius-input);
+  transition: background-color var(--dur-fast) var(--ease);
+}
+button.metric:hover { background: var(--pill); }
+button.metric[aria-pressed='true'] {
+  background: var(--wash);
+  box-shadow: inset 0 -2px var(--sun);
+}
+button.metric[aria-pressed='true'] .caption { color: var(--brand); }
+
+.caption, .category, .scope {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 13px/1.4 var(--font-ui);
+  color: var(--sub);
+}
+
+.category svg, .caption svg { flex: none; }
+.category[data-income] { color: var(--green); }
+.indicator { margin-inline-start: 4px; color: var(--brand); }
+.value {
+  font: 445 clamp(18px, 10cqi, 32px)/1.16 var(--font-figure);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.035em;
+}
+.kpiRow [data-tone='green'] { color: var(--green); }
+.kpiRow [data-tone='red'] { color: var(--red); }
+
+.filterBar,
+.filters {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  min-width: 0;
+}
+
+.filterBar[hidden], .filters[hidden] {
+  display: none;
+}
+
+.filterBar { flex: 1; }
+.reset { width: 44px; height: 44px; flex: none; display: flex; }
+.filters {
+  flex: 1 1 400px;
+  max-width: 820px;
+}
+
+.filters > div:not([data-filter-field]) { max-width: 340px; flex: 1 1 0; }
+
+.applied {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.txCard[data-located],
+.row[data-located] {
+  background: rgb(var(--brand-rgb) / 0.07);
+  box-shadow: inset 3px 0 var(--brand);
+}
+
+.toolbar { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.groupHeader {
+  display: flex;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-top: 4px;
+}
+
+.groupInfo {
+  display: flex;
+  align-items: baseline;
+  flex: 1 1 200px;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.groupLabel {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.subtotals {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px 26px;
+  margin: 0;
+}
+
+.subtotals > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.subtotals dt {
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.subtotals dd {
+  font: 400 14px var(--font-ui);
+  font-variant-numeric: tabular-nums;
+  margin: 0;
+}
+
+.subtotals > div:last-child dd {
+  font-weight: 600;
+}
+
+.tableCard { overflow-x: auto; }
+
+.dateCol { width: 13%; }
+.accountCol { width: 23%; }
+.typeCol { width: 17%; }
+.moneyCol { width: 16%; }
+.actionsCol { width: 124px; }
+.table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.table thead th {
+  text-align: left;
+  padding: 11px 12px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sub);
+  border-bottom: 1px solid var(--line);
+}
+
+.num {
+  text-align: right !important;
+}
+
+.row {
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease);
+}
+
+.row:hover {
+  background: var(--pill);
+}
+
+.table tbody td {
+  padding: 9px 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+  color: var(--ink);
+}
+
+.table tbody td:first-child {
+  font-family: var(--font-ui);
+  color: var(--sub);
+}
+
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.mono {
+  font-family: var(--font-ui);
+  text-align: right;
+  font-weight: 600;
+}
+
+.note, .table tbody td.note {
+  color: var(--sub);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.table tbody td.note { max-width: 300px; font-size: 13px; }
+.table thead .num + th, .table tbody .mono + td { padding-inline-start: 26px; }
+.table tbody td:not(.note) { max-width: 230px; }
+.table thead svg { vertical-align: middle; }
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 4px;
+}
+
+.actions button:hover { box-shadow: inset 0 0 0 1px var(--line-strong); }
+
+.empty {
+  padding: 48px 16px;
+  text-align: center;
+  color: var(--sub);
+  font-size: 13px;
+}
+
+@media (max-width: 900px) {
+  .filterBar, .filters { gap: 8px; }
+  .filterBar { flex-basis: 100%; }
+
+  .filters > div:not([data-filter-field]) { max-width: 100%; }
+
+  .subtotals {
+    gap: 6px 14px;
+  }
+
+  .subtotals > div {
+    display: grid;
+    gap: 2px;
+    text-align: right;
+  }
+
+  .kpiRow {
+    gap: 10px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .cardList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 292px), 1fr));
+    gap: 10px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .txCard {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid var(--line);
+    padding: 14px 0 2px;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+  }
+
+  .txCardTop, .txCardMeta {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 5px 12px;
+  }
+
+  .txCardTop {
+    font-size: 13.5px;
+    flex-wrap: wrap;
+  }
+
+  .txCardTop strong:last-child { font: 600 18px var(--font-ui); font-variant-numeric: tabular-nums; margin-inline-start: auto; }
+  .txCardTop time { font-family: var(--font-ui); min-width: 5ch; color: var(--sub); }
+  .txCardTop .category { min-width: 24px; }
+  .txCardTop { justify-content: flex-start; align-items: center; }
+  .txCardMeta { align-items: center; }
+  .txCardMeta .actions { flex: none; max-width: 100%; margin-block: 0; }
+  .txCardMeta > div:first-child { min-width: 0; }
+  .txCardMeta { font-size: 12px; color: var(--sub); }
+  .txCardMeta > div:first-child:empty { flex: 1; }
+
+  .actions { margin-top: auto; }
+  .actions [data-restore] { margin-right: auto; }
+  .actions button { min-height: 44px; min-width: 44px; }
+}
+
+@media (max-width: 640px) {
+  .page { gap: 14px; }
+  .cardList { gap: 0; }
+  .kpiRow { padding-bottom: 10px; gap: 8px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .value { font-size: clamp(15px, 12.5cqi, 20px); }
+  .metric { padding: 10px; gap: 5px; }
+  .metric:first-child { padding-inline-start: 0; }
+  .metric:nth-child(even) { padding-inline-start: 0; }
+  .metric:nth-child(n+3) { padding-inline-end: 0; }
+  .metric:first-child .value { font-size: clamp(18px, 17.2cqi, 34px); }
+  .caption { font-size: 12px; gap: 4px; }
+  .kpiRow > :nth-child(4) { grid-row: 1; grid-column: 2; }
+  .filters:not([hidden]) {
+    display: grid;
+    flex-basis: 100%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .filters [data-filter-field] { width: 100%; }
+  .filters > div:not([data-filter-field]) { grid-column: 1 / -1; min-height: 44px; }
+  .groupHeader { gap: 8px; }
+  .subtotals {
+    width: 100%;
+    gap: 8px;
+    justify-content: space-between;
+  }
+  .subtotals dd { font-size: 12px; }
+  .subtotals > div:first-child { text-align: left; }
+
+  .page .addBtn { display: none; }
+}

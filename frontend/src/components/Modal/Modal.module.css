@@ -1,0 +1,173 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: var(--overlay);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.panel {
+  /* 窄螢幕時保留左右邊距 */
+  max-width: calc(100vw - 32px);
+  max-height: min(94dvh, 100dvh - 28px);
+  overscroll-behavior: contain;
+  overflow-y: auto;
+  background: var(--card);
+  border-radius: calc(var(--radius-card) + 5px);
+  border: 1px solid rgb(var(--brand-rgb) / .09);
+  box-shadow: inset 0 2px 0 rgb(255 255 255 / .1), var(--modal-shadow);
+  scrollbar-width: thin;
+  transition: translate var(--dur-enter) var(--ease);
+}
+.panel[data-pulling] { transition: none; }
+.pull { display: none; }
+.header > div { min-width: 0; overflow-wrap: anywhere; }
+.header::before {
+  content: '';
+  flex: none;
+  width: 12px;
+  height: 19px;
+  transform: skewX(-17deg);
+  background: repeating-linear-gradient(90deg, var(--sun) 0 3px, transparent 3px 4.5px);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 22px 14px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 27px);
+  line-height: 1.24;
+  letter-spacing: -.032em;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.subtitle {
+  font-size: 12.5px;
+  color: var(--sub);
+  margin-top: 3px;
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-left: auto;
+  border-radius: 50%;
+  background: var(--wash);
+  color: var(--sub);
+  flex-shrink: 0;
+}
+
+.close:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+.body {
+  padding: 0 22px 20px;
+}
+
+.stickyFooter {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 10px 22px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--radius-card) var(--radius-card);
+}
+
+/* 底部表單的觸控把手與標題共用頁面安全區。 */
+@media (max-width: 640px) {
+  .overlay {
+    align-items: flex-end;
+    padding: 0;
+  }
+  .panel {
+    /* 覆蓋 Modal 以 inline style 設定的固定寬度 */
+    width: 100% !important;
+    max-width: 100%;
+    max-height: calc(100% - max(env(safe-area-inset-top, 0px), 14px));
+    border-radius: 22px 22px 0 0;
+    border-bottom: none;
+    /* padding-top 必須是 0：.panel 是捲動容器，overflow 裁切到 padding box——
+       任何 padding-top 都會變成 sticky 釘頂列(top:0)上方的透視縫，
+       捲上來的內容會從縫裡穿出（AddEditTradeModal 的 NET P&L 列實測破版）。
+       原本的 8px 上緣間距移進下方拖曳把手的 margin，視覺不變。 */
+    padding: 0;
+  }
+  .pull {
+    display: grid;
+    place-items: center;
+    width: 136px;
+    height: 24px;
+    margin: 0 auto;
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .pull::after {
+    content: '';
+    width: 43px;
+    height: 4px;
+    border-radius: var(--radius-pill);
+    background: var(--line-strong);
+    transition: background-color var(--dur-fast);
+  }
+  .pull:active { cursor: grabbing; }
+  .pull:active::after { background: var(--warm); }
+  .header { padding: 0 18px 10px; gap: 10px; }
+  .header::before { width: 10px; height: 15px; }
+  .title { font-size: 20px; }
+  .close { width: 42px; height: 42px; }
+  .body {
+    padding: 0 18px 26px;
+  }
+  .footer {
+    padding: 10px 18px calc(10px + env(safe-area-inset-bottom, 0px));
+    border-radius: 0;
+  }
+}
+
+/* 遮罩立即回應。只合成面板，避免整頁模糊、文字縮放及內外兩次淡入。 */
+@keyframes modalPanelIn {
+  from { opacity: .72; transform: translateY(var(--panel-offset, 5px)); }
+  to { opacity: 1; transform: none; }
+}
+
+/* 短暫下載只顯示遮罩。仍能用 Esc 取消，若下載較久才出現讀取卡。 */
+@keyframes pendingPanel {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .panel {
+    animation: modalPanelIn var(--dur-fast) var(--ease);
+  }
+  .panel[data-pending] { animation: pendingPanel var(--dur-fast) var(--ease) var(--dur-fast) backwards; }
+  .panel[data-pulling] { animation: none; }
+}
+
+@media (max-width: 640px) {
+  .panel { --panel-offset: 10px; }
+}

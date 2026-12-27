@@ -1,0 +1,29 @@
+.curve {
+  position: relative;
+  grid-area: line;
+  height: var(--curve-height);
+  min-width: 0;
+  margin: 2px -7px 0;
+}
+.readout {
+  position: absolute;
+  right: 6px;
+  bottom: calc(100% + 2px);
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 5px 9px;
+  color: var(--brand-fill-ink);
+  background: var(--brand-fill);
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast);
+}
+.readout time { font-size: 12px; }
+.curve:focus-within .readout, .curve:active .readout { opacity: 1; }
+@media (max-width: 760px) {
+  .curve { height: 54px; margin: 0 -6px; align-self: end; }
+}

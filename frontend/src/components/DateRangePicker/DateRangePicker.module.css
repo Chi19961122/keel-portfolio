@@ -1,0 +1,88 @@
+.root {
+  position: relative;
+  width: 126px;
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+
+/* C1 date-trigger：rest 透明無框／hover 淡底 */
+.trigger {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 6px;
+  min-height: 44px;
+  border-radius: var(--radius-input);
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.trigger:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+.trigger svg {
+  flex-shrink: 0;
+}
+
+.hasValue {
+  display: grid;
+  text-align: right;
+  line-height: 1.35;
+  white-space: nowrap;
+  color: var(--ink);
+  font-family: var(--font-mono);
+}
+
+.footerRight {
+  display: flex;
+  gap: 8px;
+}
+
+.quickPills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* C1 日期快捷 chips：rest 純文字／hover 淡底 */
+.quickPills button {
+  display: grid;
+  place-items: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 6px 12px;
+  border-radius: var(--radius-input);
+  border: none;
+  background: transparent;
+  color: var(--sub);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
+}
+
+.quickPills button:hover {
+  color: var(--ink);
+  background: var(--pill);
+}
+
+.quickPills button[aria-pressed="true"] {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .root { width: clamp(102px, 30vw, 126px); }
+  .trigger { padding-inline: 3px; gap: 3px; }
+  .hasValue { font-size: 11px; }
+  .quickPills { flex: 1; min-width: 0; gap: 2px; flex-wrap: nowrap; }
+  .quickPills button { flex: 1; min-width: 0; min-height: 44px; padding: 4px 0; }
+}

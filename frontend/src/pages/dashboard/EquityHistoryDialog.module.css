@@ -1,0 +1,25 @@
+.total {
+  font: 600 18px var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
+.caption {
+  color: var(--sub);
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.scroll {
+  /* 標題、關閉鍵與換頁列留在面板裡，說明與明細只用同一層捲動。 */
+  max-height: clamp(100px, 88dvh - 210px, 620px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-bottom: 1px solid var(--line);
+}
+
+.list {
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0 6px 0 0;
+}

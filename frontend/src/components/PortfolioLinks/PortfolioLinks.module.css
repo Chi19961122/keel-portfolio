@@ -1,0 +1,23 @@
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 16px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  color: var(--sub);
+  text-decoration: none;
+}
+.links a:is(:hover, :focus-visible) {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.links span { height: 12px; border-left: 1px solid var(--line-strong); }

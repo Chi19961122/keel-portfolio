@@ -1,0 +1,10 @@
+.index {
+  width: clamp(58px, 5.4vw, 82px);
+  flex: none;
+  display: block;
+  filter: drop-shadow(1px 3px 2px var(--paper-shade));
+  margin-bottom: -.5em;
+}
+@media (max-width: 640px) {
+  .index { width: 44px; margin-bottom: -.38em; }
+}

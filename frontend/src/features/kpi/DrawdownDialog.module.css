@@ -1,0 +1,70 @@
+.total {
+  font: 600 20px var(--font-mono);
+  color: var(--red);
+}
+
+.extremes,
+.links {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 0;
+}
+
+.extremes {
+  padding: 14px 0;
+  border-block: 1px solid var(--line);
+}
+
+.extremes > div {
+  flex: 1 1 118px;
+}
+
+.extremes dt,
+.extremes dd,
+.caption {
+  margin: 0;
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.extremes dd:first-of-type {
+  font: 600 16px / 1.6 var(--font-mono);
+  color: var(--ink);
+}
+
+.caption {
+  margin: 12px 0 8px;
+}
+
+.list {
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links {
+  justify-content: space-between;
+  gap: 0 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+
+.links button,
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  min-height: 44px;
+  text-align: left;
+}
+
+.links button:hover,
+.more:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

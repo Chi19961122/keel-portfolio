@@ -1,0 +1,89 @@
+/*
+ * 全域 toast 顯示區：避開目前的選單，z-index 高於 Modal/Dropdown（見同僚元件的 40/50/60）。
+ */
+.viewport {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: calc(100vw - 32px);
+  max-width: 420px;
+  pointer-events: none;
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 6px 6px 16px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 0 var(--key-edge), var(--dropdown-shadow);
+  pointer-events: auto;
+}
+
+.text {
+  flex: 1;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.close {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-input);
+  color: var(--sub);
+  flex-shrink: 0;
+}
+
+.close:hover {
+  background: var(--pill);
+  color: var(--ink);
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast {
+    animation: toastIn var(--dur-base) var(--ease) both;
+  }
+}
+
+/* 手機（≤640px）：app-shell 收斂到 520px 置中，toast 跟著收斂寬度、貼近頂端安全區 */
+@media (max-width: 640px) {
+  .viewport {
+    top: max(12px, env(safe-area-inset-top));
+    width: calc(100% - 32px);
+  }
+}
+
+/* 桌機頁首現在是主選單，通知靠右下。對話框開啟時保留底部操作。 */
+@media (min-width: 1041px) {
+  body:not(:has([aria-modal='true'])) .viewport {
+    top: auto;
+    bottom: 24px;
+    left: auto;
+    right: 24px;
+    transform: none;
+    width: min(380px, calc(100vw - 48px));
+  }
+}

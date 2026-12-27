@@ -1,0 +1,6 @@
+/* Journal 彈窗薄殼：標題列與展開鈕（編輯器樣式見 JournalEditor.module.css） */
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}

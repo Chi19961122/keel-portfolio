@@ -1,0 +1,46 @@
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.actions:has([data-restore]) {
+  flex-wrap: wrap;
+  max-width: 158px;
+  margin-inline-start: auto;
+}
+
+.actions [data-restore] {
+  flex-basis: 100%;
+  margin-top: 4px;
+}
+
+.actions button {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding-inline: 8px;
+  border-radius: var(--radius-pill);
+  color: var(--icon);
+  font: 600 12px var(--font-ui);
+  white-space: nowrap;
+}
+
+.actions button:hover, .actions button:focus-visible {
+  color: var(--ink);
+  background: var(--pill);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+}
+
+@media (max-width: 1060px) {
+  .actions button {
+    min-height: 42px;
+    min-width: 42px;
+    padding-inline: 10px;
+  }
+
+}

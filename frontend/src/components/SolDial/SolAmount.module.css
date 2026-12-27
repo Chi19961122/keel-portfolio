@@ -1,0 +1,7 @@
+.amount {
+  font-family: var(--font-figure);
+  font-variant-numeric: proportional-nums;
+  letter-spacing: -.052em;
+}
+.amount small { font-size: var(--minor-scale, .72em); font-weight: 425; letter-spacing: -.045em; }
+.amount small:first-child { margin-inline-end: .06em; }

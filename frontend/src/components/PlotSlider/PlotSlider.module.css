@@ -1,0 +1,19 @@
+/* 繪圖區上方 8px、下方 30px 為 X 軸，選取位置由圖表元件顯示。 */
+.scrub {
+  position: absolute;
+  top: 8px;
+  height: calc(100% - 38px);
+  padding: 0;
+  margin: 0;
+  border: 0;
+  cursor: ew-resize;
+  background: transparent;
+  touch-action: pan-y;
+  appearance: none;
+}
+.scrub::-webkit-slider-thumb { appearance: none; width: 1px; height: 100%; background: transparent; }
+.scrub::-moz-range-thumb { width: 1px; background: transparent; border: 0; }
+.scrub::-moz-range-track { background: transparent; border: 0; }
+.scrub:focus-visible { outline: 2px solid var(--brand); outline-offset: 6px; }
+.scrub[data-compact] { top: 0; height: 100%; }
+.scrub[data-compact]:focus-visible { outline-offset: 1px; border-radius: 6px; }

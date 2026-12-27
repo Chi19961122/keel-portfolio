@@ -1,0 +1,60 @@
+.scopes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.scopes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-input);
+  background: var(--pill);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.scopes li > svg { flex: none; color: var(--icon); margin-top: 1px; }
+
+.note, .warning {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--sub);
+  overflow-wrap: anywhere;
+}
+
+.warning { color: var(--red); }
+
+/* 圖示鍵下方的文字說明：拒絕在左、允許在中，對齊 .authLinks 的三欄。 */
+.legend {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: min(100%, 240px);
+  align-self: center;
+  margin-top: -10px;
+  justify-items: center;
+  font-size: 12px;
+  color: var(--sub);
+}
+
+.actions {
+  display: flex;
+  justify-content: center;
+}
+
+.textButton {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill);
+  background: var(--brand-fill);
+  color: var(--brand-fill-ink);
+  font-size: 14px;
+}
+
+.textButton:hover { background: var(--warm); }
