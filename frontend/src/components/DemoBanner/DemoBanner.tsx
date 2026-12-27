@@ -3,7 +3,9 @@ import { useTranslation } from 'react-i18next';
 import { useUiStore } from '@/store/uiStore';
 import { todayISO } from '@/lib/today';
 import { Icon } from '@/components/Icon/Icon';
+import { PORTFOLIO } from '@/lib/apiConfig';
 import { DemoExample } from './DemoExample';
+import { InvestmentExample } from './InvestmentExample';
 import styles from './DemoBanner.module.css';
 
 /**
@@ -18,6 +20,7 @@ import styles from './DemoBanner.module.css';
  * 不該在每次換頁時被螢幕閱讀器重新播報。
  */
 export function DemoBanner() {
+  const Example = PORTFOLIO ? InvestmentExample : DemoExample;
   const { t } = useTranslation();
   const [showExample, setShowExample] = useState(false);
   const inJournal = useUiStore((s) => s.journalPageTrade !== null);
@@ -35,7 +38,7 @@ export function DemoBanner() {
         </button>
       </div>
       {showExample && (
-        <DemoExample onClose={() => setShowExample(false)} onPractice={inJournal ? undefined : practice} />
+        <Example onClose={() => setShowExample(false)} onPractice={inJournal ? undefined : practice} />
       )}
     </div>
   );

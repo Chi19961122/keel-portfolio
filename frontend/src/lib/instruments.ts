@@ -1,11 +1,12 @@
+import { PORTFOLIO } from './apiConfig';
 import type { Instrument } from '@/types/trade';
 
 /**
- * 16 檔 CME 期貨商品規格（與後端 Migration0017 seed 一致）。
+ * 16 組測試用商品規格。正式示範頁使用 lib/etfs.json。
  * mock 模式（無 VITE_API_BASE_URL）直接使用；API 模式改由 GET /api/instruments 取得權威值
  * （見 features/instruments/useInstruments.ts）。
  */
-export const INSTRUMENTS: Instrument[] = [
+export const INSTRUMENTS: Instrument[] = PORTFOLIO ? [] : [
   // 股票指數
   { symbol: 'MNQ', name: 'Micro E-mini Nasdaq-100', pointValue: 2, tickSize: 0.25, roundTripFee: 1.34 },
   { symbol: 'NQ', name: 'E-mini Nasdaq-100', pointValue: 20, tickSize: 0.25, roundTripFee: 4.28 },
@@ -28,7 +29,7 @@ export const INSTRUMENTS: Instrument[] = [
   { symbol: '6E', name: 'Euro FX', pointValue: 125000, tickSize: 0.00005, roundTripFee: 4.28 },
 ];
 
-// 期貨合約月份字母（CME 標準）：F=1月 G=2月 H=3月 J=4月 K=5月 M=6月 N=7月 Q=8月 U=9月 V=10月 X=11月 Z=12月。
+// 合約月份字母（CME 標準）：F=1月 G=2月 H=3月 J=4月 K=5月 M=6月 N=7月 Q=8月 U=9月 V=10月 X=11月 Z=12月。
 // 後接 1–2 位數字才視為月份碼（例如 U6、Z25），單獨一個月份字母（如 MNQ 結尾的 Q）不算。
 const MONTH_CODE_SUFFIX = /^(.+?)[FGHJKMNQUVXZ]\d{1,2}$/;
 
@@ -41,9 +42,9 @@ function stripMonthCode(symbol: string): string {
 /**
  * 由使用者輸入的原始代號，依序產生候選清單供比對商品規格。
  *
- * 真實券商匯出的期貨代號常帶合約月份／交易所前綴（thinkorswim 的 `/MNQ`、NinjaTrader 的
+ * 真實券商匯出的商品代號常帶合約月份／交易所前綴（thinkorswim 的 `/MNQ`、NinjaTrader 的
  * `MNQ 09-26`、多數平台的 `MNQU6`），但商品規格表只收裸代號（`MNQ`）。精確比對對這些真實
- * 寫法全部落空，靜默 fallback 成 pointValue = 1，導致期貨損益被靜默算成現貨價差。
+ * 寫法全部落空，靜默 fallback 成 pointValue = 1，導致含乘數的損益被靜默算成現貨價差。
  *
  * **設計原則：候選清單、依序比對、先命中先贏，不「先改寫再比對」。**
  * 先改寫的作法有機會把本來就正確的代號（`M6E`、`6E` 這種本身含數字的）改壞；候選清單法

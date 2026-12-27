@@ -121,7 +121,7 @@ public class InstrumentsEndpointTests :
                 .Select(spec => new InstrumentDataModel
                 {
                     Symbol = spec.Symbol,
-                    Name = spec.Symbol + " futures",
+                    Name = spec.Symbol + " contract",
                     PointValue = spec.PointValue,
                     TickSize = spec.TickSize,
                     RoundTripFee = spec.Fee,

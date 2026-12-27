@@ -29,6 +29,7 @@ export function AuthForm({ title, onSubmit, busy, children }: FormProps) {
       </div>
       <form
         className={styles.card}
+        data-portfolio={PORTFOLIO || undefined}
         aria-labelledby={titleId}
         aria-busy={busy}
         method="post"

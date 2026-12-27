@@ -77,7 +77,7 @@ internal static class ServiceMapper
     };
 
     /// <summary>
-    /// 傳遞期貨合約規格與每口費用。
+    /// 傳遞商品規格與每單位費用。
     /// </summary>
     internal static InstrumentDto ToDto(InstrumentDataModel row) => new()
     {

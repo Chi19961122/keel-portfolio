@@ -239,8 +239,8 @@ const AccountSwitcher = memo(function AccountSwitcher({
                   <span className={styles.menuRowLabel}>{labels.get(a.id)?.withinPlatform}</span>
                   <span className={styles.menuRowBadges}>
                     {a.archivedAt && <span className={styles.archivedTag}>{t('shell.archivedTag')}</span>}
-                    {a.stage && <AccountBadge value={a.stage} />}
-                    {a.status && <AccountBadge value={a.status} />}
+                    {!PORTFOLIO && a.stage && <AccountBadge value={a.stage} />}
+                    {!PORTFOLIO && a.status && <AccountBadge value={a.status} />}
                   </span>
                 </button>
                 {shown.length > 1 && (

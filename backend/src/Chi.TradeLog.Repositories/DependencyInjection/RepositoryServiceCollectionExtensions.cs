@@ -27,7 +27,8 @@ public static class RepositoryServiceCollectionExtensions
     /// </summary>
     public static IServiceCollection AddDatabaseInfrastructure(
         this IServiceCollection services,
-        string connectionString)
+        string connectionString,
+        bool portfolio = false)
     {
         // Dapper 型別處理器：date ↔ DateOnly。
         SqlMapper.AddTypeHandler(new DateOnlyTypeHandler());
@@ -37,7 +38,8 @@ public static class RepositoryServiceCollectionExtensions
         services.AddSingleton<IDbConnectionFactory, NpgsqlConnectionFactory>();
         services.AddScoped<ITradeRepository, TradeRepository>();
         services.AddScoped<ISettingsRepository, SettingsRepository>();
-        services.AddScoped<IInstrumentRepository, InstrumentRepository>();
+        services.AddScoped<IInstrumentRepository>(provider =>
+            new InstrumentRepository(provider.GetRequiredService<IDbConnectionFactory>(), portfolio));
         services.AddScoped<IAccountTransactionRepository, AccountTransactionRepository>();
         services.AddScoped<ITradeJournalRepository, TradeJournalRepository>();
         services.AddScoped<IDailySummaryRepository, DailySummaryRepository>();

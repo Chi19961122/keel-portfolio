@@ -26,7 +26,10 @@ import { useNoteCharts } from './useNoteCharts';
 import { useNoteViewport } from '@/features/journal/useNoteViewport';
 import { useDraftSave } from '@/features/journal/useDraftSave';
 import { DraftRecovery } from './DraftRecovery';
-import { fmtFullDate, fmtMoneyExact } from '@/lib/format';
+import { PORTFOLIO } from '@/lib/apiConfig';
+import { twd } from '@/lib/etf';
+import { journalMoney, simpleReturn } from './amounts';
+import { fmtFullDate } from '@/lib/format';
 import { toMetricsLang } from '@/i18n';
 import { useAverageLoss } from '@/features/trades/useAverageLoss';
 import { formatR } from '@/lib/tradeForm';
@@ -215,10 +218,11 @@ export const JournalEditor = forwardRef<JournalEditorHandle, Props>(function Jou
   const sideMark = <StatMark icon={trade.side === 'Long' ? 'arrowUpRight' : 'arrowDownRight'} label={sideLabel} />;
   const tilesBlock = (
     <div className={styles.tiles}>
-      <Tile icon="enter" label={t('tradelog.colEntry')} value={fmtPriceBySymbol(trade.entry, trade.sym, instruments)} />
-      <Tile icon="exit" label={t('tradelog.colExit')} value={fmtPriceBySymbol(trade.exit, trade.sym, instruments)} />
+      <Tile icon="enter" label={t('tradelog.colEntry')} value={PORTFOLIO ? twd(trade.entry, 2) : fmtPriceBySymbol(trade.entry, trade.sym, instruments)} />
+      <Tile icon="exit" label={t('tradelog.colExit')} value={PORTFOLIO ? twd(trade.exit, 2) : fmtPriceBySymbol(trade.exit, trade.sym, instruments)} />
       <Tile icon="quantity" label={t('tradelog.colQty')} value={String(trade.qty)} />
-      <Tile label={t('tradelog.colR')} value={formatR(trade.pnl, averageLoss)} />
+      <Tile label={t(PORTFOLIO ? 'journal.lotReturn' : 'tradelog.colR')}
+        value={PORTFOLIO ? simpleReturn([trade]) : formatR(trade.pnl, averageLoss)} />
     </div>
   );
 
@@ -438,7 +442,7 @@ export const JournalEditor = forwardRef<JournalEditorHandle, Props>(function Jou
             </div>
           </div>
           <div className={`${styles.summaryCardPnl} mono`} style={{ color: pnlColor(trade.pnl) }}>
-            {fmtMoneyExact(trade.pnl)}
+            {journalMoney(trade.pnl)}
           </div>
         </div>
 
@@ -487,7 +491,7 @@ export const JournalEditor = forwardRef<JournalEditorHandle, Props>(function Jou
           </div>
         </div>
         <div className={styles.summaryPnl} style={{ color: pnlColor(trade.pnl) }}>
-          {fmtMoneyExact(trade.pnl)}
+          {journalMoney(trade.pnl)}
         </div>
       </div>
 

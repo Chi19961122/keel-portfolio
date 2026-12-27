@@ -68,7 +68,7 @@ describe('computeTradeFields', () => {
     expect(c.holdingMinutes).toBe(13);
   });
 
-  it('computes futures P&L for MNQ Long using point value (2 lots, 21500→21550)', () => {
+  it('computes multiplier-adjusted P&L for MNQ Long using point value (2 lots, 21500→21550)', () => {
     const mnq = findInstrument('MNQ')!;
     const c = computeTradeFields(
       { sym: 'mnq', side: 'Long', entry: 21500, exit: 21550, qty: 2, date: '2026-07-15', tags: [] },
@@ -79,7 +79,7 @@ describe('computeTradeFields', () => {
     expect(c.charges).toBe(2.68); // 2 lots × 1.34 round-trip fee（自動帶）
   });
 
-  it('computes futures P&L for MES Short using point value', () => {
+  it('computes multiplier-adjusted P&L for MES Short using point value', () => {
     const mes = findInstrument('MES')!;
     const c = computeTradeFields(
       { sym: 'MES', side: 'Short', entry: 6000, exit: 5990, qty: 1, date: '2026-07-15', tags: [] },
@@ -89,7 +89,7 @@ describe('computeTradeFields', () => {
     expect(c.pnl).toBe(48.66);
   });
 
-  it('lets explicit pnl and charges override the auto-computed futures values', () => {
+  it('lets explicit pnl and charges override the auto-computed amounts', () => {
     const mnq = findInstrument('MNQ')!;
     const c = computeTradeFields(
       { sym: 'MNQ', side: 'Long', entry: 21500, exit: 21550, qty: 2, date: '2026-07-15', tags: [], pnl: 999, charges: 5 },

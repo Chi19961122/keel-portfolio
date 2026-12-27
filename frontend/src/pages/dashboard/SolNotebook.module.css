@@ -390,3 +390,7 @@
 @media (forced-colors: active) {
   .cell[aria-pressed='true'], .label[data-shown], .add { outline: 2px solid Highlight; }
 }
+
+.notebook[data-investment] .trades button { grid-template-columns: 8% minmax(0, 1fr) 25% 36%; }
+.notebook[data-investment] .dayMoney b { font: 500 clamp(10px, 2.9cqi, 13px)/1.2 var(--font-figure); }
+.notebook[data-investment] .cell[data-tone='cost']:not([aria-pressed='true']) .dayMoney { color: var(--warm); }

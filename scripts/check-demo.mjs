@@ -71,14 +71,18 @@ const query = '?' + new URLSearchParams(accounts.map(id => ['accountIds', id]));
 const trades = await get('/api/trades' + query);
 assert.equal(trades.length, 160);
 assert(Buffer.byteLength(JSON.stringify(trades)) <= 128 * 1024, 'Adjust the transfer budget before publishing');
-assert.equal((await get('/api/instruments')).length, 16);
+const funds = ['0050', '0056', '006208', '00692', '00713', '00878'];
+assert.deepEqual((await get('/api/instruments')).map(t => t.symbol).sort(), funds);
+assert.deepEqual([...new Set(trades.map(t => t.sym))].sort(), funds);
+assert.equal(new Set(trades.map(t => t.date)).size, 60);
+assert(trades.every(t => t.side === 'Long' && t.qty > 0 && t.charges === 1 && t.closedAt === null));
 const journal = await get('/api/journal/trades');
 const daily = await get('/api/journal/daily');
 assert.equal(journal.length, 22);
 assert.equal(daily.length, 10);
 await get('/api/journal/trades/' + journal[0].tradeId);
 await get('/api/journal/daily/' + daily[0].entryDate);
-await get('/api/trades/average-loss');
+await request('/api/trades/average-loss', 404);
 await get('/api/journal/text/trades' + query);
 await get('/api/journal/text/daily');
 await request('/api/auth/refresh', 200, { method: 'POST' });
@@ -92,4 +96,4 @@ assert.deepEqual(await get('/api/trades' + query), trades);
 for (const route of ['/trades', '/reports', '/settings', '/journal', '/calendar', '/day/' + daily[0].entryDate]) {
   assert.match(await (await request(route, 200)).text(), /Keel/);
 }
-console.log('Container smoke checks passed. 1 read-only account, 2 portfolios, 160 trades, 22 notes, 10 daily reviews.');
+console.log('Container smoke checks passed. 1 read-only account, 2 portfolios, 160 ETF purchases, 22 notes, 10 daily reviews.');

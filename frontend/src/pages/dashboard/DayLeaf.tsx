@@ -8,6 +8,8 @@ import { AccountName } from '@/features/settings/AccountName';
 import { fmtFullDate, fmtMoneyExact } from '@/lib/format';
 import { toLocalTimeInput } from '@/lib/tradeForm';
 import { moveCalendarDate } from '@/lib/dateRange';
+import { costLabel, shareLabel } from '@/features/kpi/etfCalendar';
+import { etfName, etfSummary } from '@/lib/etf';
 import { isLegacyPnl } from '@/lib/metrics';
 import { InlineDailySummary } from '@/pages/journal/DailySummaryEditor';
 import { useUiStore } from '@/store/uiStore';
@@ -26,8 +28,10 @@ interface DayProps {
 
 export const DayLeaf = memo(function DayLeaf({ date, trades, value, onSelect, focusFrom, hidden, grid }: DayProps) {
   const { t, i18n } = useTranslation();
-  const label = fmtFullDate(date, toMetricsLang(i18n.language));
-  const result = value === null ? null : fmtMoneyExact(value);
+  const lang = toMetricsLang(i18n.language);
+  const label = fmtFullDate(date, lang);
+  const showCents = useUiStore(s => s.showCents);
+  const result = value === null ? null : PORTFOLIO ? costLabel(value, showCents) : fmtMoneyExact(value);
   const dayDescription = hidden || grid || !trades.length ? label :
     `${label} · ${t('kpi.subTrades', { count: trades.length })}`;
   const openDay = useUiStore((s) => s.openDayPage);
@@ -59,7 +63,7 @@ export const DayLeaf = memo(function DayLeaf({ date, trades, value, onSelect, fo
           </button>
         </div>
         {!hidden && <div className={grid ? styles.result : 'sr-only'} aria-live="polite" aria-atomic="true">
-          <span className="sr-only">{label} · {t(value === null ? 'dayPage.noTrades' : trades.some(isLegacyPnl) ? 'tradeForm.booked' : 'dayDetail.netPnl')}</span>
+          <span className="sr-only">{label} · {PORTFOLIO && value !== null ? (lang === 'zh' ? '投入成本' : 'Cost basis') : t(value === null ? 'dayPage.noTrades' : trades.some(isLegacyPnl) ? 'tradeForm.booked' : 'dayDetail.netPnl')}</span>
           {value !== null && result && <data value={value} style={{ '--length': result.length } as CSSProperties}>{result}</data>}
         </div>}
         {!hidden && <button type="button" className={styles.add} aria-label={t(PORTFOLIO ? 'portfolio.previewOn' : 'dayPage.addTrade', { date: label })} onClick={() => add(null, date)}>
@@ -74,6 +78,25 @@ export const DayLeaf = memo(function DayLeaf({ date, trades, value, onSelect, fo
           {trades.map((trade) => {
             const long = trade.side === 'Long';
             const account = multi ? accounts.get(trade.accountId) ?? '—' : null;
+            if (PORTFOLIO) {
+              const { cost } = etfSummary([trade]);
+              const amount = costLabel(cost, showCents);
+              const quantity = shareLabel(trade.qty, lang === 'zh');
+              return <li key={trade.id}>
+                <button type="button" data-return-focus={`overview-${trade.id}`}
+                  aria-label={t('journal.openTradeNote', { sym: trade.sym })}
+                  aria-description={[account, etfName(trade.sym, lang), quantity, amount].filter(Boolean).join(' · ')}
+                  onClick={() => openNote(trade, 'notes')}>
+                  <Icon name="notebook" size={17} />
+                  <span className={styles.instrument}>
+                    <strong>{trade.sym}</strong>
+                    <small>{account ? <AccountName entry={names.get(trade.accountId)} /> : etfName(trade.sym, lang)}</small>
+                  </span>
+                  <span className={styles.qty}>{quantity}</span>
+                  <data value={cost} style={{ '--length': amount.length } as CSSProperties}>{amount}</data>
+                </button>
+              </li>;
+            }
             const close = toLocalTimeInput(trade.closedAt);
             const amount = fmtMoneyExact(trade.pnl);
             return (

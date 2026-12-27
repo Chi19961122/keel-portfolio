@@ -1,13 +1,13 @@
 import { useQuery, type QueryClient } from '@tanstack/react-query';
 import type { Instrument } from '@/types/trade';
 import { INSTRUMENTS } from '@/lib/instruments';
-import { API_BASE_URL } from '@/lib/apiConfig';
+import { API_BASE_URL, PORTFOLIO } from '@/lib/apiConfig';
 import { apiFetch } from '@/lib/apiClient';
 
 /**
- * 取得期貨商品規格清單。
+ * 取得商品規格清單。
  * - 若設定了 VITE_API_BASE_URL：呼叫後端 GET /api/instruments（全域共用，權威值）。
- * - 否則：使用 lib/instruments.ts 的靜態清單（與後端 Migration0017 seed 一致）。
+ * - 否則：使用 lib/instruments.ts 的靜態清單（僅供參考測試使用）。
  * 規格幾乎不變，長 staleTime 避免重複打 API。
  */
 async function fetchInstrumentsFromApi(): Promise<Instrument[]> {
@@ -32,7 +32,7 @@ const instruments = {
 };
 
 export function useInstruments() {
-  return useQuery(instruments);
+  return useQuery({ ...instruments, enabled: !PORTFOLIO });
 }
 
 // 商品規格為全站共用。背景準備失敗不重試，使用者真正開單時按原有規則讀取。

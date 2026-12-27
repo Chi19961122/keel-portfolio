@@ -7,12 +7,14 @@ export interface Trade {
   accountId: string;
   sym: string;
   side: TradeSide;
-  /** 損益（美元） */
+  /** 作品集為未實現損益（新台幣），成本包含單筆手續費 */
   pnl: number;
   /** 舊交易未記錄來源，不推測費前／費後。 */
   pnlSource?: 'calculated' | 'provided' | 'legacy' | null;
   entry: number;
+  /** 作品集沿用 API 欄位名稱，此值為同一 ETF 的固定示意參考價。 */
   exit: number;
+  /** 作品集以股為單位。 */
   qty: number;
   /** 交易日期（ISO <c>yyyy-MM-dd</c>） */
   date: string;
@@ -28,7 +30,7 @@ export interface Trade {
    * 前端已無任何地方讀取它來計算 R 或任何其他衍生值。
    */
   stopLoss?: number | null;
-  /** 手續費（券商報表匯入才有值） */
+  /** 手續費（作品集每筆 NT$1） */
   charges?: number | null;
   /** 進場時間（ISO 字串；券商報表匯入才有值） */
   openedAt?: string | null;
@@ -66,14 +68,14 @@ export interface Platform {
 }
 
 /**
- * 期貨商品規格（全域共用，來自 GET /api/instruments）。
- * pointValue 語意為「價格每移動 1.0 的美元價值」，費前損益 = 價差 × pointValue × 口數。
+ * 商品規格（全域共用，來自 GET /api/instruments）。
+ * pointValue 語意為「單位價格每移動 1.0 的價值」，費前損益 = 價差 × pointValue × 數量。
  */
 export interface Instrument {
   symbol: string;
   name: string;
   pointValue: number;
   tickSize: number;
-  /** 每口來回手續費預設值（交易表單可覆寫）。 */
+  /** 測試模式的每單位手續費預設值（交易表單可覆寫）。 */
   roundTripFee: number;
 }

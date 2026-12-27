@@ -90,7 +90,7 @@ public class KeelTradeTools
     /// 列出商品規格。
     /// </summary>
     [McpServerTool(Name = "list_instruments", Title = "列出商品規格", ReadOnly = true, Idempotent = true, OpenWorld = false)]
-    [Description("列出 Keel 認得的期貨商品規格：代號、名稱、每點價值（美元）、跳動單位、來回手續費。")]
+    [Description("列出 Keel 認得的商品規格：代號、名稱、每點價值（美元）、跳動單位、來回手續費。")]
     public async Task<object> ListInstrumentsAsync(ClaimsPrincipal? user, CancellationToken cancellationToken)
     {
         McpIdentity.RequireUserId(user);

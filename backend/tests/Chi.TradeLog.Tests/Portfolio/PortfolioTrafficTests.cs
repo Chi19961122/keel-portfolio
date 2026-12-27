@@ -102,7 +102,7 @@ public class PortfolioTrafficTests
                 (await SendAsync(pipeline, "/api/trades", remote)).StatusCode.Should().Be(200);
             }
             (await SendAsync(pipeline, "/API/Trades/", remote)).StatusCode.Should().Be(429);
-            (await SendAsync(pipeline, "/api/trades/average-loss", remote)).StatusCode.Should().Be(200);
+            (await SendAsync(pipeline, "/api/instruments", remote)).StatusCode.Should().Be(200);
         }
         (await SendAsync(pipeline, "/api/trades", "192.0.2.5")).StatusCode.Should().Be(429);
     }

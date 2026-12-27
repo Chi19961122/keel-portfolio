@@ -1,6 +1,9 @@
 import { createContext, memo, useContext, useLayoutEffect, useRef, useState, type ComponentProps } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Customized, Line, LineChart, ReferenceLine, ReferenceDot, XAxis, YAxis } from 'recharts';
+import { PORTFOLIO } from '@/lib/apiConfig';
+import { useUiStore } from '@/store/uiStore';
+import { costLabel } from '@/features/kpi/etfCalendar';
 import { PlotSlider } from '@/components/PlotSlider/PlotSlider';
 import { toMetricsLang } from '@/i18n';
 import { fmtMoneyExact, fmtFullDate } from '@/lib/format';
@@ -64,10 +67,11 @@ export const MonthCurve = memo(function MonthCurve({ points, date, onSelect, onP
     observer.observe(box);
     return () => observer.disconnect();
   }, []);
+  const showCents = useUiStore(s => s.showCents);
   const day = Number(date.slice(-2));
   const selected = points[day - 1];
   if (!selected) return null;
-  const amount = fmtMoneyExact(selected.value);
+  const amount = PORTFOLIO ? costLabel(selected.value, showCents) : fmtMoneyExact(selected.value);
   const end = points.length;
   const cancel = () => {
     drag.current = null;
@@ -86,7 +90,7 @@ export const MonthCurve = memo(function MonthCurve({ points, date, onSelect, onP
       onKeyDown={(e) => { if (e.key === 'Escape') cancel(); }}>
       <div className={styles.readout} aria-hidden="true">
         <time dateTime={date}>{date.slice(5).replace('-', '/')}</time>
-        <span>{amount}</span>
+        <span>{PORTFOLIO && (toMetricsLang(i18n.language) === 'zh' ? '累計 ' : 'MTD ')}{amount}</span>
       </div>
       {size && size.width > 0 && size.height > 0 && (
         <Preview.Provider value={selected}>

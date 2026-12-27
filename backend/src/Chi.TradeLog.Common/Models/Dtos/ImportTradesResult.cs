@@ -17,7 +17,7 @@ public class ImportTradesResult
 
     /// <summary>
     /// 代號對不到商品規格的筆數（<c>point_value</c> 以 1 計算——1× 對股票是正確的，
-    /// 但對「寫法未被正規化涵蓋」的期貨代號就是靜默錯價，故必須讓使用者知道發生了什麼，
+    /// 但對「寫法未被正規化涵蓋」的合約代號就是靜默錯價，故必須讓使用者知道發生了什麼，
     /// 不可以讓 fallback 無聲發生）。
     /// </summary>
     public int UnmatchedRowCount { get; init; }

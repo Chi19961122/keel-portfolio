@@ -60,7 +60,7 @@ public class PortfolioEndpointTests : IClassFixture<PortfolioEndpointTests.Portf
     /// 枚舉實際發布的路由與方法，即使外層中介軟體擋下寫入，也要確認 MVC 沒有註冊該路由。
     /// </summary>
     [Fact]
-    public void PublishedControllers_ExposeOnlyTwelveActions_OnlyLoginAllowsAnonymous()
+    public void PublishedControllers_ExposeOnlyElevenActions_OnlyLoginAllowsAnonymous()
     {
         var endpoints = _factory.Services.GetRequiredService<EndpointDataSource>().Endpoints
             .OfType<RouteEndpoint>()
@@ -74,7 +74,7 @@ public class PortfolioEndpointTests : IClassFixture<PortfolioEndpointTests.Portf
 
         endpoints.Select(endpoint => endpoint.Route).Should().BeEquivalentTo(
             "POST /api/auth/login", "POST /api/auth/refresh",
-            "GET /api/settings", "GET /api/instruments", "GET /api/trades", "GET /api/trades/average-loss",
+            "GET /api/settings", "GET /api/instruments", "GET /api/trades",
             "GET /api/journal/trades", "GET /api/journal/trades/{tradeid:long}",
             "GET /api/journal/daily", "GET /api/journal/daily/{date}",
             "GET /api/journal/text/trades", "GET /api/journal/text/daily");
@@ -86,7 +86,6 @@ public class PortfolioEndpointTests : IClassFixture<PortfolioEndpointTests.Portf
     [InlineData("GET", "/api/settings")]
     [InlineData("GET", "/api/instruments")]
     [InlineData("GET", "/api/trades?accountIds=demo-atlas&accountIds=demo-orbit")]
-    [InlineData("GET", "/api/trades/average-loss")]
     [InlineData("GET", "/api/journal/trades")]
     [InlineData("GET", "/api/journal/trades/1")]
     [InlineData("GET", "/api/journal/daily")]
@@ -127,6 +126,7 @@ public class PortfolioEndpointTests : IClassFixture<PortfolioEndpointTests.Portf
 
     [Theory]
     [InlineData("/api/users")]
+    [InlineData("/api/trades/average-loss")]
     [InlineData("/api/export")]
     [InlineData("/api/settings/api-tokens")]
     [InlineData("/api/settings/oauth-grants")]

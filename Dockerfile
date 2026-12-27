@@ -2,7 +2,7 @@ FROM node:24-bookworm-slim@sha256:57701ab7c5e907b8a28c043c4ae5dad66156fc2016bc05
 ENV VITE_PORTFOLIO=true VITE_API_BASE_URL=/
 RUN --mount=type=bind,source=frontend,target=/ui,rw \
     --mount=type=cache,target=/root/.npm \
-    cd /ui && npm ci --ignore-scripts --no-fund --no-audit && npm run build && cp -R dist /site
+    cd /ui && npm ci --ignore-scripts --no-fund --no-audit && npm run build:api && cp -R dist /site
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0@sha256:20ea3ff66cb468380b277c332b64cf816a385e44179a11f43fbd9385de4b0f60 AS build
 RUN --mount=type=bind,source=backend/src,target=/src,rw \

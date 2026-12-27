@@ -17,7 +17,11 @@ const KPI_GROUPS: { labelKey: string; keys: (keyof KpiVisibility)[] }[] = [
 /** 有一句說明文字的 KPI（i18n key：kpi.<key>Desc）。 */
 const KPI_DESC_KEYS = new Set<keyof KpiVisibility>(['expectancy', 'streak', 'netCashflow']);
 
-export function CustomizePopover({ legacy = false, mobile = false }: { legacy?: boolean; mobile?: boolean }) {
+export function CustomizePopover({ legacy = false, mobile = false, investmentCards }: {
+  legacy?: boolean;
+  mobile?: boolean;
+  investmentCards?: { key: keyof KpiVisibility; label: string }[];
+}) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const id = useId();
@@ -29,7 +33,11 @@ export function CustomizePopover({ legacy = false, mobile = false }: { legacy?: 
   const list = (
     <div id={id} className={mobile ? styles.sheetList : styles.popover} role="group" aria-label={t('dashboard.customize')}>
       <div className={styles.group}><CentsSwitch /></div>
-      {KPI_GROUPS.map((group) => (
+      {investmentCards ? <div className={styles.group}>
+        {investmentCards.map(({ key, label }) => (
+          <MetricSwitch key={key} checked={kpiVisible[key]} onChange={() => toggleKpi(key)} label={label} />
+        ))}
+      </div> : KPI_GROUPS.map((group) => (
         <div key={group.labelKey} className={styles.group}>
           <div className={styles.groupLabel}>{t(group.labelKey)}</div>
           {group.keys.filter(key => !PORTFOLIO || key !== 'netCashflow').map((key) => (

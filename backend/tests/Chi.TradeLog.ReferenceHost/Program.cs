@@ -370,8 +370,8 @@ builder.Services.AddSingleton<IClientIdMetadataFetcher, HttpClientIdMetadataFetc
 builder.Services.AddMcpServer(options =>
     {
         options.ServerInfo = new() { Name = "Keel", Version = "1.0.0" };
-        options.ServerInstructions = "Keel 是期貨交易日記。金額單位為美元，日期為 YYYY-MM-DD。"
-            + "新增交易前先用 list_accounts 取得帳戶 ID；有券商報表的淨損益時填入 pnl，不要用價差自行計算期貨損益。";
+        options.ServerInstructions = "Keel 參考主機提供交易日記。金額單位為美元，日期為 YYYY-MM-DD。"
+            + "新增交易前先用 list_accounts 取得帳戶 ID；有券商報表的淨損益時填入 pnl，有合約乘數時不要只用價差自行計算損益。";
     })
     .WithHttpTransport(options => options.SessionMode = HttpServerSessionMode.Stateless)
     .WithTools<KeelTradeTools>()

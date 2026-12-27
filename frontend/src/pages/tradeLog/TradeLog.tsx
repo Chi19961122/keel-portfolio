@@ -35,9 +35,12 @@ import { useMediaQuery } from '@/lib/useMediaQuery';
 import { Dropdown } from '@/components/Dropdown/Dropdown';
 import { useLocalDate } from '@/lib/useLocalDate';
 import { EMPTY_RANGE, isoInRange, resolveDateRange, type DateSelection } from '@/lib/dateRange';
-import { nextSort, searchTrades, sortTrades, type TradeSort, type TradeSortKey } from '@/lib/tradeSort';
+import { searchTrades, type TradeSortKey } from '@/lib/tradeSort';
+import { etfName, etfSummary, twd } from '@/lib/etf';
+import { PurchaseRows } from './PurchaseRows';
+import { purchaseLabels, sortRecords, type ListKey, type ListSort } from './purchaseSort';
 import { toMetricsLang } from '@/i18n';
-import type { Trade } from '@/types/trade';
+import type { Instrument, Trade } from '@/types/trade';
 import { PageLoadState } from '@/components/QueryState/QueryState';
 import styles from './TradeLog.module.css';
 import { useInstruments } from '@/features/instruments/useInstruments';
@@ -50,7 +53,7 @@ const emptyFilters = {
   result: 'all' as ResultFilter, sideFilter: 'all' as SideFilter, tagFilter: '', search: '', symbol: '', dateRange: EMPTY_RANGE,
 };
 const initialList = {
-  ...emptyFilters, dateRange: EMPTY_RANGE as DateSelection, expanded: false, sort: null as TradeSort | null, page: 0, pageSize: 20,
+  ...emptyFilters, dateRange: EMPTY_RANGE as DateSelection, expanded: false, sort: null as ListSort | null, page: 0, pageSize: 20,
 };
 
 function matchesResult(pnl: number, result: ResultFilter) {
@@ -65,6 +68,12 @@ function filterTrades(trades: Trade[], { result, sideFilter, tagFilter, dateRang
     if (tagFilter && !tr.tags.includes(tagFilter)) return false;
     return isoInRange(tr.date, dateRange);
   });
+  if (PORTFOLIO && search.trim()) {
+    const keyword = search.trim().toLowerCase();
+    const matched = new Set(searchTrades(base, search, symbol, label));
+    return base.filter(tr => matched.has(tr) || ((!symbol || tr.sym === symbol)
+      && (etfName(tr.sym, 'zh').includes(keyword) || etfName(tr.sym, 'en').toLowerCase().includes(keyword))));
+  }
   return searchTrades(base, search, symbol, label);
 }
 
@@ -80,12 +89,16 @@ export function TradeLog(props: Props) {
 // 公開版不掛載匯入功能，包含檔案欄位與文件層級的貼上事件。
 function ImportableTradeList(props: Props) {
   const files = useTradeFiles({ direct: true });
-  return <TradeList {...props} files={files} />;
+  const { data: instruments } = useInstruments();
+  const { data: losses } = useAverageLoss();
+  return <TradeList {...props} files={files} instruments={instruments} averageLoss={losses?.averageLoss} />;
 }
 
-function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<typeof useTradeFiles> }) {
-  // 價格顯示位數依商品 tickSize 決定（見 lib/priceFormat）；API 模式下這裡是後端權威值。
-  const { data: instruments = [] } = useInstruments();
+function TradeList({ saved, dismissSaved, files, instruments = [], averageLoss = null }: Props & {
+  files?: ReturnType<typeof useTradeFiles>;
+  instruments?: Instrument[];
+  averageLoss?: number | null;
+}) {
   const { t, i18n } = useTranslation();
   const isZh = toMetricsLang(i18n.language) === 'zh';
   const activeAccountIds = useUiStore((s) => s.activeAccountIds);
@@ -96,9 +109,6 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
   const tradesQuery = useTrades(activeAccountIds);
   const { data: trades = [] } = tradesQuery;
   const issue = loadIssue({ [t('state.trades')]: tradesQuery });
-  // R 值（2026-07 改版：pnl ÷ 使用者全部歷史平均虧損，不隨帳戶/日期篩選變動）。
-  const { data: averageLossData } = useAverageLoss();
-  const averageLoss = averageLossData?.averageLoss ?? null;
 
   const [list, update, replaceList] = useListState(initialList);
   const { result, expanded, sideFilter, tagFilter, search, symbol, sort, dateRange: selection, page, pageSize } = list;
@@ -120,7 +130,7 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
     [sideFilter, tagFilter, dateRange, search, symbol, t]);
   const candidates = useMemo(() => filterTrades(trades, { ...query, result: 'all' }), [trades, query]);
   const totals = useMemo(() => summarizeOutcomes(candidates), [candidates]);
-  const filtered = useMemo(() => sortTrades(
+  const filtered = useMemo(() => sortRecords(
     result === 'all' ? candidates : candidates.filter(trade => matchesResult(trade.pnl, result)),
     sort, averageLoss,
   ), [candidates, result, sort, averageLoss]);
@@ -130,6 +140,8 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
     ...(result === 'all' ? totals : summarizeOutcomes(filtered)),
     legacyPnlCount: filtered.filter(isLegacyPnl).length,
   }), [filtered, totals, result]);
+
+  const investment = useMemo(() => PORTFOLIO ? etfSummary(filtered) : null, [filtered]);
 
   // 桌面列出常用標籤和「更多」，手機可橫向捲動全部選項。
   const tagOptions = useMemo(() => buildTagFilterOptions(trades, undefined, tagFilter), [trades, tagFilter]);
@@ -179,8 +191,8 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
   }, [page, pageSize, tagFilter]);
 
   /** 點欄位標題切換排序。 */
-  const toggleSort = (key: TradeSortKey) => {
-    update({ sort: nextSort(sort, key), page: 0 });
+  const toggleSort = (key: ListKey) => {
+    update({ sort: { key, dir: sort?.key === key && sort.dir === 'asc' ? 'desc' : 'asc' }, page: 0 });
   };
 
   /** 排序指示符（▲/▼）。 */
@@ -196,7 +208,7 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
 
   const applyDateRange = (range: DateSelection) => update({ dateRange: range, page: 0 });
 
-  const sortLabels = {
+  const sortLabels: Partial<Record<ListKey, string>> = PORTFOLIO ? purchaseLabels(isZh) : {
     date: t('tradelog.colDate'), sym: t('tradelog.colSymbol'), entry: t('tradelog.colEntry'),
     exit: t('tradelog.colExit'), qty: t('tradelog.colQty'), pnl: t('tradelog.colPnl'), r: t('tradelog.colR'),
   };
@@ -226,7 +238,7 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
     <OutcomeSwitch stats={totals} value={result} change={value => update({ result: value, page: 0 })} />
   );
   const tradeCountLabel = t('tradelog.countTrades', { count: summary.tradesCount });
-  const net = summary.tradesCount ? fmtMoneyExact(summary.netPnl) : '—';
+  const net = summary.tradesCount ? (investment ? twd(investment.pnl, 2) : fmtMoneyExact(summary.netPnl)) : '—';
   const reset = hasFilters && <ActionButton label={t('tradelog.resetFilters')} icon="reset" onClick={clearFilters} />;
   const contexts = (['market', 'source'] as const).map(key => tagOptions[key].length > 0 && (
     <div className={styles.tagGroup} key={key} role="group" aria-label={t(tradeGroups[key].title)}>
@@ -240,12 +252,17 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
     </div>
   ));
   const imports = files && <div className={styles.imports}>{files.buttons}</div>;
+  const keywordHint = PORTFOLIO
+    ? (isZh ? '可搜尋 ETF 代碼、名稱或投入方式。' : 'Search by ETF code, name or investment plan.')
+    : t('tradelog.keywordHint');
   const searchTools = (
     <div className={styles.searchTools}>
-      <FilterSelect icon="candle" label={t('tradelog.exactSymbol')} all={t('tradelog.allSymbols')}
-        value={symbol} options={symbols.map(code => ({ value: code, label: code }))}
+      <FilterSelect icon="candle" label={PORTFOLIO ? (isZh ? '篩選 ETF' : 'Filter by ETF') : t('tradelog.exactSymbol')}
+        all={PORTFOLIO ? (isZh ? '全部 ETF' : 'All ETFs') : t('tradelog.allSymbols')}
+        value={symbol} options={symbols.map(code => ({ value: code, label: PORTFOLIO ? code + ' · ' + etfName(code, dateLang) : code }))}
         onChange={(value) => update({ symbol: value, page: 0 })} />
-      <SearchField inputRef={searchRef} label={t('tradelog.search')} description={t('tradelog.keywordHint')}
+      <SearchField inputRef={searchRef} label={PORTFOLIO ? (isZh ? '搜尋買進紀錄' : 'Search purchases') : t('tradelog.search')}
+        placeholder={PORTFOLIO ? (isZh ? '代碼、名稱或投入方式' : 'ETF or plan') : undefined} description={keywordHint}
         maxLength={null} value={search} onChange={(value) => update({ search: value, page: 0 })} />
       {isMobile ? imports : <span className={styles.reset}>{reset}</span>}
     </div>
@@ -263,14 +280,21 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
         </span>
       }>
         {!useCards && outcomeControl}
-        <div className={styles.summary} aria-live="polite">
+        <div className={`${styles.summary} ${PORTFOLIO ? styles.etfSummary : ''}`} aria-live="polite">
           <span className={styles.summaryItem}>
-            <span>{t(summary.legacyPnlCount ? 'kpi.recorded' : 'kpi.net')}</span>
-            <strong style={{ '--length': net.length } as CSSProperties}><SolAmount text={net} /></strong>
+            <span>{investment ? (isZh ? '未實現損益' : 'Unrealized') : t(summary.legacyPnlCount ? 'kpi.recorded' : 'kpi.net')}</span>
+            <strong style={{ '--length': net.length, color: investment ? pnlColor(investment.pnl) : undefined } as CSSProperties}>
+              <SolAmount text={net} />
+            </strong>
           </span>
           <span className={styles.summaryItem}>
-            <StatMark icon="trophy" label={t('kpi.winrate')} />
-            <strong>{summary.tradesCount ? fmtPct(summary.winRate) : '—'}</strong>
+            {investment ? <>
+              <span>{isZh ? '報酬率' : 'Return'}</span>
+              <strong>{investment.returnPct == null ? '—' : fmtPct(investment.returnPct, 2)}</strong>
+            </> : <>
+              <StatMark icon="trophy" label={t('kpi.winrate')} />
+              <strong>{summary.tradesCount ? fmtPct(summary.winRate) : '—'}</strong>
+            </>}
           </span>
         </div>
         {!isMobile && imports}
@@ -288,9 +312,9 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
       {files?.csvNotice && <div className={styles.notice} role="status">{files.csvNotice}</div>}
       {files?.csvError && <div className={styles.error} role="alert">{files.csvError}</div>}
 
-      <div id="trade-filters" className={styles.filterPanel} hidden={isMobile && !expanded}>
+      <div id="trade-filters" className={`${styles.filterPanel} ${PORTFOLIO ? styles.etfFilters : ''}`} hidden={isMobile && !expanded}>
         <div className={styles.filters}>
-          <SegmentedControl
+          {!PORTFOLIO && <SegmentedControl
             size="sm"
             label={t('tradelog.colSide')}
             value={sideFilter}
@@ -300,11 +324,11 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
               { key: 'long', label: t('tradelog.filterLong'), icon: 'arrowUpRight' },
               { key: 'short', label: t('tradelog.filterShort'), icon: 'arrowDownRight' },
             ]}
-          />
+          />}
           <div className={styles.tagPills}>
             {isMobile && contexts}
             <div className={`${styles.tagGroup} ${styles.strategyGroup}`} role="group" aria-label={t('tradelog.colTags')}>
-              <button type="button" aria-label={t('tradelog.allTags')} aria-pressed={!tagFilter}
+              <button type="button" aria-label={PORTFOLIO ? (isZh ? '全部投入方式' : 'All plans') : t('tradelog.allTags')} aria-pressed={!tagFilter}
                 className={styles.tagPill} onClick={() => toggleTag('')}>
                 <Icon name="tags" />
               </button>
@@ -315,7 +339,7 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
                 </button>
               ))}
               {!isMobile && tagOptions.overflow.length > 0 && (
-                <Dropdown compact label={t('tradelog.moreTagsLabel')} placeholder={t('tradelog.moreTags')}
+                <Dropdown compact label={PORTFOLIO ? (isZh ? '更多投入方式' : 'More plans') : t('tradelog.moreTagsLabel')} placeholder={t('tradelog.moreTags')}
                   options={tagOptions.overflow.map(value => ({ value, label: strategyLabel(value, t) }))}
                   value={moreSelected ? tagFilter : ''} onChange={toggleTag} />
               )}
@@ -338,11 +362,11 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
               value={sort ? sort.key + '-' + sort.dir : ''}
               onChange={(next) => {
                 const [key, dir] = next.split('-');
-                update({ sort: key ? { key: key as TradeSortKey, dir: dir === 'asc' ? 'asc' : 'desc' } : null, page: 0 });
+                update({ sort: key ? { key: key as ListKey, dir: dir === 'asc' ? 'asc' : 'desc' } : null, page: 0 });
               }}
               options={[
                 { value: '', label: t('tradelog.originalSort') },
-                ...(['date', 'sym', 'entry', 'exit', 'qty', 'pnl', 'r'] as const).flatMap(key => [
+                ...(Object.keys(sortLabels) as ListKey[]).flatMap(key => [
                   { value: key + '-asc', label: sortLabels[key] + ' ↑ · ' + t('tradelog.ascending') },
                   { value: key + '-desc', label: sortLabels[key] + ' ↓ · ' + t('tradelog.descending') },
                 ]),
@@ -356,8 +380,12 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
         <AppliedFilters filters={applied} label={t('tradelog.filters')} trigger={filterToggle} />
       )}
       <div className={styles.statusRow}>
-        <PerformanceNotes breakEvenCount={summary.breakEvenCount} legacyCount={summary.legacyPnlCount} />
-        {search.trim() && !symbol && <div className={styles.keywordHint}>{t('tradelog.keywordHint')}</div>}
+        {investment
+          ? <span className={styles.keywordHint}>
+            {isZh ? '含手續費成本' : 'Cost incl. fees'} {twd(investment.cost, 2)} · {isZh ? '參考市值' : 'Illustrative value'} {twd(investment.value, 2)}
+          </span>
+          : <PerformanceNotes breakEvenCount={summary.breakEvenCount} legacyCount={summary.legacyPnlCount} />}
+        {search.trim() && !symbol && !investment && <div className={styles.keywordHint}>{keywordHint}</div>}
         {isMobile && <span className={styles.reset}>{reset}</span>}
       </div>
 
@@ -368,7 +396,10 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
         aria-label={rangeLabel}
         tabIndex={-1}
       >
-        {useCards ? (
+        {PORTFOLIO ? (
+          <PurchaseRows trades={paged} names={names} cards={useCards} sort={sort} onSort={toggleSort}
+            activeTag={tagFilter} onPickTag={pickTag} />
+        ) : useCards ? (
           <TradeCards location={receipt} key={start} trades={paged} averageLoss={averageLoss} names={names}
             activeTag={tagFilter} onPickTag={pickTag} />
         ) : (
@@ -440,7 +471,9 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
         )}
 
         {filtered.length === 0 && (
-          <div className={styles.empty}>{t(trades.length ? 'tradelog.empty' : 'tradelog.noTrades')}</div>
+          <div className={styles.empty}>{PORTFOLIO
+            ? (isZh ? '沒有符合條件的買進紀錄。' : 'No purchases match your filters.')
+            : t(trades.length ? 'tradelog.empty' : 'tradelog.noTrades')}</div>
         )}
       </div>
 
@@ -454,7 +487,7 @@ function TradeList({ saved, dismissSaved, files }: Props & { files?: ReturnType<
           <div className={styles.perPage}>
             <SegmentedControl
               size="sm"
-              label={t('tradelog.pageSize')}
+              label={PORTFOLIO ? (isZh ? '每頁筆數' : 'Purchases per page') : t('tradelog.pageSize')}
               value={String(pageSize)}
               onChange={(v) => {
                 if (pageSize === Number(v)) return;

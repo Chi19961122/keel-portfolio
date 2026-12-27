@@ -15,6 +15,11 @@ import { useAutoMonthOffset } from '@/features/trades/useAutoMonthOffset';
 import { MonthlySummary } from '@/features/calendar/MonthlySummary';
 import { CalendarBlock } from '@/pages/dashboard/CalendarBlock';
 import { JournalModal } from '@/pages/journal/JournalModal';
+import { PORTFOLIO } from '@/lib/apiConfig';
+import { currentReviewDate, latestTradeDate } from '@/lib/calendarMonth';
+import { etfSummary } from '@/lib/etf';
+import { costLabel, etfCalendar, shareLabel } from '@/features/kpi/etfCalendar';
+import { InvestmentLot } from '@/features/kpi/InvestmentLot';
 import { buildCalendar } from '@/lib/metrics';
 import { PageLoadState } from '@/components/QueryState/QueryState';
 import { useAccountDirectory } from '@/features/settings/useAccountLabels';
@@ -71,7 +76,15 @@ export function CalendarPage({ onDayChange }: Props) {
   const [focus, setFocus] = useState<{ date: string; trigger: HTMLButtonElement }>();
   const month = calendar.summary.month;
   const last = calendar.cells.reduce((n, cell) => cell.hasData && cell.day ? cell.day : n, 1);
-  const activeDay = selectedDay ?? (asOf.startsWith(month) ? Number(asOf.slice(8)) : last);
+  const investments = useMemo(() => PORTFOLIO ? etfCalendar(calendar, trades) : undefined, [calendar, trades]);
+  const showCents = useUiStore(s => s.showCents);
+  const openMonth = useUiStore(s => s.openMonthOverview);
+  const initial = PORTFOLIO ? currentReviewDate(asOf, latestTradeDate(trades, asOf)) : asOf;
+  const activeDay = selectedDay ?? (asOf.startsWith(month) ? Number(initial.slice(8)) : last);
+  const reset = () => {
+    if (PORTFOLIO) selectDate(asOf);
+    setMonthOffset(0);
+  };
   const turn = (delta: -1 | 1) => {
     if ((month === '1000-01' && delta < 0) || (month === '9999-12' && delta > 0)) return;
     setMonthOffset(monthOffset + delta);
@@ -90,26 +103,38 @@ export function CalendarPage({ onDayChange }: Props) {
     [activeDate, trades],
   );
 
-  // 週損益條的最大絕對值（供條寬正規化）
+  // 週投入或損益的最大絕對值（供條寬正規化）
   const weekMaxAbs = useMemo(() => {
+    if (investments) return Math.max(1, ...investments.weeks.map(week => week.cost));
     const vals = calendar.weeks.filter((w) => w.stat.hasData).map((w) => Math.abs(w.stat.pnl));
     return Math.max(1, ...vals);
-  }, [calendar]);
+  }, [calendar, investments]);
 
   const openTrade = (trade: Trade) => setJournal({ open: true, trade });
 
   if (issue) return <PageLoadState issue={issue} />;
 
-
   return (
     <div className={styles.page}>
       <div className={styles.heading}>
         <PageHeading title={t('calendar.title')} scene="calendar"
-          detail={<ChooseMonth month={calendar.summary.month} label={monthLabel} reset={() => setMonthOffset(0)} />} />
-        <MonthlySummary summary={calendar.summary} />
+          detail={<ChooseMonth month={calendar.summary.month} label={monthLabel} reset={reset} />} />
+        {investments ? (
+          <section className={styles.invested} aria-label={t('calendar.summary')}>
+            <span>{isZh ? '本月投入（含費）' : 'Invested incl. fees'}</span>
+            <strong><SolAmount text={costLabel(investments.cost, showCents)} /></strong>
+            <small>
+              {isZh ? `${investments.days} 天 · ${investments.funds} 檔 ETF`
+                : `${investments.days} ${investments.days === 1 ? 'day' : 'days'} · ${investments.funds} ${investments.funds === 1 ? 'ETF' : 'ETFs'}`}
+              {' · '}{shareLabel(investments.shares, isZh)}
+            </small>
+            {investments.count > 0 && <ActionButton icon="chart" tone="soft"
+              label={t('calendar.reviewMonth', { month: monthLabel })} onClick={() => openMonth(month)} />}
+          </section>
+        ) : <MonthlySummary summary={calendar.summary} />}
         <MonthNav monthOffset={monthOffset} onChange={setMonthOffset} />
       </div>
-      <CalendarBlock calendar={calendar} selected={mobile ? activeDay : selectedDay} onTurn={turn}
+      <CalendarBlock calendar={calendar} investments={investments} selected={mobile || investments ? activeDay : selectedDay} onTurn={turn}
         onDayClick={(date, _cell, event) => {
           if (!mobile) {
             openDayPage(date);
@@ -126,8 +151,8 @@ export function CalendarPage({ onDayChange }: Props) {
             <h2 id="calendar-selected-day" className={styles.dayDate}>
               {isZh ? `${calendar.monthIdx + 1}/${activeDay}` : `${MONTHS_SHORT_EN[calendar.monthIdx]} ${activeDay}, ${calendar.year}`}
             </h2>
-            <div className={styles.dayPnl} style={{ color: pnlColor(activeCell.pnl ?? 0) }}>
-              <SolAmount text={activeCell.hasData ? fmtMoneyExact(activeCell.pnl ?? 0) : '—'} />
+            <div className={styles.dayPnl} style={{ color: investments ? 'var(--ink)' : pnlColor(activeCell.pnl ?? 0) }}>
+              <SolAmount text={!activeCell.hasData ? '—' : investments ? costLabel(investments.daily[activeDay - 1] ?? 0, showCents) : fmtMoneyExact(activeCell.pnl ?? 0)} />
             </div>
             <ActionButton label={t('dayPage.openDayPage')} icon="expand" tone="soft" data-return-focus="calendar-day"
               onClick={() => openDayPage(activeDate)} />
@@ -137,11 +162,15 @@ export function CalendarPage({ onDayChange }: Props) {
               <StatMark icon="trades" label={t('tradelog.countTrades', { count: activeCell.tradesCount })}>
                 {activeCell.tradesCount}
               </StatMark>
-              <span><StatMark icon="trophy" label={t('kpi.winrate')} /> {Math.round(activeCell.wins / activeCell.tradesCount * 100)}%</span>
+              {investments
+                ? <span>{shareLabel(etfSummary(activeTrades).shares, isZh)}</span>
+                : <span><StatMark icon="trophy" label={t('kpi.winrate')} /> {Math.round(activeCell.wins / activeCell.tradesCount * 100)}%</span>}
             </div>
           ) : <div className={styles.dayMeta}>{t('dayPage.noTrades')}</div>}
           <InlineDailySummary date={activeDate} focusFrom={focus?.date === activeDate ? focus : undefined} />
-          {activeTrades.map((tr) => (
+          {activeTrades.map((tr) => investments ? (
+            <InvestmentLot key={tr.id} lot={tr} onOpen={() => openTrade(tr)} />
+          ) : (
             <button key={tr.id} type="button" className={styles.dayTradeRow} data-return-focus={tr.id} onClick={() => openTrade(tr)}>
               <span className={styles.dayBadge} data-side={tr.side}>
                 <Icon name={tr.side === 'Long' ? 'arrowUpRight' : 'arrowDownRight'} hint={t(tr.side === 'Long' ? 'tradelog.filterLong' : 'tradelog.filterShort')} />
@@ -163,10 +192,11 @@ export function CalendarPage({ onDayChange }: Props) {
         </section>
       )}
       {mobile && calendar.summary.tradesCount > 0 && <section className={styles.weeklyCard} aria-label={t('calendar.weeklyPnl')}>
-        <div className={styles.weeklyTitle}><StatMark icon="sum" label={t('calendar.weeklyPnl')} /> W</div>
+        <div className={styles.weeklyTitle}>{investments ? t('calendar.weeklyPnl') : <><StatMark icon="sum" label={t('calendar.weeklyPnl')} /> W</>}</div>
         {calendar.weeks.map((week, wi) => {
-          const barColor = pnlColor(week.stat.pnl, true);
-          const width = week.stat.hasData ? Math.round((Math.abs(week.stat.pnl) / weekMaxAbs) * 100) : 0;
+          const amount = investments ? investments.weeks[wi].cost : week.stat.pnl;
+          const barColor = investments ? 'var(--sun)' : pnlColor(amount, true);
+          const width = week.stat.hasData ? Math.round((Math.abs(amount) / weekMaxAbs) * 100) : 0;
           return (
             <div key={wi} className={styles.weeklyRow}>
               <span className={styles.weeklyLabel}>W{wi + 1}</span>
@@ -174,10 +204,10 @@ export function CalendarPage({ onDayChange }: Props) {
                 <span className={styles.weeklyBar} style={{ width: `${width}%`, background: barColor }} />
               </span>
               <span className={styles.weeklyWin}>
-                {week.stat.hasData ? <><StatMark icon="trophy" label={t('kpi.winrate')} /> {week.stat.winRate}%</> : '—'}
+                {investments ? null : week.stat.hasData ? <><StatMark icon="trophy" label={t('kpi.winrate')} /> {week.stat.winRate}%</> : '—'}
               </span>
-              <span className={styles.weeklyPnlVal} style={{ color: pnlColor(week.stat.pnl) }}>
-                {week.stat.hasData ? fmtMoneyExact(week.stat.pnl) : '—'}
+              <span className={styles.weeklyPnlVal} style={{ color: investments ? 'var(--ink)' : pnlColor(week.stat.pnl) }}>
+                {!week.stat.hasData ? '—' : investments ? costLabel(amount, showCents) : fmtMoneyExact(amount)}
               </span>
             </div>
           );

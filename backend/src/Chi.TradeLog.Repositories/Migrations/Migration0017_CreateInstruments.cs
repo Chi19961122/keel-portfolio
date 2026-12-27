@@ -5,14 +5,14 @@ using FluentMigrator;
 namespace Chi.TradeLog.Repositories.Migrations;
 
 /// <summary>
-/// 建立 <c>instruments</c> 全域商品規格表並植入 16 檔 CME 期貨。
+/// 建立 <c>instruments</c> 全域商品規格表並植入 16 檔參考主機用的 CME 合約。
 /// <para>
 /// <c>point_value</c> 語意統一為「價格每移動 1.0 的美元價值」，
 /// 損益公式全商品一致：<c>pnl = 價差 × point_value × 口數</c>（外匯不特例）。
 /// 本表為**全域共用**（非 user-scoped），是商品規格的唯一權威來源。
 /// </para>
 /// </summary>
-[Migration(17, "建立 instruments 商品規格表並植入 16 檔 CME 期貨")]
+[Migration(17, "建立 instruments 商品規格表並植入 16 檔參考主機用的 CME 合約")]
 public class Migration0017_CreateInstruments : Migration
 {
     /// <summary>

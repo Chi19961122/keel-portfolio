@@ -5,17 +5,17 @@
     "calendar": "Calendar",
     "dial": "Dial",
     "grid": "Grid",
-    "title": "Trade review",
-    "intro": "Explore a trading journal. Pick a day, review each trade and see how the week unfolded.",
+    "title": "Taiwan ETF journal",
+    "intro": "Turn the dial to revisit each purchase and see how regular contributions build a portfolio over time.",
     "access": "Public demo · Read-only",
     "open": "Open demo",
-    "notice": "All data is fictional. Please use sample data only.",
+    "notice": "Prices and holdings are fictional. Please use sample data only.",
     "preferences": "Display preferences",
     "local": "These settings only apply to this browser.",
     "english": "English",
     "chinese": "繁體中文",
-    "preview": "Trade simulator",
-    "previewOn": "Simulate a trade on {{date}}",
+    "preview": "Investment calculator",
+    "previewOn": "Estimate a purchase on {{date}}",
     "previewHint": "Practice only. Your changes won’t be saved.",
     "fileDisabled": "Images are unavailable in this demo."
   },
@@ -29,7 +29,11 @@
     "gap": "Gap",
     "news": "News",
     "earnings": "Earnings",
-    "manual": "Manual"
+    "manual": "Manual",
+    "dca": "Recurring purchase",
+    "rebalance": "Rebalancing",
+    "reinvest": "Dividend reinvestment",
+    "top-up": "Additional purchase"
   },
   "gallery": {
     "image": "Image {{n}}",
@@ -536,7 +540,11 @@
   },
   "tradelog": {
     "resultFilter": "Filter trades by result",
-    "resultShort": { "win": "Won", "flat": "Flat", "loss": "Lost" },
+    "resultShort": {
+      "win": "Won",
+      "flat": "Flat",
+      "loss": "Lost"
+    },
     "result": {
       "win": "Winning trades",
       "flat": "Break-even trades",
@@ -597,7 +605,7 @@
     "importDone_other": "Imported {{count}} trades.",
     "importDoneWithAccount_one": "Imported {{count}} trade to {{account}}.",
     "importDoneWithAccount_other": "Imported {{count}} trades to {{account}}.",
-    "importUnmatchedSymbols": "{{unmatchedCount}} of them ({{symbols}}) didn't match a known instrument — if these are futures, P&L may have been calculated as a flat price difference instead of using the contract's point value, and fees weren't auto-filled. Double-check the symbol format.",
+    "importUnmatchedSymbols": "Missing specifications for {{unmatchedCount}} records ({{symbols}}). Check symbols, price multipliers and fees.",
     "pasteImport": "Paste Import",
     "downloadSample": "Download sample",
     "dateRange": "Date",
@@ -1063,7 +1071,9 @@
       "hasData": "Filled in",
       "additional": "Trade details"
     },
-    "caption": { "charges": "Charges" },
+    "caption": {
+      "charges": "Charges"
+    },
     "noteLimit": "Shorten the note to {{limit}} characters or fewer.",
     "overnightHint": "Exit is earlier than entry. Check the times or confirm that the trade closed the next day.",
     "timeHelp": "Enter the local time.",

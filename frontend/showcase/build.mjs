@@ -11,6 +11,7 @@ await build({
   root: local('../'), envFile: false, configFile: false, mode: 'showcase',
   plugins: [react()],
   define: {
+    'import.meta.env.VITE_STATIC_DEMO': JSON.stringify('true'),
     'import.meta.env.VITE_PORTFOLIO': JSON.stringify('true'),
     'import.meta.env.VITE_API_BASE_URL': JSON.stringify('/'),
   },

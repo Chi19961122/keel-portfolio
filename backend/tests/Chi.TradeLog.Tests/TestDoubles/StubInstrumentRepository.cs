@@ -4,7 +4,7 @@ using Chi.TradeLog.Repositories.Instruments;
 namespace Chi.TradeLog.Tests.TestDoubles;
 
 /// <summary>
-/// 共用的 <see cref="IInstrumentRepository"/> 測試替身：預設帶 MNQ/MES 兩檔期貨規格
+/// 共用的 <see cref="IInstrumentRepository"/> 測試替身：預設帶 MNQ/MES 兩檔合約規格
 /// （point value/tick size 與 Migration0017 seed 一致），可由呼叫端覆寫整份清單。
 /// </summary>
 public class StubInstrumentRepository : IInstrumentRepository

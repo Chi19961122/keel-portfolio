@@ -13,7 +13,7 @@ namespace Chi.TradeLog.Services.Trades;
 
 /// <summary>
 /// 交易 Service 實作。將 InfoModel 轉為 Condition 查詢並回傳 Dto；
-/// 寫入時依商品規格（期貨 point value）計算損益、R 值與持倉時間等衍生欄位，並驗證帳戶歸屬（多租戶隔離）。
+/// 寫入時依商品規格（point value）計算損益、R 值與持倉時間等衍生欄位，並驗證帳戶歸屬（多租戶隔離）。
 /// </summary>
 public class TradeService : ITradeService
 {
@@ -291,8 +291,8 @@ public class TradeService : ITradeService
     /// 依 <see cref="SymbolText.NormalizeCandidates"/> 產生的候選清單依序比對商品規格索引，
     /// 第一個對到的就回傳；全部落空回傳 <c>null</c>。
     /// <para>
-    /// 真實券商匯出的期貨代號常帶合約月份／交易所前綴（<c>/MNQ</c>、<c>MNQ 09-26</c>、<c>MNQU6</c>），
-    /// 精確比對（<c>sym.Trim()</c>）對這些寫法全部落空，會靜默把期貨當現貨算（point value = 1），
+    /// 真實券商匯出的合約代號常帶合約月份／交易所前綴（<c>/MNQ</c>、<c>MNQ 09-26</c>、<c>MNQU6</c>），
+    /// 精確比對（<c>sym.Trim()</c>）對這些寫法全部落空，會使合約乘數被忽略（point value = 1），
     /// 導致真實損益被靜默腰斬——這裡的候選比對就是為了堵住這個路徑。
     /// </para>
     /// </summary>

@@ -35,7 +35,7 @@ const DEFAULT_PLATFORMS: Platform[] = [
   },
   {
     id: 'pf-mffu',
-    name: 'MyFundedFutures',
+    name: 'Maple Funds',
     accounts: [
       { id: 'ac-mffu-100k', name: 'MFFU 100K Starter', planSize: 100000, stage: 'Evaluation', status: 'Active', openedOn: '2026-05-10' },
     ],
@@ -57,10 +57,15 @@ const DEFAULT_PLATFORMS: Platform[] = [
 ];
 
 /** 平台 / 帳戶示範名稱的中文對照。 */
-export const NAME_TRANSLATIONS: Record<string, string> = {
+export const NAME_TRANSLATIONS: Record<string, string> = PORTFOLIO ? {
+  'Market Core': '市值核心',
+  'Dividend Plan': '股息組合',
+  'Long-term': '長期投資',
+  Income: '收益配置',
+} : {
   'Apex Trader Funding': 'Apex 資助交易',
   Topstep: 'Topstep',
-  MyFundedFutures: 'MyFundedFutures',
+  'Maple Funds': 'Maple Funds',
   Tradeify: 'Tradeify',
   'Lucid Trading': 'Lucid 交易',
   'Apex 50K #1': 'Apex 5萬 #1',
@@ -231,11 +236,11 @@ export const useUiStore = create<UiState>((set, get) => ({
   ...PAGE_STATE_DEFAULTS,
   theme: initialTheme,
   lang: initialLang,
-  platforms: DEFAULT_PLATFORMS,
-  activeAccountIds: ['ac-apex-50k'],
+  platforms: PORTFOLIO ? [] : DEFAULT_PLATFORMS,
+  activeAccountIds: PORTFOLIO ? [] : ['ac-apex-50k'],
   showArchivedAccounts: false,
   ...parseDashboard(null),
-  tagsList: [...DEFAULT_TAGS],
+  tagsList: PORTFOLIO ? [] : [...DEFAULT_TAGS],
   settingsVersion: 0,
   journalPageTrade: null,
   journalPageGuard: null,
@@ -373,7 +378,10 @@ export const useUiStore = create<UiState>((set, get) => ({
     settingsVersion: get().settingsVersion + 1,
     platforms: data.platforms,
     tagsList: data.tags,
-    activeAccountIds: resolveAccountIds(data.platforms, preferred),
+    // Give first-time visitors the complete allocation. Keep any deliberate local selection.
+    activeAccountIds: PORTFOLIO && !preferred.length
+      ? data.platforms.flatMap(p => p.accounts.filter(a => !a.archivedAt).map(a => a.id))
+      : resolveAccountIds(data.platforms, preferred),
     showArchivedAccounts: false,
   }),
   addPlatform: (platform) => set((s) => ({ platforms: [...s.platforms, platform] })),

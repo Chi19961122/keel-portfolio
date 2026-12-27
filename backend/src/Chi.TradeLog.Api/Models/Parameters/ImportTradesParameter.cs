@@ -22,7 +22,7 @@ public class ImportTradesParameter
 }
 
 /// <summary>
-/// 匯入交易的單一列。損益可由券商報表明確帶入（期貨等有合約乘數的商品），
+/// 匯入交易的單一列。損益可由券商報表明確帶入（例如有合約乘數的商品），
 /// 未帶入時由後端以價差計算；R 值與持倉時間由後端推導。
 /// </summary>
 public class ImportTradeRow : TradeFieldsParameter

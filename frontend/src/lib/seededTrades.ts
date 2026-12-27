@@ -1,16 +1,17 @@
+import { PORTFOLIO } from './apiConfig';
 import type { Trade } from '@/types/trade';
 import { findInstrument } from './instruments';
 import { stripFloatNoise } from './priceFormat';
 import { currentMonthIdx, currentYear, toISODate } from './today';
 
 /**
- * 確定性亂數與交易產生器（期貨情境，與後端 Migration0019 的 prop firm seed 結構一致：
+ * 確定性亂數與交易產生器（參考測試的帶乘數商品情境：
  * MNQ/MES/MGC/MCL 為主，pnl = 跳動數 × tickSize × pointValue × 口數）。
  * 讓 mock 模式（無 VITE_API_BASE_URL）能以穩定、可重現的假資料驅動 Dashboard。
  * 之後 features/trades 的 query hook 可無痛切換到後端 GET /api/trades。
  */
 
-/** mock 模式的期貨 symbol 抽樣池（對得到 lib/instruments.ts 規格）。 */
+/** mock 模式的商品代號抽樣池（對得到 lib/instruments.ts 規格）。 */
 const SYMBOL_POOL = ['MNQ', 'MES', 'MGC', 'MCL'];
 
 /** 各商品的合理價格區間（與後端 Migration0019 seed 的區間一致）。 */
@@ -104,6 +105,7 @@ function buildTrades(seedOffset: number): Omit<Trade, 'accountId'>[] {
 
 /** 產生某帳戶的交易（id 前綴帳戶，確保跨帳戶唯一）。 */
 export function getTradesForAccount(accountId: string): Trade[] {
+  if (PORTFOLIO) return [];
   const seed = accountSeed(accountId);
   return buildTrades(seed).map((tr) => ({
     ...tr,

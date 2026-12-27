@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 namespace Chi.TradeLog.Api.Controllers;
 
 /// <summary>
-/// 期貨商品規格查詢 API。
+/// 商品規格查詢 API。
 /// 規格為全域共用資料（非 user-scoped），但仍與全站一致要求登入，不開匿名端點。
 /// </summary>
 [Route("api/[controller]")]
@@ -25,7 +25,7 @@ public class InstrumentsController : ApiControllerBase
     }
 
     /// <summary>
-    /// 取得全部期貨商品規格（代號、名稱、point value、tick size、來回手續費），依代號排序。
+    /// 取得全部商品規格（代號、名稱、point value、tick size、來回手續費），依代號排序。
     /// </summary>
     /// <param name="cancellationToken">取消權杖。</param>
     /// <returns>商品規格清單。</returns>

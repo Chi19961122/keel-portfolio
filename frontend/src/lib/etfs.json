@@ -1,0 +1,8 @@
+[
+  { "symbol": "0050", "zh": "元大台灣50", "en": "Yuanta Taiwan 50", "price": 68.50 },
+  { "symbol": "006208", "zh": "富邦台50", "en": "Fubon Taiwan 50", "price": 132.40 },
+  { "symbol": "00692", "zh": "富邦公司治理", "en": "Fubon Corporate Governance", "price": 54.30 },
+  { "symbol": "0056", "zh": "元大高股息", "en": "Yuanta High Dividend", "price": 37.60 },
+  { "symbol": "00878", "zh": "國泰永續高股息", "en": "Cathay ESG High Dividend", "price": 22.10 },
+  { "symbol": "00713", "zh": "元大台灣高息低波", "en": "Yuanta High Dividend Low Volatility", "price": 51.80 }
+]

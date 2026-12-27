@@ -1,4 +1,5 @@
 import { PORTFOLIO } from '@/lib/apiConfig';
+import { InvestmentDashboard } from './InvestmentDashboard';
 import { StatMark } from '@/components/StatMark/StatMark';
 import { ActionButton } from '@/components/Icon/ActionButton';
 import { Icon } from '@/components/Icon/Icon';
@@ -39,7 +40,11 @@ const MONTHS_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep'
 
 const RANGES = ['all', 'month', 'quarter', 'year'] as const;
 
-export function Dashboard({ returning = false }: { returning?: boolean }) {
+export function Dashboard(props: { returning?: boolean }) {
+  return PORTFOLIO ? <InvestmentDashboard /> : <TradingDashboard {...props} />;
+}
+
+function TradingDashboard({ returning = false }: { returning?: boolean }) {
   const { t, i18n } = useTranslation();
   const activeAccountIds = useUiStore((s) => s.activeAccountIds);
   const platforms = useUiStore((s) => s.platforms);
@@ -109,7 +114,7 @@ export function Dashboard({ returning = false }: { returning?: boolean }) {
     }
     return card;
   });
-  const visibleKpis = (PORTFOLIO ? kpiCards : [...kpiCards, netCashflowCard]).filter((card) => kpiVisible[card.key as keyof typeof kpiVisible]);
+  const visibleKpis = [...kpiCards, netCashflowCard].filter((card) => kpiVisible[card.key as keyof typeof kpiVisible]);
   const kpiCols = visibleKpis.length <= 6 ? Math.max(1, visibleKpis.length) : Math.ceil(visibleKpis.length / 2);
 
   // 週報提示：上週有交易且尚未在 Reports 看過上週回顧 → 顯示提示。
@@ -241,8 +246,8 @@ export function Dashboard({ returning = false }: { returning?: boolean }) {
             {trades.length ? (
               <ActionButton icon="infinity" tone="primary" label={t('dashboard.viewAll')} onClick={() => setRange('all')} />
             ) : activeAccounts.length ? (
-              <ActionButton icon={PORTFOLIO ? 'calculate' : 'plus'} tone="primary" label={t(PORTFOLIO ? 'portfolio.preview' : 'tradelog.addTrade')} onClick={() => openTradeModal()} />
-            ) : !PORTFOLIO && (
+              <ActionButton icon="plus" tone="primary" label={t('tradelog.addTrade')} onClick={() => openTradeModal()} />
+            ) : (
               <ActionButton icon="personAdd" tone="primary" label={t('settings.newAccount')} onClick={() => setTab('settings')} />
             )}
           </section>

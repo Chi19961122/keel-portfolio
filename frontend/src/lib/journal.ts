@@ -1,3 +1,5 @@
+import { PORTFOLIO } from './apiConfig';
+
 /** 錯誤檢討項目。 */
 export interface MistakeItem {
   label: string;
@@ -35,7 +37,11 @@ const MISTAKE_POOL_ZH = ['移動停損', '部位過大', '追高進場', '無明
 
 /** 標準錯誤檢討清單：六個常見項目、全部未勾選，供使用者自行勾選。 */
 export function standardMistakes(lang: 'en' | 'zh'): MistakeItem[] {
-  const pool = lang === 'en' ? MISTAKE_POOL_EN : MISTAKE_POOL_ZH;
+  const pool = PORTFOLIO
+    ? lang === 'en'
+      ? ['Skipped budget check', 'Missed a fee', 'Left cash unallocated', 'Missed a contribution', 'Skipped allocation review', 'Forgot to record a deposit']
+      : ['未先核對預算', '漏計手續費', '漏算剩餘預算', '錯過定期投入', '未檢視配置', '漏記投入款項']
+    : lang === 'en' ? MISTAKE_POOL_EN : MISTAKE_POOL_ZH;
   return pool.map((label) => ({ label, checked: false }));
 }
 

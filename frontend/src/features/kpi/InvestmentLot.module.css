@@ -1,0 +1,15 @@
+.lot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, auto) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.lot > span:nth-child(2) { text-align: right; }
+.lot strong { font-size: 16px; font-weight: 500; }
+.lot small { display: block; font-size: 12px; color: var(--sub); line-height: 1.5; overflow-wrap: anywhere; }
+.lot:hover { color: var(--warm); }

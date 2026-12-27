@@ -1,14 +1,15 @@
 using System.Data;
+using Chi.TradeLog.Repositories.Instruments;
 using Dapper;
 using FluentMigrator;
 
 namespace Chi.TradeLog.Repositories.Migrations;
 
 /// <summary>
-/// 在作品集的空白資料庫建立一個唯讀身分與十二週的虛構交易。
-/// 所有日期都以同一筆 PostgreSQL 交易開始時的日期為準。
+/// 在作品集的空白資料庫建立一個唯讀身分與六十週的台股 ETF 模擬投入。
+/// 以同一筆 PostgreSQL 交易開始時的台灣日期為準。
 /// </summary>
-[Migration(35, "建立 Keel 唯讀作品集與模擬交易紀錄")]
+[Migration(35, "建立 Keel 唯讀作品集與台股 ETF 模擬紀錄")]
 public class Migration0035_PortfolioSeed : Migration
 {
     /// <summary>
@@ -36,13 +37,23 @@ public class Migration0035_PortfolioSeed : Migration
                 RETURNING id;
                 """, new { Hash = BCrypt.Net.BCrypt.HashPassword("KeelDemo2026!") }, transaction);
 
-            connection.Execute(CreateAccounts, new { userId }, transaction);
-            var today = DateOnly.FromDateTime(connection.QuerySingle<DateTime>(
-                "SELECT current_date::timestamp;", transaction: transaction));
-            var days = SessionOffsets(today).Take(60).ToArray();
-            SeedTrades(connection, transaction, userId, days);
+            var today = connection.QuerySingle<DateTime>(
+                "SELECT (current_timestamp AT TIME ZONE 'Asia/Taipei')::date::timestamp;", transaction: transaction);
+            var latest = today.AddDays(today.DayOfWeek switch
+            {
+                DayOfWeek.Saturday => -1,
+                DayOfWeek.Sunday => -2,
+                _ => 0
+            });
+
+            connection.Execute("""
+                INSERT INTO instruments (symbol, name, point_value, tick_size, round_trip_fee)
+                VALUES (@Symbol, @Name, 1, 0.01, 0);
+                """, PortfolioFunds.All, transaction);
+            connection.Execute(CreateAccounts, new { userId, OpenedOn = latest.AddDays(-7 * 59) }, transaction);
+            SeedTrades(connection, transaction, userId, latest);
             connection.Execute(InsertSummary, Summaries.Select((item, i) =>
-                new { userId, DaysAgo = days[i], item.Mood, item.Notes }), transaction);
+                new { userId, EntryDate = latest.AddDays(-7 * i), item.Mood, item.Notes }), transaction);
         });
     }
 
@@ -54,103 +65,90 @@ public class Migration0035_PortfolioSeed : Migration
 
     private const string CreateAccounts = """
         INSERT INTO platforms (user_id, id, name) VALUES
-            (@userId, 'demo-harbor', 'Harbor Lab'),
-            (@userId, 'demo-tide', 'Tide Lab');
+            (@userId, 'demo-harbor', 'Long-term'),
+            (@userId, 'demo-tide', 'Income');
         INSERT INTO accounts (user_id, id, platform_id, name, plan_size, stage, status, opened_on) VALUES
-            (@userId, 'demo-atlas', 'demo-harbor', 'Atlas 50K', 50000, 'Funded', 'Active', current_date - 104),
-            (@userId, 'demo-orbit', 'demo-tide', 'Orbit 100K', 100000, 'Evaluation', 'Active', current_date - 91);
+            (@userId, 'demo-atlas', 'demo-harbor', 'Market Core', NULL, 'Funded', 'Active', @OpenedOn),
+            (@userId, 'demo-orbit', 'demo-tide', 'Dividend Plan', NULL, 'Funded', 'Active', @OpenedOn);
         INSERT INTO app_settings (user_id) VALUES (@userId);
         INSERT INTO tags (user_id, name)
-            SELECT @userId, unnest(ARRAY['breakout','retest','trend','reversal','range','false-breakout','news','manual']);
-        INSERT INTO account_transactions (user_id, account_id, type, amount, occurred_on, note) VALUES
-            (@userId, 'demo-atlas', 'eval_fee',         -89, current_date - 104, '模擬評估'),
-            (@userId, 'demo-atlas', 'activation_fee',  -129, current_date - 95,  '啟用練習帳戶'),
-            (@userId, 'demo-orbit', 'eval_fee',        -149, current_date - 91,  '第二組練習'),
-            (@userId, 'demo-atlas', 'payout',           350, current_date - 35,  '第一期模擬出金'),
-            (@userId, 'demo-orbit', 'subscription_fee', -49, current_date - 31,  '續期'),
-            (@userId, 'demo-atlas', 'payout',           520, current_date - 6,   '第二期模擬出金');
+            SELECT @userId, unnest(ARRAY['dca','rebalance','reinvest','top-up']);
         """;
 
-    /// <summary>
-    /// 每個工作日一組交易。若月初尚未有工作日，用一組週末回放練習展示新月份。
-    /// </summary>
-    private static IEnumerable<int> SessionOffsets(DateOnly today)
-    {
-        for (var offset = 0; ; offset++)
-        {
-            var day = today.AddDays(-offset);
-            if (day.DayOfWeek is not (DayOfWeek.Saturday or DayOfWeek.Sunday)
-                || (offset == 0 && today.Day <= 2))
-            {
-                yield return offset;
-            }
-        }
-    }
+    private record Plan(string Tag, string Caption, string Mood, string Journal, string Mistake = "");
 
-    private record Setup(string Strategy, string Caption, string Mood, string Journal, string Mistake = "");
-
-    private static readonly Setup[] Setups =
+    private static readonly Plan[] CorePlans =
     [
-        new("retest", "回測守住開盤區間", "Patient", "第一段突破先讓它走。回測時成交量縮小，等下一根收回區間外才進場。"),
-        new("breakout", "突破後量能未跟上", "FOMO", "價格剛越過區間就追進去。回頭看，收盤仍在區間內。下次先等收線。", "追價進場"),
-        new("trend", "沿短均線移動保護點", "Calm", "第二段推進後才調整保護點，留給正常回檔足夠空間。"),
-        new("range", "區間邊界失守", "Calm", "原先預期價格回到中線。邊界被穿越後依計畫退出，沒有加碼攤平。"),
-        new("reversal", "第二次測試前高低點", "Confident", "第二次測試沒有延續，等價格回到前一根的區間才確認反轉。"),
-        new("false-breakout", "假突破回到箱體", "Patient", "先看到突破失敗，再等價格收回箱體。到中線就結束這次練習。"),
-        new("trend", "逆著大週期搶回檔", "Fearful", "只看小週期的反向訊號，忽略大週期仍有趨勢。下次先標出大週期方向。", "忽略趨勢"),
-        new("breakout", "壓縮後的第一段延伸", "Confident", "盤整時先畫好上下緣，等波幅與成交量一起擴大才執行。"),
-        new("range", "回到區間中線", "Patient", "只在邊界等訊號，第一個目標放在中線，剩下的空間留給下一筆。"),
-        new("reversal", "提早猜測轉折", "Greedy", "只出現一根長影線就猜轉折，還沒等到結構改變。先記錄，再觀察下一次測試。", "未等確認"),
-        new("retest", "回測無法站回關鍵價", "Calm", "關鍵價被重新穿越，原先的假設失效。依照預定風險離場。"),
-        new("trend", "順勢等第二段推進", "Patient", "第一段走勢太快，回檔時才找到明確的失效點。這次沒有提早追單。")
+        new("dca", "本週定期定額", "Patient", "先扣掉手續費再算可買股數。沒用完的零頭留在下週的投入預算。"),
+        new("dca", "持續累積核心部位", "Calm", "這週先用累積股數檢視進度，避免只看最近一筆的漲跌。"),
+        new("dca", "依預算買進零股", "Patient", "上次試算漏了手續費，這週重新核對股數和實付金額。", "漏計手續費"),
+        new("dca", "依計畫累積股數", "Confident", "先保留日常支出，再從每週預算扣款。今天沒有增加臨時投入。"),
+        new("dca", "定期投入市值核心", "Calm", "檢視兩個組合的累計投入，這週仍依原本的定期定額計畫執行。"),
+        new("dca", "固定週期買進", "Patient", "這次能買的股數和前一次不同，兩筆都在預算內，持續按週記錄。")
+    ];
+
+    private static readonly Plan[] IncomePlans =
+    [
+        new("reinvest", "配息再投入", "Calm", "將累積的配息併入本週預算。分開記錄資金來源，避免把配息當作新增儲蓄。"),
+        new("dca", "股息組合定期定額", "Patient", "維持固定投入日，月底再一起核對股息組合的占比。"),
+        new("rebalance", "檢視收益配置", "Confident", "用本週新增資金補足占比較低的部位，持續持有原有股數。"),
+        new("dca", "按週累積股息部位", "Calm", "這次只使用例行預算。等累積的配息足夠買進零股，再一起投入。")
+    ];
+
+    private static readonly Plan[] ExtraPlans =
+    [
+        new("rebalance", "補足核心配置", "Confident", "先檢視配置，再用額外預算補足比重較低的標的，原有部位繼續持有。"),
+        new("top-up", "結餘加碼", "Patient", "把前幾週零股預算的結餘集中使用，保留原有的定期定額計畫。"),
+        new("top-up", "額外投入零股", "Calm", "上次先決定股數才算可用金額，這次先確認剩餘預算。", "未先核對預算")
     ];
 
     /// <summary>
-    /// 固定亂數種子只用於價格、時間與部位變化。使用相對跳動數，從 instruments 取合約規格及費用。
+    /// 兩組每週各投入一次，市值核心每三週另投入兩次。所有價格均為固定公式產生的示意值。
     /// </summary>
-    private static void SeedTrades(IDbConnection connection, IDbTransaction transaction, long userId, int[] days)
+    private static void SeedTrades(IDbConnection connection, IDbTransaction transaction, long userId, DateTime latest)
     {
-        var random = new Random(35);
-        (string Symbol, decimal Basis)[] contracts =
-            [("MNQ", 20400m), ("MES", 5840m), ("MGC", 2720m), ("MCL", 72m)];
-        for (var session = days.Length - 1; session >= 0; session--)
+        int[] coreRotation = [0, 1, 0, 2, 0];
+        for (var week = 59; week >= 0; week--)
         {
-            var slots = session % 3 == 1 ? 2 : 3;
-            for (var slot = 0; slot < slots; slot++)
+            var core = coreRotation[week % coreRotation.Length];
+            var income = week % PortfolioFunds.Income.Length;
+            AddLot("demo-atlas", PortfolioFunds.Core[core], CorePlans[week % CorePlans.Length], 2000, 0);
+            AddLot("demo-orbit", PortfolioFunds.Income[income], IncomePlans[week % IncomePlans.Length], 1200, 1);
+            if (week % 3 != 1)
             {
-                var index = (session * 5 + slot) % Setups.Length;
-                var setup = Setups[index];
-                var (symbol, basis) = contracts[(session + slot * 3) % contracts.Length];
-                var gain = index is 1 or 3 or 6 or 9 or 10 ? -random.Next(8, 35) : random.Next(10, 54);
-                var orbit = slot == 1;
+                var extra = (core + 1 + week / 3 % 2) % PortfolioFunds.Core.Length;
+                AddLot("demo-atlas", PortfolioFunds.Core[extra], ExtraPlans[(week + week / 3) % ExtraPlans.Length], 800, 2);
+            }
+
+            void AddLot(string accountId, PortfolioFunds.Fund fund, Plan plan, int budget, int slot)
+            {
+                // 共同的週期波動加上各標的不同起伏。每筆手續費 1 元，零股一律取整。
+                var phase = Array.IndexOf(PortfolioFunds.All, fund) * 1.5;
+                var wave = 0.04 * Math.Sin(week * 0.4 - 0.5) + 0.035 * Math.Cos(week * 0.21 + phase);
+                var entry = Math.Round(fund.ReferencePrice * (1m - week * 0.003m + (decimal)wave), 2);
+                var quantity = (int)((budget - 1) / entry);
+                var withNote = week < 4 || (slot == 0 && week % 5 == 0);
                 connection.Execute(InsertTrade, new
                 {
-                    userId, AccountId = orbit ? "demo-orbit" : "demo-atlas", DaysAgo = days[session],
-                    symbol, basis, EntryTicks = random.Next(-100, 101), GainTicks = gain,
-                    Direction = random.Next(2) == 0 ? 1 : -1, Quantity = random.Next(1, 5),
-                    OpenMinutes = 480 + slot * 165 + random.Next(0, 45), Duration = random.Next(4, 90),
-                    setup.Strategy, setup.Caption, setup.Mood, setup.Mistake,
-                    Journal = session < 4 || (slot == 0 && session % 5 == 0) ? setup.Journal : ""
+                    userId, accountId, TradeDate = latest.AddDays(-7 * week), Minutes = slot * 7,
+                    fund.Symbol, entry, quantity, fund.ReferencePrice,
+                    plan.Tag, plan.Caption, plan.Mood, plan.Mistake,
+                    Journal = withNote ? $"{fund.Symbol} 買進 {quantity} 股。{plan.Journal}" : ""
                 }, transaction);
             }
         }
     }
 
+    // exit_price 僅存放同一標的一致的模擬參考價；無賣出紀錄，損益皆為未實現估值。
     private const string InsertTrade = """
-        WITH prices AS (
-            SELECT symbol, @basis + @EntryTicks * tick_size AS entry,
-                   @GainTicks * tick_size AS movement, point_value, round_trip_fee,
-                   (current_date - @DaysAgo + @OpenMinutes * interval '1 minute') AT TIME ZONE 'UTC' AS opened
-            FROM instruments WHERE symbol = @symbol
-        ), created AS (
+        WITH created AS (
             INSERT INTO trades (user_id, account_id, traded_on, symbol, side, quantity, entry_price, exit_price,
                                 opened_at, closed_at, holding_minutes, tags, charges, pnl, pnl_source, notes)
-            SELECT @userId, @AccountId, current_date - @DaysAgo, symbol,
-                   CASE WHEN @Direction = 1 THEN 'Long' ELSE 'Short' END, @Quantity,
-                   entry, entry + @Direction * movement, opened, opened + @Duration * interval '1 minute',
-                   @Duration, ARRAY[@Strategy]::text[], round_trip_fee * @Quantity,
-                   round((movement * point_value - round_trip_fee) * @Quantity, 2), 'calculated', @Caption
-            FROM prices RETURNING user_id, id
+            VALUES (@userId, @accountId, @TradeDate, @Symbol, 'Long', @quantity, @entry, @ReferencePrice,
+                    (@TradeDate::date + time '10:00' + @Minutes * interval '1 minute') AT TIME ZONE 'Asia/Taipei',
+                    NULL, NULL, ARRAY[@Tag]::text[], 1, round((@ReferencePrice - @entry) * @quantity - 1, 2),
+                    'calculated', @Caption)
+            RETURNING user_id, id
         )
         INSERT INTO trade_journals (user_id, trade_id, notes, emotions, mistakes)
         SELECT user_id, id, '<p>' || @Journal || '</p>', ARRAY[@Mood]::text[],
@@ -161,20 +159,20 @@ public class Migration0035_PortfolioSeed : Migration
 
     private static readonly (string Mood, string Notes)[] Summaries =
     [
-        ("Patient", "今天只練習等待回測。進場前先寫下失效條件，收盤後再對照實際執行。"),
-        ("Calm", "把兩個時間尺度分開看。大週期定方向，小週期決定是否有合理的進場點。"),
-        ("Fearful", "第一筆出場後猶豫了一陣子。下一次先休息五分鐘，再重新讀圖。"),
-        ("Confident", "盤前標記的區間很有用。下次也把沒有進場的機會記下來，檢查篩選條件。"),
-        ("FOMO", "走勢突然加速時最容易追價。明天先設定提醒，等收線再做決定。"),
-        ("Patient", "今天練習分辨突破和假突破。下次回放時，先遮住右側走勢再寫判斷。"),
-        ("Calm", "把每次離場原因分成規則觸發和臨時決定。後者留到週末逐筆檢查。"),
-        ("Patient", "早盤波動很小。等待有明確邊界的型態，比一直調整進場價更容易執行。"),
-        ("Calm", "記下每次進場前的停頓。下一組練習要比較等待一根收線後的結果。"),
-        ("Confident", "盤後先重看最不確定的一筆，再對照原先的交易計畫。")
+        ("Patient", "本週完成定期定額，也把累積的配息再投入。接下來先看兩個組合的占比，再安排下次加碼。"),
+        ("Calm", "核對定期定額的扣款和新增股數。保留每筆手續費，月底就能從紀錄算出實際成本。"),
+        ("Confident", "今天檢視配置，把額外預算用在原本占比較低的部位。下次先確認預算再算股數。"),
+        ("Patient", "把兩個組合的投入分開整理，日常支出照舊，剩下的錢才用來加碼。"),
+        ("Calm", "配息再投入時，也記下每筆買進的成本。下次整理時會把配息和每週新增的資金分開看。"),
+        ("Patient", "定期定額持續執行。這週先核對累積股數，再比較投入總額和模擬參考市值。"),
+        ("Confident", "檢視市值核心和股息組合的比重，將這週的新增資金分配到兩邊，原有股數都保留。"),
+        ("Calm", "把零股買進後的結餘記下來。下次有額外預算，再和這筆結餘一起規劃。"),
+        ("Patient", "回顧近一年的定期定額紀錄，確認每週都留下成本、股數和手續費，方便下一次檢視配置。"),
+        ("Calm", "整理兩個組合的買進紀錄。每檔都用同一個模擬參考價估值，方便比較各批次的成本。")
     ];
 
     private const string InsertSummary = """
         INSERT INTO daily_summaries (user_id, entry_date, mood, notes)
-        VALUES (@userId, current_date - @DaysAgo, @Mood, '<p>' || @Notes || '</p>');
+        VALUES (@userId, @EntryDate, @Mood, '<p>' || @Notes || '</p>');
         """;
 }

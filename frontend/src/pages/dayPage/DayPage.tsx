@@ -19,6 +19,8 @@ import { useAverageLoss } from '@/features/trades/useAverageLoss';
 import { useInstruments } from '@/features/instruments/useInstruments';
 import { useUiStore } from '@/store/uiStore';
 import { isInAppEntry, monthOffsetFromKey } from '@/lib/route';
+import { InvestmentLot } from '@/features/kpi/InvestmentLot';
+import { etfSummary, twd } from '@/lib/etf';
 import { isLegacyPnl } from '@/lib/metrics';
 import { buildDayView, shiftISODate } from '@/lib/dayPage';
 import { fmtFullDate, fmtMoneyExact } from '@/lib/format';
@@ -70,6 +72,8 @@ export function DayPage({ date }: Props) {
 
   const view = useMemo(() => buildDayView({ date, trades, journals, dailies: [] }), [date, trades, journals]);
   const { stats } = view;
+  const investment = PORTFOLIO ? etfSummary(view.trades) : null;
+  const digits = useUiStore(s => s.showCents ? 2 : 0);
   const populated = !tradeIssue && stats.trades > 0;
   const weekdayName = (lang === 'zh' ? WEEKDAY_ZH : WEEKDAY_EN)[view.weekday];
   // 交易 id → 該筆的筆記摘要（沒寫過筆記的交易不在表內）。
@@ -105,14 +109,23 @@ export function DayPage({ date }: Props) {
           tone="primary" onClick={() => openTradeModal(null, date)} />
       </div>
       {activeAccountIds.length !== 1 && <div className={styles.context}><AccountScope compact /></div>}
-      <div className={styles.stats} aria-busy={tradeIssue?.kind === 'loading'}>
+      {investment ? <div className={styles.investmentStats} aria-busy={tradeIssue?.kind === 'loading'}>
+        <Stat label={lang === 'zh' ? '投入成本（含費）' : 'Cost incl. fees'} value={populated ? twd(investment.cost, digits) : '—'} />
+        <Stat label={lang === 'zh' ? '參考市值' : 'Est. value'} value={populated ? twd(investment.value, digits) : '—'} />
+        <Stat label={lang === 'zh' ? '未實現損益' : 'Unrealized P&L'}
+          value={populated ? twd(investment.pnl, digits) : '—'} color={populated ? pnlColor(investment.pnl) : 'var(--sub)'} />
+        <Stat label={lang === 'zh' ? '簡單報酬率' : 'Simple return'}
+          value={populated && investment.returnPct !== null ? investment.returnPct.toFixed(2) + '%' : '—'} />
+        <small>{lang === 'zh' ? '僅計算這天買進的 ETF，市值以固定示意價格估算。'
+          : 'Only purchases made on this date are included. Values use fixed illustrative prices.'}</small>
+      </div> : <div className={styles.stats} aria-busy={tradeIssue?.kind === 'loading'}>
         <Stat label={t(view.trades.some(isLegacyPnl) ? 'tradeForm.booked' : 'dayDetail.netPnl')}
           value={populated ? fmtMoneyExact(stats.pnl) : '—'} color={populated ? pnlColor(stats.pnl) : 'var(--sub)'} />
         <Stat label={<StatMark icon="trophy" label={t('dayDetail.winRate')} />}
           value={populated ? `${stats.winRate}%` : '—'} color={populated ? undefined : 'var(--sub)'} />
         <Stat label={<StatMark icon="trades" label={t('dayDetail.trades')} />}
           value={tradeIssue ? '—' : String(stats.trades)} />
-      </div>
+      </div>}
 
       <section className={styles.section} aria-labelledby="day-summary-h">
         <h2 id="day-summary-h" className="sr-only">{t('dayPage.summaryHeading')}</h2>
@@ -132,7 +145,7 @@ export function DayPage({ date }: Props) {
               const note = !noteIssue && noteByTrade.get(tr.id);
               return (
                 <li key={tr.id}>
-                  <button type="button" className={styles.trade} data-return-focus={tr.id} onClick={() => openJournalModal(tr, 'notes')}>
+                  {PORTFOLIO ? <InvestmentLot lot={tr} onOpen={() => openJournalModal(tr, 'notes')} /> : <button type="button" className={styles.trade} data-return-focus={tr.id} onClick={() => openJournalModal(tr, 'notes')}>
                     <span
                       className={styles.badge}
                       style={{
@@ -183,7 +196,8 @@ export function DayPage({ date }: Props) {
                         )}
                       </span>
                     )}
-                  </button>
+                  </button>}
+                  {PORTFOLIO && note && note.snippet && <p className={styles.investmentNote}>{note.snippet}</p>}
                 </li>
               );
             })}

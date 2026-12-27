@@ -1,5 +1,6 @@
 // Only read the newly seeded LOCAL public demo. Never write the session or headers to disk.
 import assert from 'node:assert/strict';
+import { rebase } from './readModels.mjs';
 import { writeFile } from 'node:fs/promises';
 const port = Number(process.env.KEEL_PORT ?? 3000);
 assert(Number.isInteger(port) && port >= 1024 && port < 65536);
@@ -31,8 +32,7 @@ const trades = await get('trades?accountIds=demo-atlas&accountIds=demo-orbit');
 const journals = await get('journal/trades');
 const daily = await get('journal/daily');
 const instruments = await get('instruments');
-const loss = await get('trades/average-loss');
-assert.deepEqual([trades.length, journals.length, daily.length, instruments.length], [160, 22, 10, 16]);
+assert.deepEqual([trades.length, journals.length, daily.length, instruments.length], [160, 22, 10, 6]);
 assert(trades.every(t => ids.includes(t.accountId)));
 assert(journals.every(j => trades.some(t => t.id === j.tradeId && t.accountId === j.accountId)));
 for (const entry of [...journals, ...daily]) {
@@ -40,7 +40,9 @@ for (const entry of [...journals, ...daily]) {
   assert.equal(entry.noteTruncated, false);
   assert(!/[<>&]/.test(entry.noteSnippet));
 }
-const json = JSON.stringify({ settings, instruments, trades, journals, daily, loss });
+// Use a fixed anchor in source control. Dates are projected to the reader's week on load.
+const snapshot = rebase({ settings, instruments, trades, journals, daily }, new Date(2026, 11, 25));
+const json = JSON.stringify(snapshot, null, 2);
 assert(!json.includes(token) && !/password|token|[\w.+-]+@|https?:\/\//i.test(json));
 await writeFile(new URL('./data.json', import.meta.url), json + '\n');
 console.log('Captured only the fictional read models and verified record counts.');

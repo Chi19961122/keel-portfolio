@@ -1,7 +1,7 @@
 namespace Chi.TradeLog.Common.Models.Dtos;
 
 /// <summary>
-/// 期貨商品規格資料傳輸物件（Dto）。
+/// 商品規格資料傳輸物件（Dto）。
 /// </summary>
 public class InstrumentDto
 {
@@ -16,7 +16,7 @@ public class InstrumentDto
     public string Name { get; set; } = string.Empty;
 
     /// <summary>
-    /// 價格每移動 1.0 的美元價值。
+    /// 價格每移動 1.0 時每單位的價值。
     /// </summary>
     public decimal PointValue { get; set; }
 
@@ -26,7 +26,7 @@ public class InstrumentDto
     public decimal TickSize { get; set; }
 
     /// <summary>
-    /// 每口來回手續費預設值。
+    /// 每單位來回手續費預設值。
     /// </summary>
     public decimal RoundTripFee { get; set; }
 }

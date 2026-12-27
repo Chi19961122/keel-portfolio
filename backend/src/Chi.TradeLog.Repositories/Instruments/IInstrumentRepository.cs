@@ -3,7 +3,7 @@ using Chi.TradeLog.Common.Models.DataModels;
 namespace Chi.TradeLog.Repositories.Instruments;
 
 /// <summary>
-/// 期貨商品規格資料存取層（Repository）。
+/// 商品規格資料存取層（Repository）。
 /// <c>instruments</c> 是**全域共用**的規格表（無 user_id），故不以使用者為範圍。
 /// </summary>
 public interface IInstrumentRepository

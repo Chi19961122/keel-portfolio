@@ -1,44 +1,53 @@
-# Keel · 期貨交易日誌
+# Keel · 台股 ETF 長期投資日誌
 
-**同一套策略，為什麼有些日子會偏離計畫？** Keel 把逐筆損益、進出場理由與當下的情緒放回同一天，讓交易者能從週報回到一筆具體決策。
+**每週都在買進，累積到今天，哪一檔 ETF 占比最高？** Keel 用日輪記下每次投入，用資產配置呈現累積結果。從一個月的投入金額，可以一路找到買進股數、含費成本與當時寫下的理由。
 
 **[開啟線上示範](https://keel-portfolio.pingchi-f.chatgpt.site/)** · [開發歷程](docs/history.md) · [安全設計](SECURITY.md) · [啟動及部署](docs/deployment.md) · [English](docs/english.md)
 
-[![Keel 桌面版，月曆日輪、累計損益和每日覆盤](docs/screenshots/dashboard.png)](https://keel-portfolio.pingchi-f.chatgpt.site/)
+[![Keel 桌面版，日輪與每月投入曲線](docs/screenshots/dashboard.png)](https://keel-portfolio.pingchi-f.chatgpt.site/)
 
-## 01 先試一趟覆盤
+## 01 兩分鐘看一份投資計畫
 
-線上示範採用完整展示站產生的虛構資料快照。瀏覽、搜尋、繪圖與試算都在瀏覽器完成，沒有交易 API 或遠端寫入。要檢視真正的登入、限流和資料庫權限，請啟動下方的 Docker 版本。
+按「進入示範版」即可體驗，無需註冊或登入 ChatGPT。示範帳號 `demo@keel.example`、密碼 `KeelDemo2026!` 都已填好。六檔台股 ETF 的代號和名稱取自上市商品，價格、組合、投入紀錄與筆記均為虛構。沒有即時報價、下單或投資建議。
 
-按「進入示範版」即可登入。共用帳號為 `demo@keel.example`，密碼為 `KeelDemo2026!`。這組帳密刻意公開，只能讀取虛構資料。請勿輸入個人資料。
+1. 在 **總覽** 轉動日輪，挑一天看投入金額。切到 **日曆**，查看當天各檔 ETF 的買進股數。
+2. 在 **資產配置** 選 **0050**，看它占整體市值多少，再點月份長條找出那個月的投入日。
+3. 在 **筆記** 搜尋「定期定額」，比較當日心得與單筆買進理由。試寫文字不會寫入共用資料。
+4. 在 **買進紀錄** 開啟 **投入試算**。以 NT$10,000 預算、每股 NT$68.50 計算，計入 NT$1 手續費後可買 145 股，還剩 NT$66.50。
 
-1. 在 **儀表板** 轉動日期，先看某一天的盈虧，再從 **日曆** 進入當日明細。
-2. 在 **筆記** 搜尋「回測」或「追價」，核對同一天兩筆交易各自的理由與心情。
-3. 開啟 **分析報表**，從週損益找到錯誤成本。切換 Atlas 和 Orbit 帳戶，觀察交易範圍如何改變。
-4. 在 **交易** 開啟計算機，調整口數與價差。試算只在瀏覽器進行，關閉後不會修改共用紀錄。
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/reports-dark.png">
+  <img src="docs/screenshots/reports.png" alt="各檔 ETF 市值占比與每月投入">
+</picture>
+
+[示範入口](docs/screenshots/login.png) · [投資筆記](docs/screenshots/journal.png) · [投入試算](docs/screenshots/simulator.png)
 
 ## 02 本機啟動
 
-需要 Docker 和 Docker Compose v2。從專案根目錄執行以下指令，再開啟 [localhost:3000](http://localhost:3000/)。
+**只看畫面**，使用 Node.js 24。在 `frontend` 目錄執行 `npm ci --ignore-scripts` 和 `npm run dev`，即可開啟與線上版相同的唯讀示範。所有查詢和試算都在瀏覽器內完成，不需要 API 金鑰或資料庫。
+
+**查看登入、API 限流與資料庫角色**，安裝 Docker 與 Docker Compose v2。在專案根目錄執行以下指令，再開啟 [localhost:3000](http://localhost:3000/)。
 
 ```sh
 docker compose up --build
 ```
 
-不需要設定資料庫密碼、雲端金鑰或匯入交易檔。每次容器啟動，都會依當下的台北日期生成兩個帳戶、160 筆交易、22 篇逐筆筆記與 10 篇每日總結。停止時用 `docker compose down`。
+每次容器啟動，都會依台北日期產生 60 週、兩個組合、160 筆買進、22 篇逐筆筆記與 10 篇當日心得。停止時用 `docker compose down`。
 
 ## 03 從一個問題追到程式碼
 
 | 產品問題 | 設計選擇 | 可重現的證據 |
 | --- | --- | --- |
-| 同一商品一天交易兩次，筆記應該屬於誰？ | [逐筆關聯和舊資料遷移](backend/src/Chi.TradeLog.Repositories/Journal/TradeJournalBackfill.cs) | [多筆候選、跨使用者與無法配對的測試](backend/tests/Chi.TradeLog.Tests/Integration/TradeJournalBackfillTests.cs) |
+| 不同價格、不同股數的定期投入，成本怎麼算？ | [逐筆以分加總，再除以持有股數](frontend/src/lib/etf.ts) | [含費成本、加權平均與跨年缺月](frontend/src/lib/etf.test.ts) |
+| 調整參考價會不會改寫過去的投入？ | [分離日曆投入與估值](frontend/src/features/kpi/etfCalendar.ts) | [日、週、月合計與價格變動](frontend/src/features/kpi/etfCalendar.test.ts) |
+| 同一天分兩次買進，筆記應該屬於哪一筆？ | [逐筆關聯和舊資料遷移](backend/src/Chi.TradeLog.Repositories/Journal/TradeJournalBackfill.cs) | [多筆候選、跨使用者與無法配對的測試](backend/tests/Chi.TradeLog.Tests/Integration/TradeJournalBackfillTests.cs) |
 | 網路斷線後重送，怎樣避免重複入帳？ | [在同一資料庫交易中保存請求識別碼與結果](backend/src/Chi.TradeLog.Repositories/Data/LedgerWrite.cs) | [並行與重試測試](backend/tests/Chi.TradeLog.Tests/Integration/DatabaseBackedLedgerTests.Writes.cs) |
 | AI 預覽後，使用者又改過原文怎麼辦？ | [寫入前重新核對目標、原文與提議內容](backend/src/Chi.TradeLog.Services/AiWrites/AiWriteService.cs) | [失效確認及衝突測試](backend/tests/Chi.TradeLog.Tests/Mcp/AiWriteServiceTests.cs) |
 | 訪客直接呼叫 API 能改資料嗎？ | [控制器開放清單](backend/src/Chi.TradeLog.Api/Portfolio/PortfolioActions.cs)與[唯讀資料庫角色](deploy/roles.sql) | [公開站端點測試](backend/tests/Chi.TradeLog.Tests/Portfolio/PortfolioEndpointTests.cs) |
 
-## 04 完整版架構
+## 04 全端架構
 
-以下是可部署到 Fly.io 的版本。線上靜態版另有[獨立建置入口](frontend/showcase/build.mjs)，兩個版本共用 React 畫面及計算邏輯。
+下圖是可選的 Fly.io 部署方式，Docker 本機執行時由瀏覽器直接連到 ASP.NET Core。線上靜態版另有[獨立建置入口](frontend/showcase/build.mjs)，兩個版本共用 React 畫面及計算邏輯。
 
 ```text
 Browser  ·  React / TypeScript / TanStack Query
@@ -60,14 +69,16 @@ PostgreSQL 17  ·  local, ephemeral, SELECT only
 
 ## 05 展示範圍
 
-兩個版本都保留儀表板、交易、日曆、筆記、報表、顯示偏好和本機試算。畫面支援繁中、英文、深色模式和手機導覽。範例筆記採繁體中文。
+「市值核心」組合有 0050、006208、00692，「股息組合」有 0056、00878、00713。可合併檢視或單獨切換。兩版共用繁中與英文介面、深色模式、手機導覽和顯示偏好。範例筆記採繁體中文。
+
+所有股數都視為持有中。每筆投入成本為買價乘以股數，加上 NT$1 示意手續費。各檔市值採各自固定的示意參考價，未實現損益為市值減成本。簡單報酬率等於未實現損益除以成本，未年化，也未計入稅負和配息。筆記中的「配息再投入」只標示本次買進的資金來源。
 
 原產品的交易寫入、CSV 匯入、資金帳本、帳號管理、MCP 與 OAuth 行為可在原始碼和獨立測試主機中檢視。公開網站沒有註冊這些路由。測試主機不會打包進部署映像。
 
 <p align="center">
   <img src="docs/screenshots/phone-dashboard.png" alt="手機的月度總覽" width="30%">
-  <img src="docs/screenshots/phone-trades.png" alt="手機的逐筆交易" width="30%">
-  <img src="docs/screenshots/phone-reports.png" alt="手機的分析報表" width="30%">
+  <img src="docs/screenshots/phone-trades.png" alt="手機的 ETF 買進紀錄" width="30%">
+  <img src="docs/screenshots/phone-reports.png" alt="手機的市值占比" width="30%">
 </p>
 
 ## 06 資安與用量
@@ -81,7 +92,8 @@ Fly.io 設定採用單機展示環境。閒置可停機，喚醒時可能需要�
 | 命令 | 驗證範圍 |
 | --- | --- |
 | `bash scripts/test-backend.sh` | .NET 10、獨立 PostgreSQL、路由、角色、資料遷移及重送行為。要求沒有略過的測試 |
-| 在 `frontend` 執行 `npm ci && npm test` | 元件、損益計算、語言、日期和前後端筆記清理規則 |
+| 在 `frontend` 執行 `npm ci && npm test` | 元件、ETF 成本與市值、語言、日期和前後端筆記清理規則 |
+| 在 `frontend` 執行 `npm run build` 和 `npx vitest run --config showcase/vitest.config.mjs` | 核對六檔參考價、每週日期與筆記關聯，在停用 API 的環境完成互動 |
 | 在 `frontend` 執行 `npx playwright install chromium && npm run test:e2e` | 原產品操作流程，資料由本機模擬 |
 | `node scripts/check-demo.mjs && bash scripts/check-roles.sh` | 已啟動的展示容器，使用真實 API 和 PostgreSQL 權限 |
 | `node frontend/scripts/check-portfolio.mjs` | 已啟動的展示容器，以桌機繁中及手機英文登入、切分頁、試算和重整 |
@@ -94,6 +106,6 @@ Fly.io 設定採用單機展示環境。閒置可停機，喚醒時可能需要�
 
 ## 09 開發歷程
 
-七月曾用「當月第幾天」當筆記的鍵，跨月後才發現兩個月的 3 號會互相覆蓋。修成完整日期，十月又碰到同一天、同商品的兩筆交易需要分開檢討。這促使資料模型改成逐筆關聯，也留下了舊筆記無法準確配對時該如何處理的問題。
+七月，兩個月的 3 號會共用一篇筆記，於是把日期改成完整年月日。十月，同一天分兩次買進又需要兩篇筆記，於是讓筆記跟著每一筆紀錄。十二月整理 ETF 展示版時，再把「當天實際投入多少」和「如今這些股數值多少」分開計算。每次修改都有一個可以重現的案例。
 
 **[閱讀開發歷程，包含失敗案例、取捨和 AI 協作方式 →](docs/history.md)**

@@ -32,7 +32,9 @@ const TransactionModal = PORTFOLIO ? null : deferredView('TransactionModal', () 
 const Dashboard = deferredView('Dashboard', () => import('@/pages/dashboard/Dashboard').then((m) => m.Dashboard));
 const TradeLog = deferredView('TradeLog', () => import('@/pages/tradeLog/TradeLog').then((m) => m.TradeLog));
 const CalendarPage = deferredView('CalendarPage', () => import('@/pages/calendar/CalendarPage').then((m) => m.CalendarPage));
-const Reports = deferredView('Reports', () => import('@/pages/reports/Reports').then((m) => m.Reports));
+const Reports = deferredView('Reports', PORTFOLIO
+  ? () => import('@/pages/reports/Allocation').then((m) => m.Allocation)
+  : () => import('@/pages/reports/Reports').then((m) => m.Reports));
 const FundingPage = PORTFOLIO ? null : deferredView('FundingPage', () => import('@/pages/funding/FundingPage').then((m) => m.FundingPage));
 const Settings = deferredView('Settings', PORTFOLIO
   ? () => import('@/pages/settings/PortfolioSettings').then((m) => m.PortfolioSettings)
@@ -47,6 +49,7 @@ const AddEditTradeModal = deferredView('AddEditTradeModal', () => import('@/page
 // 日輪可以直接開單，不必先造訪交易清單。只準備程式和共用商品規格，不建立草稿。
 const tradeEntry = {
   async preload(client: QueryClient) {
+    if (PORTFOLIO) return AddEditTradeModal.preload(client);
     await Promise.all([AddEditTradeModal.preload(client), prepareInstruments(client)]);
   },
 };

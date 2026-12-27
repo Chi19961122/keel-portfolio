@@ -7,7 +7,7 @@ export const tradeGroups = {
 } as const;
 export const tradeGroup = (id: string) => id === 'manual' ? 'source' : events.includes(id) ? 'market' : 'strategy';
 export const isStrategy = (id: string) => tradeGroup(id) === 'strategy';
-const builtins = new Set([...strategies, ...events, 'manual', 'gap']);
+const builtins = new Set([...strategies, ...events, 'manual', 'gap', 'dca', 'rebalance', 'reinvest', 'top-up']);
 
 // 顯示名稱與歷史交易、匯出檔及篩選使用的鍵分開。自訂字串不拿來查翻譯。
 export function strategyLabel(id: string, t: (key: string) => string): string {

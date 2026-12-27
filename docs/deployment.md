@@ -14,7 +14,7 @@ docker compose logs --tail 20
 - 預設僅監聽本機。若本機 HTTPS 預覽代理會改寫 Host，啟動前可將 `KEEL_PREVIEW_HOST` 指定為預覽網域，不含協定和路徑。此選項預設關閉，在 Fly 上無效。
 - PostgreSQL 每次啟動都會重新初始化。啟動過程中網頁還不能使用，等到 `/health` 回傳 `ok` 再登入。關閉時執行 `docker compose down`。
 - 請勿掛載正式資料庫、上傳備份、提供外部金鑰或將此映像當作私人交易系統。初始化程式只使用容器內的新目錄。
-- 需要開發原產品流程時，在 `frontend` 執行 `npm ci && npm run dev`。未設定 API 網址時使用本機模擬資料，和上述展示站的執行方式不同。
+- 在 `frontend` 執行 `npm ci --ignore-scripts` 與 `npm run dev` 可直接查看台股 ETF 展示版。原產品的可寫入測試資料另由 `npm run dev:reference` 啟動，僅供本機回歸測試。
 
 ## 驗證
 
@@ -45,6 +45,21 @@ node frontend/scripts/check-portfolio.mjs
 
 ## 靜態展示
 
+一般開發與建置直接讀取儲存庫內的[虛構資料](../frontend/showcase/data.json)，不需要啟動 Docker。
+
+```sh
+cd frontend
+npm ci --ignore-scripts
+npm run build
+npm run preview
+```
+
+輸出目錄為 `frontend/dist-showcase`。Dockerfile 使用獨立的 `npm run build:api`，由同源 API 提供資料。
+
+### 從全端版重新產生樣本
+
+只有調整種子資料時才需要以下步驟。請從儲存庫根目錄執行。
+
 [線上版](https://keel-portfolio.pingchi-f.chatgpt.site/)將公開資料打包成靜態檔。請在剛啟動的本機展示容器上執行。資料擷取會再使用一次登入額度。輸出在 `frontend/dist-showcase`，使用根路徑和雜湊導覽，重新整理子頁無需伺服器轉址。
 
 ```sh
@@ -56,7 +71,7 @@ npx --no-install vitest run --config showcase/vitest.config.mjs
 cd ..
 ```
 
-擷取只接受 loopback 上的範例服務。登入權杖留在程序記憶體。產生的 JSON 和建置輸出均已從 Git 排除。開啟靜態版時，會將六十個交易日依序對齊最近的平日，保留持倉時長、筆記與原本的交易關係。按下進入按鈕只記錄本分頁的顯示狀態。所有範例內容可公開下載。
+擷取只接受 loopback 上的展示服務，登入權杖留在程序記憶體。程式檢查帳戶、六檔 ETF、筆記與筆數，將日期固定對齊同一週，讓 CI 每次都可比對重新產生的 JSON。建置輸出不納入 Git。載入頁面時，60 週的投入日期以訪客當地最近的平日為最後一筆，每次往前推七天，維持筆記與買進批次的關係。示範日期未扣除交易所休市日。所有樣本都可公開下載。
 
 [靜態版整合測試](../frontend/showcase/app.test.mjs)在 jsdom 載入 React 入口，走過六個分頁、搜尋及試算，並驗證過程中沒有發出 API 請求。
 

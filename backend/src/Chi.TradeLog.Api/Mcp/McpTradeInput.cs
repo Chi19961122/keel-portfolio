@@ -10,7 +10,7 @@ public class McpTradeInput
     /// <summary>
     /// 商品代號。
     /// </summary>
-    [Description("商品代號，例如 MNQ、MES、NQ、ES、YM、GC。期貨月份代碼（如 MNQH7）會自動對應到商品規格。")]
+    [Description("商品代號，例如 MNQ、MES、NQ、ES、YM、GC。合約月份代碼（如 MNQH7）會自動對應到商品規格。")]
     public string Symbol { get; init; } = string.Empty;
 
     /// <summary>
@@ -58,7 +58,7 @@ public class McpTradeInput
     /// <summary>
     /// 淨損益。
     /// </summary>
-    [Description("選填。券商報表上的淨損益（已扣手續費，美元，虧損為負數）。有報表數字時一定要帶：期貨損益不能用價差自己算。不帶時依商品點值與手續費試算。")]
+    [Description("選填。券商報表上的淨損益（已扣手續費，美元，虧損為負數）。有報表數字時一定要帶：有合約乘數時不能只用價差計算損益。不帶時依商品點值與手續費試算。")]
     public decimal? Pnl { get; init; }
 
     /// <summary>

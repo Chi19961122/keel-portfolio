@@ -180,7 +180,7 @@ public class TradeServiceWriteTests
 
 
     [Fact]
-    public async Task CreateTradeAsync_ComputesFuturesPnlAndCharges_ForLong()
+    public async Task CreateTradeAsync_ComputesContractPnlAndCharges_ForLong()
     {
         var repository = new CapturingTradeRepository(newId: 1);
         var service = CreateService(repository);
@@ -205,7 +205,7 @@ public class TradeServiceWriteTests
     }
 
     [Fact]
-    public async Task CreateTradeAsync_ComputesFuturesPnl_ForShort()
+    public async Task CreateTradeAsync_ComputesContractPnl_ForShort()
     {
         var repository = new CapturingTradeRepository(newId: 1);
         var service = CreateService(repository);
@@ -491,7 +491,7 @@ public class TradeServiceWriteTests
     [InlineData("MNQ 09-26", "MNQ")] // 含空格的月份寫法（NinjaTrader）
     [InlineData("/MNQ", "MNQ")] // thinkorswim 前綴
     [InlineData("MNQ", "MNQ")] // 原本就是 canonical
-    [InlineData("AAPL", "AAPL")] // 對不到規格 → 保留原樣（非期貨）
+    [InlineData("AAPL", "AAPL")] // 對不到規格 → 保留原樣（個股）
     [InlineData("MNQX", "MNQX")] // 打錯字，不應被救成 MNQ
     public async Task ImportTradesAsync_NormalizesSymbolToCanonicalInstrumentSpec_WhenMatched(string raw, string expected)
     {

@@ -30,7 +30,7 @@ describe('getTradesForAccount', () => {
     expect(getTradesForAccount('a1')[0].sym === getTradesForAccount('a3')[0].sym && getTradesForAccount('a1')[0].pnl === getTradesForAccount('a3')[0].pnl).toBe(false);
   });
 
-  it('generates futures trades from instruments regardless of price-diff (point value applied)', () => {
+  it('generates sample trades from instruments regardless of price-diff (point value applied)', () => {
     const trades = getTradesForAccount('a1');
     for (const trade of trades) {
       const instrument = findInstrument(trade.sym);

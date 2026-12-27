@@ -22,7 +22,9 @@ import { MOOD_OPTIONS } from '@/lib/dailySummary';
 import { useNoteCharts } from './useNoteCharts';
 import { useDraftSheet } from '@/features/journal/useDraftSave';
 import { DraftRecovery } from './DraftRecovery';
-import { fmtFullDate, fmtMoneyExact } from '@/lib/format';
+import { PORTFOLIO } from '@/lib/apiConfig';
+import { journalMoney, simpleReturn } from './amounts';
+import { fmtFullDate } from '@/lib/format';
 import { toMetricsLang } from '@/i18n';
 import { useAverageLoss } from '@/features/trades/useAverageLoss';
 import { formatR } from '@/lib/tradeForm';
@@ -188,7 +190,7 @@ function DailySummaryForm({ open, date, onClose, inline = false, focusFrom, focu
           <button type="button" className={styles.pen} disabled={!ready} aria-label={t('journal.dayReview')}
             data-hint={state ? `${t('journal.dayReview')} · ${state}` : undefined}
             onClick={() => { if (notesRef.current) resumeDailyNotes(notesRef.current); }} data-state={savedStatus}>
-            <Icon name={!ready || savedStatus === 'saving' ? 'spinner' : savedStatus === 'saved' ? 'check' : 'pencil'} size={20} />
+            <Icon name={!ready || savedStatus === 'saving' ? 'spinner' : savedStatus === 'saved' && !PORTFOLIO ? 'check' : 'pencil'} size={20} />
           </button>
           <span className="sr-only" role="status">{state}</span>
           {charts.tool}
@@ -216,12 +218,12 @@ function DailySummaryForm({ open, date, onClose, inline = false, focusFrom, focu
             <div className={styles.tile}>
               <div className={styles.tileLabel}>{t(dayTrades.some(isLegacyPnl) ? 'tradeForm.booked' : 'dayDetail.netPnl')}</div>
               <div className={`${styles.tileValue} mono`} style={{ color: pnlColor(stats.netPnl) }}>
-                {stats.tradesCount ? fmtMoneyExact(stats.netPnl) : '—'}
+                {stats.tradesCount ? journalMoney(stats.netPnl) : '—'}
               </div>
             </div>
             <div className={styles.tile}>
-              <div className={styles.tileLabel}><StatMark icon="trophy" label={t('dayDetail.winRate')} /></div>
-              <div className={`${styles.tileValue} mono`}>{stats.tradesCount ? `${Math.round(stats.winRate)}%` : '—'}</div>
+              <div className={styles.tileLabel}><StatMark icon={PORTFOLIO ? 'chart' : 'trophy'} label={t(PORTFOLIO ? 'journal.lotReturn' : 'dayDetail.winRate')} /></div>
+              <div className={`${styles.tileValue} mono`}>{PORTFOLIO ? simpleReturn(dayTrades) : stats.tradesCount ? `${Math.round(stats.winRate)}%` : '—'}</div>
             </div>
             <div className={styles.tile}>
               <div className={styles.tileLabel}><StatMark icon="trades" label={t('dayDetail.trades')} /></div>
@@ -335,15 +337,17 @@ function ReviewRow({ trade, account }: { trade: Trade; account?: AccountNames | 
       type="button"
       className={styles.reviewRow}
       onClick={() => openJournalModal(trade, 'notes')}
-      aria-label={[t('journal.openTradeNote', { sym: trade.sym }), account?.full, fmtMoneyExact(trade.pnl)].filter(Boolean).join(' · ')}
+      aria-label={[t('journal.openTradeNote', { sym: trade.sym }), account?.full, journalMoney(trade.pnl)].filter(Boolean).join(' · ')}
     >
       <span className={`${styles.reviewBadge} ${isLong ? styles.badgeLong : styles.badgeShort} mono`}>
         <Icon name={isLong ? 'arrowUpRight' : 'arrowDownRight'} hint={t(isLong ? 'tradelog.filterLong' : 'tradelog.filterShort')} />
       </span>
       <span className={styles.reviewSym}>{trade.sym}</span>
-      <span className={`${styles.reviewR} mono`} data-hint={t('tradelog.colR')}>{formatR(trade.pnl, averageLoss)}</span>
+      <span className={`${styles.reviewR} mono`} data-hint={t(PORTFOLIO ? 'journal.lotReturn' : 'tradelog.colR')}>
+        {PORTFOLIO ? simpleReturn([trade]) : formatR(trade.pnl, averageLoss)}
+      </span>
       <span className={`${styles.reviewPnl} mono`} style={{ color: pnlColor(trade.pnl) }}>
-        {fmtMoneyExact(trade.pnl)}
+        {journalMoney(trade.pnl)}
       </span>
       {account !== undefined && <span className={styles.account}><AccountName entry={account ?? undefined} /></span>}
     </button>

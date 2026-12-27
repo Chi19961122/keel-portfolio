@@ -1,12 +1,12 @@
-// Transform the synthetic source dates to the latest 60 weekdays. All calculations stay local.
+// Transform the synthetic source dates to the same weekday over 60 weeks. All calculations stay local.
 export function rebase(data, now = new Date()) {
   const dates = [...new Set(data.trades.map(t => t.date))].sort().reverse();
   const mapped = new Map();
   const day = new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()));
+  while ([0, 6].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate() - 1);
   for (const date of dates) {
-    while ([0, 6].includes(day.getUTCDay())) day.setUTCDate(day.getUTCDate() - 1);
     mapped.set(date, day.toISOString().slice(0, 10));
-    day.setUTCDate(day.getUTCDate() - 1);
+    day.setUTCDate(day.getUTCDate() - 7);
   }
   const shift = Date.parse(mapped.get(dates[0])) - Date.parse(dates[0]);
   const settings = structuredClone(data.settings);
@@ -38,7 +38,6 @@ export function read(data, path, method = 'GET') {
       const ids = url.searchParams.getAll('accountIds');
       return Response.json(data.trades.filter(t => ids.includes(t.accountId)));
     }
-    case '/api/trades/average-loss': return Response.json(data.loss);
     case '/api/journal/trades': return Response.json(data.journals);
     case '/api/journal/daily': return Response.json(data.daily);
     // Every note is complete in the list model. The generator enforces this.

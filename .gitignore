@@ -29,8 +29,7 @@ backend/src/Chi.TradeLog.Api/wwwroot/
 **/appsettings.*.json
 .fly/
 
-# Generated from a verified, disposable portfolio container
-/frontend/showcase/data.json
+# Generated site. The verified synthetic snapshot is versioned under frontend/showcase.
 /frontend/dist-showcase/
 
 # Local Fly portfolio app name, never a credential

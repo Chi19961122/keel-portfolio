@@ -9,12 +9,14 @@ import { parseDashboard, type DashboardPreferences } from '@/lib/dashboardPrefer
 export function accountPreferences() {
   try {
     const session = apiSession();
-    const owner = API_BASE_URL ? readJwtPayload(session?.token ?? null)?.sub : 'mock';
+    // The public static edition has no tokens or identities. Only keep display choices in this tab.
+    const offline = import.meta.env.VITE_STATIC_DEMO === 'true';
+    const owner = offline ? 'showcase' : API_BASE_URL ? readJwtPayload(session?.token ?? null)?.sub : 'mock';
     if (typeof owner !== 'string' || !owner) return null;
     const scope = API_BASE_URL ? `api:${owner}` : 'mock';
     const key = `chi_accounts:v1:${scope}`;
     const dashboardKey = `chi_dashboard:v1:${scope}`;
-    const storage = browserStorage(API_BASE_URL ? session?.storage ?? 'memory' : 'local');
+    const storage = browserStorage(offline ? 'session' : API_BASE_URL ? session?.storage ?? 'memory' : 'local');
     if (!storage) return null;
     const write = (name: string, value: unknown) => {
       try {

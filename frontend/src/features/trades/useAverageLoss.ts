@@ -2,7 +2,7 @@ import { historicalLoss } from '@/lib/outcomes';
 import { useQuery } from '@tanstack/react-query';
 import { useUiStore } from '@/store/uiStore';
 import { mockTradeStore } from '@/lib/mockTradeStore';
-import { API_BASE_URL } from '@/lib/apiConfig';
+import { API_BASE_URL, PORTFOLIO } from '@/lib/apiConfig';
 import { apiFetch } from '@/lib/apiClient';
 
 /** `GET /api/trades/average-loss` 的回應（見後端 2026-07 R 值算法改版切片）。 */
@@ -51,6 +51,7 @@ export function useAverageLoss() {
   const allAccountIds = platforms.flatMap((p) => p.accounts.map((a) => a.id));
   return useQuery({
     queryKey: ['trades', 'average-loss'],
+    enabled: !PORTFOLIO,
     queryFn: () =>
       API_BASE_URL ? fetchAverageLossFromApi() : Promise.resolve(computeAverageLossMock(allAccountIds)),
     staleTime: 60 * 1000,

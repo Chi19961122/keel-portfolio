@@ -5,12 +5,14 @@ using Dapper;
 namespace Chi.TradeLog.Repositories.Instruments;
 
 /// <summary>
-/// 以 Dapper 實作的期貨商品規格 Repository。
-/// <c>instruments</c> 為全域規格表（所有使用者共用同一份 CME 規格），刻意不含 user_id 過濾。
+/// 以 Dapper 實作的商品規格 Repository。
+/// <c>instruments</c> 為全域規格表（公開版與參考主機各自查詢指定目錄），刻意不含 user_id 過濾。
 /// </summary>
 public class InstrumentRepository : IInstrumentRepository
 {
     private readonly IDbConnectionFactory _connectionFactory;
+    private readonly bool _portfolio;
+    private static readonly string[] FundSymbols = PortfolioFunds.All.Select(fund => fund.Symbol).ToArray();
 
     // snake_case 欄位以 AS 明確對應到 DataModel 的 PascalCase 屬性。
     private const string SelectAllSql = """
@@ -21,15 +23,17 @@ public class InstrumentRepository : IInstrumentRepository
             tick_size      AS TickSize,
             round_trip_fee AS RoundTripFee
         FROM instruments
+        WHERE (symbol = ANY(@FundSymbols)) = @Portfolio
         ORDER BY symbol;
         """;
 
     /// <summary>
     /// 建立商品規格 Repository。
     /// </summary>
-    public InstrumentRepository(IDbConnectionFactory connectionFactory)
+    public InstrumentRepository(IDbConnectionFactory connectionFactory, bool portfolio = false)
     {
         _connectionFactory = connectionFactory;
+        _portfolio = portfolio;
     }
 
     /// <summary>
@@ -39,7 +43,7 @@ public class InstrumentRepository : IInstrumentRepository
     {
         await using var connection = await _connectionFactory.CreateOpenConnectionAsync(cancellationToken);
         var rows = await connection.QueryAsync<InstrumentDataModel>(new CommandDefinition(
-            SelectAllSql, cancellationToken: cancellationToken));
+            SelectAllSql, new { FundSymbols, Portfolio = _portfolio }, cancellationToken: cancellationToken));
         return rows.AsList();
     }
 }

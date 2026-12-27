@@ -119,7 +119,7 @@ export function tradesToCsv(
 /**
  * 範例 CSV（供「下載範例」；日期以執行期的本月為準）。
  *
- * 代號用 app 實際支援的期貨商品（見 lib/instruments.ts）；Entry／Exit／PnL／Charges
+ * 代號用 app 實際支援的商品（見 lib/instruments.ts）；Entry／Exit／PnL／Charges
  * 依該商品真實的 pointValue／tickSize／roundTripFee 換算，讓範例本身經得起匯入後對帳。
  */
 export function sampleCsv(): string {

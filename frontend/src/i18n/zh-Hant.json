@@ -5,17 +5,17 @@
     "calendar": "總覽月曆",
     "dial": "日輪",
     "grid": "方格",
-    "title": "交易覆盤",
-    "intro": "從日曆選一天，看看每筆交易的決策與筆記，再回顧整週表現。",
+    "title": "台股 ETF 日誌",
+    "intro": "轉動日輪，回看每次定期定額買了什麼，再看看這些投入如何累積成今天的持有部位。",
     "access": "公開示範帳號 · 唯讀",
     "open": "進入示範版",
-    "notice": "所有資料皆為虛構。試用時請勿輸入真實資料。",
+    "notice": "價格與投資紀錄均為虛構，請勿輸入真實資料。",
     "preferences": "顯示偏好",
     "local": "這些設定只會套用在此瀏覽器。",
     "english": "English",
     "chinese": "繁體中文",
-    "preview": "交易試算",
-    "previewOn": "試算 {{date}} 的交易",
+    "preview": "投入試算",
+    "previewOn": "試算 {{date}} 的投入金額",
     "previewHint": "僅供試算，變更不會儲存。",
     "fileDisabled": "示範版不開放加入圖片。"
   },
@@ -29,7 +29,11 @@
     "gap": "跳空",
     "news": "消息",
     "earnings": "財報",
-    "manual": "手動"
+    "manual": "手動",
+    "dca": "定期定額",
+    "rebalance": "再平衡",
+    "reinvest": "配息再投入",
+    "top-up": "額外投入"
   },
   "gallery": {
     "image": "第 {{n}} 張",
@@ -528,7 +532,11 @@
   },
   "tradelog": {
     "resultFilter": "依交易損益篩選",
-    "resultShort": { "win": "盈", "flat": "平", "loss": "虧" },
+    "resultShort": {
+      "win": "盈",
+      "flat": "平",
+      "loss": "虧"
+    },
     "result": {
       "win": "獲利交易",
       "flat": "持平交易",
@@ -585,7 +593,7 @@
     "exportFailed": "無法核對交易和筆記，未下載 CSV。請檢查連線和所選帳戶後再試一次。",
     "importDone": "已匯入 {{count}} 筆交易。",
     "importDoneWithAccount": "已匯入 {{count}} 筆交易至 {{account}}。",
-    "importUnmatchedSymbols": "其中 {{unmatchedCount}} 筆（代號：{{symbols}}）對不到已知的商品規格——如果這些是期貨，損益可能被當成現貨價差計算（而非該合約的點值），手續費也不會自動帶入。請確認代號寫法。",
+    "importUnmatchedSymbols": "其中 {{unmatchedCount}} 筆（{{symbols}}）缺少商品規格，請核對代號、價格乘數與費用。",
     "pasteImport": "貼上匯入",
     "downloadSample": "下載範例檔",
     "dateRange": "日期",
@@ -1042,7 +1050,9 @@
       "hasData": "已填寫",
       "additional": "補充資料"
     },
-    "caption": { "charges": "手續費" },
+    "caption": {
+      "charges": "手續費"
+    },
     "noteLimit": "請將備註縮短至 {{limit}} 字以內。",
     "overnightHint": "出場時間早於進場時間。請修正時間，或確認為隔日平倉。",
     "timeHelp": "請輸入本地時間。",

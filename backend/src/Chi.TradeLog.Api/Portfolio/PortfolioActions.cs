@@ -15,7 +15,6 @@ internal class PortfolioActions : IApplicationModelConvention
         (typeof(SettingsController), nameof(SettingsController.GetSettingsAsync)),
         (typeof(InstrumentsController), nameof(InstrumentsController.GetInstrumentsAsync)),
         (typeof(TradesController), nameof(TradesController.GetTradesAsync)),
-        (typeof(TradesController), nameof(TradesController.GetAverageLossAsync)),
         (typeof(JournalController), nameof(JournalController.GetTradeJournalAsync)),
         (typeof(JournalController), nameof(JournalController.GetAllTradeJournalsAsync)),
         (typeof(JournalController), nameof(JournalController.GetDailySummariesAsync)),

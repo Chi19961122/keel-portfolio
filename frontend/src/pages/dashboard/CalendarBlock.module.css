@@ -113,3 +113,6 @@
   .cell[aria-pressed='true'] { outline: 2px solid Highlight; }
   .cell[aria-current='date'] { border: 1px solid; }
 }
+.cell[data-tone='cost']:not([aria-pressed='true']) .amount, .statCell[data-tone='cost'] .amount {
+  color: var(--warm);
+}

@@ -152,7 +152,7 @@ describe('parseTradesCsv（匯入代號轉正——與 lib/instruments.findInstr
     ['MNQ 09-26', 'MNQ'], // 含空格的月份寫法（NinjaTrader）
     ['/MNQ', 'MNQ'], // thinkorswim 前綴
     ['MNQ', 'MNQ'], // 原本就是 canonical
-    ['AAPL', 'AAPL'], // 對不到規格 → 保留原樣（非期貨，也不是幻覺 bug）
+    ['AAPL', 'AAPL'], // 對不到規格 → 保留原樣
     ['MNQX', 'MNQX'], // 打錯字，不應被救成 MNQ
   ])('%s → %s', (raw, expected) => {
     const [input] = parseTradesCsv(csvWithSymbol(raw));

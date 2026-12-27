@@ -22,7 +22,7 @@ const string Database = "Host=/run/keel;Database=keel_demo;Timeout=3;Command Tim
 if (args is ["--seed-portfolio"])
 {
     var initializer = Host.CreateApplicationBuilder();
-    initializer.Services.AddDatabaseInfrastructure(Database + "Username=postgres");
+    initializer.Services.AddDatabaseInfrastructure(Database + "Username=postgres", portfolio: true);
     using var host = initializer.Build();
     host.Services.RunDatabaseMigrations();
     return;
@@ -56,7 +56,7 @@ builder.Services.AddControllers(options =>
 builder.Services.AddValidatorsFromAssemblyContaining<TradeQueryParameterValidator>();
 builder.Services.AddApplicationServices();
 builder.Services.RemoveAll<IOAuthService>();
-builder.Services.AddDatabaseInfrastructure(Database + "Username=keel_reader");
+builder.Services.AddDatabaseInfrastructure(Database + "Username=keel_reader", portfolio: true);
 // 啟動服務先經由實際連線池完成唯讀檢查，再由 Kestrel 開始接受請求（含 /health）。
 builder.Services.AddSingleton<IPortfolioDatabaseProbe, PortfolioDatabaseProbe>();
 builder.Services.AddHostedService<PortfolioDatabaseWarmup>();

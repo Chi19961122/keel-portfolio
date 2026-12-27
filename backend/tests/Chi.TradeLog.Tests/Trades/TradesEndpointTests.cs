@@ -316,7 +316,7 @@ public class TradesEndpointTests : IClassFixture<TradesEndpointTests.TestApiFact
                 services.RemoveAll<ISettingsRepository>();
                 services.AddScoped<ISettingsRepository, StubSettingsRepository>();
 
-                // 期貨規格查詢改用替身：B3 起 Create/Update 會查 instruments 計算 pnl/charges，
+                // 商品規格查詢改用替身：B3 起 Create/Update 會查 instruments 計算 pnl/charges，
                 // 未替換時會連真實資料庫（CI 無 postgres 即 500；本機 docker 開著會假綠）。
                 services.RemoveAll<IInstrumentRepository>();
                 services.AddScoped<IInstrumentRepository, StubInstrumentRepository>();

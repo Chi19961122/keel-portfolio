@@ -47,7 +47,7 @@ function viewChunks(): GetManualChunk {
 function routeHints(bundle: OutputBundle) {
   const routes: Record<string, string> = {
     TradeLog: '/trades', FundingPage: '/funding', CalendarPage: '/calendar',
-    JournalFeedPage: '/journal', Reports: '/reports', Settings: '/settings', PortfolioSettings: '/settings', DayPage: '/day',
+    JournalFeedPage: '/journal', Reports: '/reports', Allocation: '/reports', Settings: '/settings', PortfolioSettings: '/settings', DayPage: '/day',
   };
   const hints: Record<string, string[]> = {};
   for (const part of Object.values(bundle)) {

@@ -639,3 +639,38 @@
   .dateRow { grid-column: 2; grid-row: 1; column-gap: 10px; }
   .tagPill { min-height: 36px; }
 }
+
+/* ETF columns size to their TWD figures, with fund names wrapping below the code. */
+.table.purchases { table-layout: auto; }
+.table.purchases :is(th, td) { padding-inline: clamp(4px, .5vw, 10px); }
+.table.purchases tbody .mono, .purchases time { white-space: nowrap; }
+.table.purchases tbody .booked { font-size: 14px; font-weight: 600; }
+.purchases .sym { min-width: 86px; }
+.purchases .tags { min-width: 62px; }
+.purchaseName {
+  margin-top: 3px;
+  font: 400 12px/1.4 var(--font-ui);
+  color: var(--sub);
+  letter-spacing: normal;
+  overflow-wrap: anywhere;
+}
+.purchases .purchaseName { max-width: 13em; }
+.purchaseCost {
+  margin-top: 8px;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 5px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.purchaseCost span:first-child { color: var(--sub); }
+@media (min-width: 1061px) {
+  .etfFilters .dateRow { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .etfSummary .summaryItem:first-child { display: grid; gap: 0; }
+  .etfSummary .summaryItem:first-child strong { min-height: 0; }
+}

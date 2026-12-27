@@ -31,7 +31,7 @@ describe('fmtPrice', () => {
     expect(fmtPrice(1.1, m6e)).not.toBe(fmtPrice(1.101, m6e));
   });
 
-  it('指數期貨維持兩位（不因這次改動而變樣）', () => {
+  it('指數商品維持兩位（不因這次改動而變樣）', () => {
     expect(fmtPrice(18500.25, findInstrument('MNQ'))).toBe('18500.25');
     expect(fmtPrice(5000, findInstrument('MES'))).toBe('5000.00');
   });

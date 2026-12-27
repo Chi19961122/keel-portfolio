@@ -1,0 +1,3828 @@
+{
+  "settings": {
+    "platforms": [
+      {
+        "id": "demo-tide",
+        "name": "Income",
+        "accounts": [
+          {
+            "id": "demo-orbit",
+            "name": "Dividend Plan",
+            "planSize": null,
+            "stage": "Funded",
+            "status": "Active",
+            "openedOn": "2025-11-07",
+            "archivedAt": null
+          }
+        ]
+      },
+      {
+        "id": "demo-harbor",
+        "name": "Long-term",
+        "accounts": [
+          {
+            "id": "demo-atlas",
+            "name": "Market Core",
+            "planSize": null,
+            "stage": "Funded",
+            "status": "Active",
+            "openedOn": "2025-11-07",
+            "archivedAt": null
+          }
+        ]
+      }
+    ],
+    "tags": [
+      "dca",
+      "rebalance",
+      "reinvest",
+      "top-up"
+    ]
+  },
+  "instruments": [
+    {
+      "symbol": "0050",
+      "name": "元大台灣50",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    },
+    {
+      "symbol": "0056",
+      "name": "元大高股息",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    },
+    {
+      "symbol": "006208",
+      "name": "富邦台50",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    },
+    {
+      "symbol": "00692",
+      "name": "富邦公司治理",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    },
+    {
+      "symbol": "00713",
+      "name": "元大台灣高息低波",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    },
+    {
+      "symbol": "00878",
+      "name": "國泰永續高股息",
+      "pointValue": 1,
+      "tickSize": 0.01,
+      "roundTripFee": 0
+    }
+  ],
+  "trades": [
+    {
+      "id": "160",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 12.26,
+      "pnlSource": "calculated",
+      "entry": 130.19,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-12-25",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-12-25T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "159",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 31,
+      "pnlSource": "calculated",
+      "entry": 36.6,
+      "exit": 37.6,
+      "qty": 32,
+      "date": "2026-12-25",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-12-25T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "158",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": -31.24,
+      "pnlSource": "calculated",
+      "entry": 69.58,
+      "exit": 68.5,
+      "qty": 28,
+      "date": "2026-12-25",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-12-25T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "157",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": -33.24,
+      "pnlSource": "calculated",
+      "entry": 22.72,
+      "exit": 22.1,
+      "qty": 52,
+      "date": "2026-12-18",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-12-18T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "156",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 22.55,
+      "pnlSource": "calculated",
+      "entry": 130.83,
+      "exit": 132.4,
+      "qty": 15,
+      "date": "2026-12-18",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-12-18T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "155",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 3.86,
+      "pnlSource": "calculated",
+      "entry": 131.59,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-12-11",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-12-11T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "154",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": -5.14,
+      "pnlSource": "calculated",
+      "entry": 51.98,
+      "exit": 51.8,
+      "qty": 23,
+      "date": "2026-12-11",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-12-11T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "153",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": -73.52,
+      "pnlSource": "calculated",
+      "entry": 71.09,
+      "exit": 68.5,
+      "qty": 28,
+      "date": "2026-12-11",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-12-11T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "152",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 0.44,
+      "pnlSource": "calculated",
+      "entry": 132.16,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-12-04",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-12-04T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "151",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": -35.8,
+      "pnlSource": "calculated",
+      "entry": 38.76,
+      "exit": 37.6,
+      "qty": 30,
+      "date": "2026-12-04",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-12-04T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "150",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 27.49,
+      "pnlSource": "calculated",
+      "entry": 53.53,
+      "exit": 54.3,
+      "qty": 37,
+      "date": "2026-12-04",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-12-04T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "149",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": -61.18,
+      "pnlSource": "calculated",
+      "entry": 23.28,
+      "exit": 22.1,
+      "qty": 51,
+      "date": "2026-11-27",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-11-27T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "148",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": -87.94,
+      "pnlSource": "calculated",
+      "entry": 71.72,
+      "exit": 68.5,
+      "qty": 27,
+      "date": "2026-11-27",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-11-27T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "147",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": -3.52,
+      "pnlSource": "calculated",
+      "entry": 54.48,
+      "exit": 54.3,
+      "qty": 14,
+      "date": "2026-11-20",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-11-20T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "146",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": -3.99,
+      "pnlSource": "calculated",
+      "entry": 51.93,
+      "exit": 51.8,
+      "qty": 23,
+      "date": "2026-11-20",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-11-20T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "145",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": -79.3,
+      "pnlSource": "calculated",
+      "entry": 71.4,
+      "exit": 68.5,
+      "qty": 27,
+      "date": "2026-11-20",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-11-20T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "144",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": -4.5,
+      "pnlSource": "calculated",
+      "entry": 54.55,
+      "exit": 54.3,
+      "qty": 14,
+      "date": "2026-11-13",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-11-13T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "143",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": -57.7,
+      "pnlSource": "calculated",
+      "entry": 39.49,
+      "exit": 37.6,
+      "qty": 30,
+      "date": "2026-11-13",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-11-13T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "142",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 24.05,
+      "pnlSource": "calculated",
+      "entry": 130.73,
+      "exit": 132.4,
+      "qty": 15,
+      "date": "2026-11-13",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-11-13T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "141",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": -26.44,
+      "pnlSource": "calculated",
+      "entry": 22.58,
+      "exit": 22.1,
+      "qty": 53,
+      "date": "2026-11-06",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-11-06T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "140",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": -24.8,
+      "pnlSource": "calculated",
+      "entry": 69.35,
+      "exit": 68.5,
+      "qty": 28,
+      "date": "2026-11-06",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-11-06T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "139",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 7.03,
+      "pnlSource": "calculated",
+      "entry": 67.77,
+      "exit": 68.5,
+      "qty": 11,
+      "date": "2026-10-30",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-10-30T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "138",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 49.88,
+      "pnlSource": "calculated",
+      "entry": 49.68,
+      "exit": 51.8,
+      "qty": 24,
+      "date": "2026-10-30",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-10-30T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "137",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 15.28,
+      "pnlSource": "calculated",
+      "entry": 53.86,
+      "exit": 54.3,
+      "qty": 37,
+      "date": "2026-10-30",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-10-30T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "136",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 14.6,
+      "pnlSource": "calculated",
+      "entry": 53.26,
+      "exit": 54.3,
+      "qty": 15,
+      "date": "2026-10-23",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-10-23T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "135",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": -12.16,
+      "pnlSource": "calculated",
+      "entry": 37.96,
+      "exit": 37.6,
+      "qty": 31,
+      "date": "2026-10-23",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-10-23T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "134",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 73.7,
+      "pnlSource": "calculated",
+      "entry": 66.01,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-10-23",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-10-23T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "133",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 65.12,
+      "pnlSource": "calculated",
+      "entry": 20.94,
+      "exit": 22.1,
+      "qty": 57,
+      "date": "2026-10-16",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-10-16T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "132",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 130.13,
+      "pnlSource": "calculated",
+      "entry": 64.27,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-10-16",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-10-16T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "131",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 68.12,
+      "pnlSource": "calculated",
+      "entry": 62.74,
+      "exit": 68.5,
+      "qty": 12,
+      "date": "2026-10-09",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-10-09T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "130",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 119.25,
+      "pnlSource": "calculated",
+      "entry": 46.99,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-10-09",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-10-09T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "129",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 185.4,
+      "pnlSource": "calculated",
+      "entry": 120.75,
+      "exit": 132.4,
+      "qty": 16,
+      "date": "2026-10-09",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-10-09T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "128",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 74.48,
+      "pnlSource": "calculated",
+      "entry": 119.82,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-10-02",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-10-02T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "127",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 57.08,
+      "pnlSource": "calculated",
+      "entry": 35.84,
+      "exit": 37.6,
+      "qty": 33,
+      "date": "2026-10-02",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-10-02T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "126",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 220.76,
+      "pnlSource": "calculated",
+      "entry": 61.57,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-10-02",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-10-02T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "125",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 139.4,
+      "pnlSource": "calculated",
+      "entry": 19.76,
+      "exit": 22.1,
+      "qty": 60,
+      "date": "2026-09-25",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-09-25T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "124",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 100.46,
+      "pnlSource": "calculated",
+      "entry": 51.63,
+      "exit": 54.3,
+      "qty": 38,
+      "date": "2026-09-25",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-09-25T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "123",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 69.26,
+      "pnlSource": "calculated",
+      "entry": 120.69,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-09-18",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-09-18T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "122",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 125.25,
+      "pnlSource": "calculated",
+      "entry": 46.75,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-09-18",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-09-18T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "121",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 247.32,
+      "pnlSource": "calculated",
+      "entry": 60.74,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-09-18",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-09-18T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "120",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 30.35,
+      "pnlSource": "calculated",
+      "entry": 52.21,
+      "exit": 54.3,
+      "qty": 15,
+      "date": "2026-09-11",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-09-11T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "119",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 83.66,
+      "pnlSource": "calculated",
+      "entry": 35.11,
+      "exit": 37.6,
+      "qty": 34,
+      "date": "2026-09-11",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-09-11T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "118",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 236.12,
+      "pnlSource": "calculated",
+      "entry": 61.09,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-09-11",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-09-11T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "117",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 128.6,
+      "pnlSource": "calculated",
+      "entry": 19.94,
+      "exit": 22.1,
+      "qty": 60,
+      "date": "2026-09-04",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-09-04T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "116",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 121.4,
+      "pnlSource": "calculated",
+      "entry": 124.75,
+      "exit": 132.4,
+      "qty": 16,
+      "date": "2026-09-04",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-09-04T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "115",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 11.74,
+      "pnlSource": "calculated",
+      "entry": 53.39,
+      "exit": 54.3,
+      "qty": 14,
+      "date": "2026-08-28",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-08-28T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "114",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 58.28,
+      "pnlSource": "calculated",
+      "entry": 49.33,
+      "exit": 51.8,
+      "qty": 24,
+      "date": "2026-08-28",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-08-28T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "113",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 173.53,
+      "pnlSource": "calculated",
+      "entry": 62.87,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-08-28",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-08-28T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "112",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 53.24,
+      "pnlSource": "calculated",
+      "entry": 63.98,
+      "exit": 68.5,
+      "qty": 12,
+      "date": "2026-08-21",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-08-21T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "111",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 64.01,
+      "pnlSource": "calculated",
+      "entry": 35.63,
+      "exit": 37.6,
+      "qty": 33,
+      "date": "2026-08-21",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-08-21T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "110",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 13.06,
+      "pnlSource": "calculated",
+      "entry": 53.92,
+      "exit": 54.3,
+      "qty": 37,
+      "date": "2026-08-21",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-08-21T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "109",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 71.39,
+      "pnlSource": "calculated",
+      "entry": 20.83,
+      "exit": 22.1,
+      "qty": 57,
+      "date": "2026-08-14",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-08-14T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "108",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 103.7,
+      "pnlSource": "calculated",
+      "entry": 65.01,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-08-14",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-08-14T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "107",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": -5.45,
+      "pnlSource": "calculated",
+      "entry": 133.29,
+      "exit": 132.4,
+      "qty": 5,
+      "date": "2026-08-07",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-08-07T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "106",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": -1.23,
+      "pnlSource": "calculated",
+      "entry": 51.81,
+      "exit": 51.8,
+      "qty": 23,
+      "date": "2026-08-07",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-08-07T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "105",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 80.6,
+      "pnlSource": "calculated",
+      "entry": 65.78,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-08-07",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-08-07T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "104",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 26.48,
+      "pnlSource": "calculated",
+      "entry": 66.21,
+      "exit": 68.5,
+      "qty": 12,
+      "date": "2026-07-31",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-07-31T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "103",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 65.33,
+      "pnlSource": "calculated",
+      "entry": 35.59,
+      "exit": 37.6,
+      "qty": 33,
+      "date": "2026-07-31",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-07-31T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "102",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": -18.64,
+      "pnlSource": "calculated",
+      "entry": 133.66,
+      "exit": 132.4,
+      "qty": 14,
+      "date": "2026-07-31",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-07-31T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "101",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 51.64,
+      "pnlSource": "calculated",
+      "entry": 21.16,
+      "exit": 22.1,
+      "qty": 56,
+      "date": "2026-07-24",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-07-24T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "100",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 67.1,
+      "pnlSource": "calculated",
+      "entry": 66.23,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-07-24",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-07-24T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "99",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 5,
+      "pnlSource": "calculated",
+      "entry": 131.4,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-07-17",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-07-17T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "98",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 9.12,
+      "pnlSource": "calculated",
+      "entry": 51.36,
+      "exit": 51.8,
+      "qty": 23,
+      "date": "2026-07-17",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-07-17T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "97",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 84.88,
+      "pnlSource": "calculated",
+      "entry": 52.04,
+      "exit": 54.3,
+      "qty": 38,
+      "date": "2026-07-17",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-07-17T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "96",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 19.16,
+      "pnlSource": "calculated",
+      "entry": 129.04,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-07-10",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-07-10T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "95",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 122.55,
+      "pnlSource": "calculated",
+      "entry": 34.07,
+      "exit": 37.6,
+      "qty": 35,
+      "date": "2026-07-10",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-07-10T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "94",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 97.7,
+      "pnlSource": "calculated",
+      "entry": 65.21,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-07-10",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-07-10T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "93",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 87.74,
+      "pnlSource": "calculated",
+      "entry": 20.57,
+      "exit": 22.1,
+      "qty": 58,
+      "date": "2026-07-03",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-07-03T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "92",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 126.72,
+      "pnlSource": "calculated",
+      "entry": 64.38,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-07-03",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-07-03T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "91",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 99.96,
+      "pnlSource": "calculated",
+      "entry": 47.99,
+      "exit": 54.3,
+      "qty": 16,
+      "date": "2026-06-26",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-06-26T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "90",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 78.44,
+      "pnlSource": "calculated",
+      "entry": 48.49,
+      "exit": 51.8,
+      "qty": 24,
+      "date": "2026-06-26",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-06-26T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "89",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 145.24,
+      "pnlSource": "calculated",
+      "entry": 123.26,
+      "exit": 132.4,
+      "qty": 16,
+      "date": "2026-06-26",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-06-26T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "88",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 125.65,
+      "pnlSource": "calculated",
+      "entry": 46.85,
+      "exit": 54.3,
+      "qty": 17,
+      "date": "2026-06-19",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-06-19T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "87",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 185.12,
+      "pnlSource": "calculated",
+      "entry": 32.43,
+      "exit": 37.6,
+      "qty": 36,
+      "date": "2026-06-19",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-06-19T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "86",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 175.39,
+      "pnlSource": "calculated",
+      "entry": 62.81,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-06-19",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-06-19T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "85",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 122.9,
+      "pnlSource": "calculated",
+      "entry": 20,
+      "exit": 22.1,
+      "qty": 59,
+      "date": "2026-06-12",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-06-12T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "84",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 354.18,
+      "pnlSource": "calculated",
+      "entry": 46.04,
+      "exit": 54.3,
+      "qty": 43,
+      "date": "2026-06-12",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-06-12T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "83",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 146.56,
+      "pnlSource": "calculated",
+      "entry": 45.62,
+      "exit": 54.3,
+      "qty": 17,
+      "date": "2026-06-05",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-06-05T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "82",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 139.5,
+      "pnlSource": "calculated",
+      "entry": 46.18,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-06-05",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-06-05T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "81",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 201.56,
+      "pnlSource": "calculated",
+      "entry": 62.17,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-06-05",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-06-05T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "80",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 96.8,
+      "pnlSource": "calculated",
+      "entry": 116.1,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-05-29",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-05-29T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "79",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 177.56,
+      "pnlSource": "calculated",
+      "entry": 32.64,
+      "exit": 37.6,
+      "qty": 36,
+      "date": "2026-05-29",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-05-29T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "78",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 196.44,
+      "pnlSource": "calculated",
+      "entry": 62.33,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-05-29",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-05-29T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "77",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 106.97,
+      "pnlSource": "calculated",
+      "entry": 20.27,
+      "exit": 22.1,
+      "qty": 59,
+      "date": "2026-05-22",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-05-22T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "76",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 276.27,
+      "pnlSource": "calculated",
+      "entry": 116.09,
+      "exit": 132.4,
+      "qty": 17,
+      "date": "2026-05-22",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-05-22T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "75",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 93.56,
+      "pnlSource": "calculated",
+      "entry": 116.64,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-05-15",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-05-15T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "74",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 140.75,
+      "pnlSource": "calculated",
+      "entry": 46.13,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-05-15",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-05-15T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "73",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 157.72,
+      "pnlSource": "calculated",
+      "entry": 63.38,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-05-15",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-05-15T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "72",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 88.58,
+      "pnlSource": "calculated",
+      "entry": 117.47,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-05-08",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-05-08T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "71",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 99.98,
+      "pnlSource": "calculated",
+      "entry": 34.63,
+      "exit": 37.6,
+      "qty": 34,
+      "date": "2026-05-08",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-05-08T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "70",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 282.5,
+      "pnlSource": "calculated",
+      "entry": 47.55,
+      "exit": 54.3,
+      "qty": 42,
+      "date": "2026-05-08",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-05-08T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "69",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 64.55,
+      "pnlSource": "calculated",
+      "entry": 20.95,
+      "exit": 22.1,
+      "qty": 57,
+      "date": "2026-05-01",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-05-01T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "68",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 123.62,
+      "pnlSource": "calculated",
+      "entry": 64.48,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-05-01",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-05-01T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "67",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 80.6,
+      "pnlSource": "calculated",
+      "entry": 49.2,
+      "exit": 54.3,
+      "qty": 16,
+      "date": "2026-04-24",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-04-24T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "66",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 123,
+      "pnlSource": "calculated",
+      "entry": 46.84,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-04-24",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-04-24T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "65",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 113.9,
+      "pnlSource": "calculated",
+      "entry": 64.67,
+      "exit": 68.5,
+      "qty": 30,
+      "date": "2026-04-24",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-04-24T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "64",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 71.96,
+      "pnlSource": "calculated",
+      "entry": 49.74,
+      "exit": 54.3,
+      "qty": 16,
+      "date": "2026-04-17",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-04-17T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "63",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 46.85,
+      "pnlSource": "calculated",
+      "entry": 36.15,
+      "exit": 37.6,
+      "qty": 33,
+      "date": "2026-04-17",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-04-17T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "62",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 214.68,
+      "pnlSource": "calculated",
+      "entry": 118.92,
+      "exit": 132.4,
+      "qty": 16,
+      "date": "2026-04-17",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-04-17T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "61",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 73.1,
+      "pnlSource": "calculated",
+      "entry": 20.8,
+      "exit": 22.1,
+      "qty": 57,
+      "date": "2026-04-10",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-04-10T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "60",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 144.7,
+      "pnlSource": "calculated",
+      "entry": 63.8,
+      "exit": 68.5,
+      "qty": 31,
+      "date": "2026-04-10",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-04-10T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "59",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 68.48,
+      "pnlSource": "calculated",
+      "entry": 62.71,
+      "exit": 68.5,
+      "qty": 12,
+      "date": "2026-04-03",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-04-03T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "58",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 152.92,
+      "pnlSource": "calculated",
+      "entry": 45.88,
+      "exit": 51.8,
+      "qty": 26,
+      "date": "2026-04-03",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-04-03T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "57",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 174.2,
+      "pnlSource": "calculated",
+      "entry": 49.92,
+      "exit": 54.3,
+      "qty": 40,
+      "date": "2026-04-03",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-04-03T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "56",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 75,
+      "pnlSource": "calculated",
+      "entry": 49.55,
+      "exit": 54.3,
+      "qty": 16,
+      "date": "2026-03-27",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-03-27T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "55",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 72.59,
+      "pnlSource": "calculated",
+      "entry": 35.37,
+      "exit": 37.6,
+      "qty": 33,
+      "date": "2026-03-27",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-03-27T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "54",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 230.68,
+      "pnlSource": "calculated",
+      "entry": 61.26,
+      "exit": 68.5,
+      "qty": 32,
+      "date": "2026-03-27",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-03-27T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "53",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 161.87,
+      "pnlSource": "calculated",
+      "entry": 19.43,
+      "exit": 22.1,
+      "qty": 61,
+      "date": "2026-03-20",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-03-20T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "52",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 292.7,
+      "pnlSource": "calculated",
+      "entry": 59.6,
+      "exit": 68.5,
+      "qty": 33,
+      "date": "2026-03-20",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-03-20T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "51",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 136.67,
+      "pnlSource": "calculated",
+      "entry": 57.91,
+      "exit": 68.5,
+      "qty": 13,
+      "date": "2026-03-13",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-03-13T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "50",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 226.88,
+      "pnlSource": "calculated",
+      "entry": 43.36,
+      "exit": 51.8,
+      "qty": 27,
+      "date": "2026-03-13",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-03-13T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "49",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 353.96,
+      "pnlSource": "calculated",
+      "entry": 111.52,
+      "exit": 132.4,
+      "qty": 17,
+      "date": "2026-03-13",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-03-13T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "48",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 156.78,
+      "pnlSource": "calculated",
+      "entry": 109.86,
+      "exit": 132.4,
+      "qty": 7,
+      "date": "2026-03-06",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-03-06T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "47",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 165.32,
+      "pnlSource": "calculated",
+      "entry": 32.98,
+      "exit": 37.6,
+      "qty": 36,
+      "date": "2026-03-06",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-03-06T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "46",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 423.55,
+      "pnlSource": "calculated",
+      "entry": 56.37,
+      "exit": 68.5,
+      "qty": 35,
+      "date": "2026-03-06",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-03-06T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "45",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 275.54,
+      "pnlSource": "calculated",
+      "entry": 17.91,
+      "exit": 22.1,
+      "qty": 66,
+      "date": "2026-02-27",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-02-27T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "44",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 300.98,
+      "pnlSource": "calculated",
+      "entry": 47.11,
+      "exit": 54.3,
+      "qty": 42,
+      "date": "2026-02-27",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-02-27T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "43",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 166.02,
+      "pnlSource": "calculated",
+      "entry": 108.54,
+      "exit": 132.4,
+      "qty": 7,
+      "date": "2026-02-20",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-02-20T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "42",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 273.68,
+      "pnlSource": "calculated",
+      "entry": 41.99,
+      "exit": 51.8,
+      "qty": 28,
+      "date": "2026-02-20",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-02-20T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "41",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 506.6,
+      "pnlSource": "calculated",
+      "entry": 54.4,
+      "exit": 68.5,
+      "qty": 36,
+      "date": "2026-02-20",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-02-20T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "40",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 127.52,
+      "pnlSource": "calculated",
+      "entry": 46.74,
+      "exit": 54.3,
+      "qty": 17,
+      "date": "2026-02-13",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-02-13T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "39",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 238.4,
+      "pnlSource": "calculated",
+      "entry": 31.3,
+      "exit": 37.6,
+      "qty": 38,
+      "date": "2026-02-13",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-02-13T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "38",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 514.52,
+      "pnlSource": "calculated",
+      "entry": 54.18,
+      "exit": 68.5,
+      "qty": 36,
+      "date": "2026-02-13",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-02-13T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "37",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 307.72,
+      "pnlSource": "calculated",
+      "entry": 17.56,
+      "exit": 22.1,
+      "qty": 68,
+      "date": "2026-02-06",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-02-06T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "36",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 391.76,
+      "pnlSource": "calculated",
+      "entry": 110.58,
+      "exit": 132.4,
+      "qty": 18,
+      "date": "2026-02-06",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2026-02-06T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "35",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 110.68,
+      "pnlSource": "calculated",
+      "entry": 47.32,
+      "exit": 54.3,
+      "qty": 16,
+      "date": "2026-01-30",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-01-30T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "34",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 220.94,
+      "pnlSource": "calculated",
+      "entry": 43.58,
+      "exit": 51.8,
+      "qty": 27,
+      "date": "2026-01-30",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-01-30T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "33",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 476,
+      "pnlSource": "calculated",
+      "entry": 55.25,
+      "exit": 68.5,
+      "qty": 36,
+      "date": "2026-01-30",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2026-01-30T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "32",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 169.38,
+      "pnlSource": "calculated",
+      "entry": 56.33,
+      "exit": 68.5,
+      "qty": 14,
+      "date": "2026-01-23",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2026-01-23T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "31",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 234.6,
+      "pnlSource": "calculated",
+      "entry": 31.4,
+      "exit": 37.6,
+      "qty": 38,
+      "date": "2026-01-23",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2026-01-23T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "30",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 265.09,
+      "pnlSource": "calculated",
+      "entry": 47.81,
+      "exit": 54.3,
+      "qty": 41,
+      "date": "2026-01-23",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2026-01-23T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "29",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 238.2,
+      "pnlSource": "calculated",
+      "entry": 18.42,
+      "exit": 22.1,
+      "qty": 65,
+      "date": "2026-01-16",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2026-01-16T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "28",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 371.3,
+      "pnlSource": "calculated",
+      "entry": 57.55,
+      "exit": 68.5,
+      "qty": 34,
+      "date": "2026-01-16",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2026-01-16T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "27",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 75.44,
+      "pnlSource": "calculated",
+      "entry": 119.66,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2026-01-09",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2026-01-09T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "26",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 132,
+      "pnlSource": "calculated",
+      "entry": 46.48,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2026-01-09",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2026-01-09T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "25",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 330.84,
+      "pnlSource": "calculated",
+      "entry": 58.74,
+      "exit": 68.5,
+      "qty": 34,
+      "date": "2026-01-09",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2026-01-09T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "24",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 113.14,
+      "pnlSource": "calculated",
+      "entry": 59.72,
+      "exit": 68.5,
+      "qty": 13,
+      "date": "2026-01-02",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2026-01-02T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "23",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 206.2,
+      "pnlSource": "calculated",
+      "entry": 32,
+      "exit": 37.6,
+      "qty": 37,
+      "date": "2026-01-02",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2026-01-02T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "22",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 180.12,
+      "pnlSource": "calculated",
+      "entry": 121.08,
+      "exit": 132.4,
+      "qty": 16,
+      "date": "2026-01-02",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2026-01-02T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "21",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 175.08,
+      "pnlSource": "calculated",
+      "entry": 19.26,
+      "exit": 22.1,
+      "qty": 62,
+      "date": "2025-12-26",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2025-12-26T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "20",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 267.95,
+      "pnlSource": "calculated",
+      "entry": 60.35,
+      "exit": 68.5,
+      "qty": 33,
+      "date": "2025-12-26",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2025-12-26T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "19",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 67.04,
+      "pnlSource": "calculated",
+      "entry": 121.06,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2025-12-19",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2025-12-19T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "18",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 111,
+      "pnlSource": "calculated",
+      "entry": 47.32,
+      "exit": 51.8,
+      "qty": 25,
+      "date": "2025-12-19",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2025-12-19T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "17",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 266.73,
+      "pnlSource": "calculated",
+      "entry": 47.77,
+      "exit": 54.3,
+      "qty": 41,
+      "date": "2025-12-19",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2025-12-19T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "16",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 76.22,
+      "pnlSource": "calculated",
+      "entry": 119.53,
+      "exit": 132.4,
+      "qty": 6,
+      "date": "2025-12-12",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2025-12-12T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "15",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 235.74,
+      "pnlSource": "calculated",
+      "entry": 31.37,
+      "exit": 37.6,
+      "qty": 38,
+      "date": "2025-12-12",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2025-12-12T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "14",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 268.28,
+      "pnlSource": "calculated",
+      "entry": 60.34,
+      "exit": 68.5,
+      "qty": 33,
+      "date": "2025-12-12",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "本週定期定額",
+      "charges": 1,
+      "openedAt": "2025-12-12T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "13",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 186.24,
+      "pnlSource": "calculated",
+      "entry": 19.08,
+      "exit": 22.1,
+      "qty": 62,
+      "date": "2025-12-05",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2025-12-05T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "12",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 287.75,
+      "pnlSource": "calculated",
+      "entry": 59.75,
+      "exit": 68.5,
+      "qty": 33,
+      "date": "2025-12-05",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "持續累積核心部位",
+      "charges": 1,
+      "openedAt": "2025-12-05T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "11",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 179.54,
+      "pnlSource": "calculated",
+      "entry": 44.27,
+      "exit": 54.3,
+      "qty": 18,
+      "date": "2025-11-28",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "額外投入零股",
+      "charges": 1,
+      "openedAt": "2025-11-28T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "10",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 177.1,
+      "pnlSource": "calculated",
+      "entry": 44.95,
+      "exit": 51.8,
+      "qty": 26,
+      "date": "2025-11-28",
+      "tags": [
+        "reinvest"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "配息再投入",
+      "charges": 1,
+      "openedAt": "2025-11-28T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "9",
+      "accountId": "demo-atlas",
+      "sym": "006208",
+      "side": "Long",
+      "pnl": 308.4,
+      "pnlSource": "calculated",
+      "entry": 114.2,
+      "exit": 132.4,
+      "qty": 17,
+      "date": "2025-11-28",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依預算買進零股",
+      "charges": 1,
+      "openedAt": "2025-11-28T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "8",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 203.3,
+      "pnlSource": "calculated",
+      "entry": 42.95,
+      "exit": 54.3,
+      "qty": 18,
+      "date": "2025-11-21",
+      "tags": [
+        "top-up"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "結餘加碼",
+      "charges": 1,
+      "openedAt": "2025-11-21T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "7",
+      "accountId": "demo-orbit",
+      "sym": "0056",
+      "side": "Long",
+      "pnl": 312.6,
+      "pnlSource": "calculated",
+      "entry": 29.76,
+      "exit": 37.6,
+      "qty": 40,
+      "date": "2025-11-21",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "股息組合定期定額",
+      "charges": 1,
+      "openedAt": "2025-11-21T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "6",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 358.04,
+      "pnlSource": "calculated",
+      "entry": 57.94,
+      "exit": 68.5,
+      "qty": 34,
+      "date": "2025-11-21",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "依計畫累積股數",
+      "charges": 1,
+      "openedAt": "2025-11-21T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "5",
+      "accountId": "demo-orbit",
+      "sym": "00878",
+      "side": "Long",
+      "pnl": 246.65,
+      "pnlSource": "calculated",
+      "entry": 18.29,
+      "exit": 22.1,
+      "qty": 65,
+      "date": "2025-11-14",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "檢視收益配置",
+      "charges": 1,
+      "openedAt": "2025-11-14T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "4",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 586.5,
+      "pnlSource": "calculated",
+      "entry": 41.8,
+      "exit": 54.3,
+      "qty": 47,
+      "date": "2025-11-14",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "定期投入市值核心",
+      "charges": 1,
+      "openedAt": "2025-11-14T02:00:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "3",
+      "accountId": "demo-atlas",
+      "sym": "00692",
+      "side": "Long",
+      "pnl": 252.84,
+      "pnlSource": "calculated",
+      "entry": 40.94,
+      "exit": 54.3,
+      "qty": 19,
+      "date": "2025-11-07",
+      "tags": [
+        "rebalance"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "補足核心配置",
+      "charges": 1,
+      "openedAt": "2025-11-07T02:14:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "2",
+      "accountId": "demo-orbit",
+      "sym": "00713",
+      "side": "Long",
+      "pnl": 282.08,
+      "pnlSource": "calculated",
+      "entry": 41.69,
+      "exit": 51.8,
+      "qty": 28,
+      "date": "2025-11-07",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "按週累積股息部位",
+      "charges": 1,
+      "openedAt": "2025-11-07T02:07:00.000Z",
+      "closedAt": null
+    },
+    {
+      "id": "1",
+      "accountId": "demo-atlas",
+      "sym": "0050",
+      "side": "Long",
+      "pnl": 426.7,
+      "pnlSource": "calculated",
+      "entry": 56.28,
+      "exit": 68.5,
+      "qty": 35,
+      "date": "2025-11-07",
+      "tags": [
+        "dca"
+      ],
+      "holdingMinutes": null,
+      "stopLoss": null,
+      "notes": "固定週期買進",
+      "charges": 1,
+      "openedAt": "2025-11-07T02:00:00.000Z",
+      "closedAt": null
+    }
+  ],
+  "journals": [
+    {
+      "tradeId": "12",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2025-12-05",
+      "noteSnippet": "0050 買進 33 股。這週先用累積股數檢視進度，避免只看最近一筆的漲跌。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "25",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-01-09",
+      "noteSnippet": "0050 買進 34 股。上次試算漏了手續費，這週重新核對股數和實付金額。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": [
+        {
+          "label": "漏計手續費",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "tradeId": "38",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-02-13",
+      "noteSnippet": "0050 買進 36 股。先保留日常支出，再從每週預算扣款。今天沒有增加臨時投入。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Confident"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "52",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-03-20",
+      "noteSnippet": "0050 買進 33 股。檢視兩個組合的累計投入，這週仍依原本的定期定額計畫執行。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "65",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-04-24",
+      "noteSnippet": "0050 買進 30 股。這次能買的股數和前一次不同，兩筆都在預算內，持續按週記錄。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "78",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-05-29",
+      "noteSnippet": "0050 買進 32 股。先扣掉手續費再算可買股數。沒用完的零頭留在下週的投入預算。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "92",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-07-03",
+      "noteSnippet": "0050 買進 31 股。這週先用累積股數檢視進度，避免只看最近一筆的漲跌。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "105",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-08-07",
+      "noteSnippet": "0050 買進 30 股。上次試算漏了手續費，這週重新核對股數和實付金額。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": [
+        {
+          "label": "漏計手續費",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "tradeId": "118",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-09-11",
+      "noteSnippet": "0050 買進 32 股。先保留日常支出，再從每週預算扣款。今天沒有增加臨時投入。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Confident"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "132",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-10-16",
+      "noteSnippet": "0050 買進 31 股。檢視兩個組合的累計投入，這週仍依原本的定期定額計畫執行。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "145",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-11-20",
+      "noteSnippet": "0050 買進 27 股。這次能買的股數和前一次不同，兩筆都在預算內，持續按週記錄。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "150",
+      "accountId": "demo-atlas",
+      "symbol": "00692",
+      "date": "2026-12-04",
+      "noteSnippet": "00692 買進 37 股。先保留日常支出，再從每週預算扣款。今天沒有增加臨時投入。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Confident"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "151",
+      "accountId": "demo-orbit",
+      "symbol": "0056",
+      "date": "2026-12-04",
+      "noteSnippet": "0056 買進 30 股。這次只使用例行預算。等累積的配息足夠買進零股，再一起投入。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "152",
+      "accountId": "demo-atlas",
+      "symbol": "006208",
+      "date": "2026-12-04",
+      "noteSnippet": "006208 買進 6 股。把前幾週零股預算的結餘集中使用，保留原有的定期定額計畫。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "153",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-12-11",
+      "noteSnippet": "0050 買進 28 股。上次試算漏了手續費，這週重新核對股數和實付金額。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": [
+        {
+          "label": "漏計手續費",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "tradeId": "154",
+      "accountId": "demo-orbit",
+      "symbol": "00713",
+      "date": "2026-12-11",
+      "noteSnippet": "00713 買進 23 股。用本週新增資金補足占比較低的部位，持續持有原有股數。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Confident"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "155",
+      "accountId": "demo-atlas",
+      "symbol": "006208",
+      "date": "2026-12-11",
+      "noteSnippet": "006208 買進 6 股。上次先決定股數才算可用金額，這次先確認剩餘預算。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": [
+        {
+          "label": "未先核對預算",
+          "checked": true
+        }
+      ]
+    },
+    {
+      "tradeId": "156",
+      "accountId": "demo-atlas",
+      "symbol": "006208",
+      "date": "2026-12-18",
+      "noteSnippet": "006208 買進 15 股。這週先用累積股數檢視進度，避免只看最近一筆的漲跌。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "157",
+      "accountId": "demo-orbit",
+      "symbol": "00878",
+      "date": "2026-12-18",
+      "noteSnippet": "00878 買進 52 股。維持固定投入日，月底再一起核對股息組合的占比。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "158",
+      "accountId": "demo-atlas",
+      "symbol": "0050",
+      "date": "2026-12-25",
+      "noteSnippet": "0050 買進 28 股。先扣掉手續費再算可買股數。沒用完的零頭留在下週的投入預算。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Patient"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "159",
+      "accountId": "demo-orbit",
+      "symbol": "0056",
+      "date": "2026-12-25",
+      "noteSnippet": "0056 買進 32 股。將累積的配息併入本週預算。分開記錄資金來源，避免把配息當作新增儲蓄。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Calm"
+      ],
+      "mistakes": []
+    },
+    {
+      "tradeId": "160",
+      "accountId": "demo-atlas",
+      "symbol": "006208",
+      "date": "2026-12-25",
+      "noteSnippet": "006208 買進 6 股。先檢視配置，再用額外預算補足比重較低的標的，原有部位繼續持有。",
+      "noteTruncated": false,
+      "screenshotCount": 0,
+      "emotions": [
+        "Confident"
+      ],
+      "mistakes": []
+    }
+  ],
+  "daily": [
+    {
+      "entryDate": "2026-12-25",
+      "mood": "Patient",
+      "noteSnippet": "本週完成定期定額，也把累積的配息再投入。接下來先看兩個組合的占比，再安排下次加碼。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-12-18",
+      "mood": "Calm",
+      "noteSnippet": "核對定期定額的扣款和新增股數。保留每筆手續費，月底就能從紀錄算出實際成本。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-12-11",
+      "mood": "Confident",
+      "noteSnippet": "今天檢視配置，把額外預算用在原本占比較低的部位。下次先確認預算再算股數。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-12-04",
+      "mood": "Patient",
+      "noteSnippet": "把兩個組合的投入分開整理，日常支出照舊，剩下的錢才用來加碼。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-11-27",
+      "mood": "Calm",
+      "noteSnippet": "配息再投入時，也記下每筆買進的成本。下次整理時會把配息和每週新增的資金分開看。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-11-20",
+      "mood": "Patient",
+      "noteSnippet": "定期定額持續執行。這週先核對累積股數，再比較投入總額和模擬參考市值。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-11-13",
+      "mood": "Confident",
+      "noteSnippet": "檢視市值核心和股息組合的比重，將這週的新增資金分配到兩邊，原有股數都保留。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-11-06",
+      "mood": "Calm",
+      "noteSnippet": "把零股買進後的結餘記下來。下次有額外預算，再和這筆結餘一起規劃。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-10-30",
+      "mood": "Patient",
+      "noteSnippet": "回顧近一年的定期定額紀錄，確認每週都留下成本、股數和手續費，方便下一次檢視配置。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    },
+    {
+      "entryDate": "2026-10-23",
+      "mood": "Calm",
+      "noteSnippet": "整理兩個組合的買進紀錄。每檔都用同一個模擬參考價估值，方便比較各批次的成本。",
+      "noteTruncated": false,
+      "screenshotCount": 0
+    }
+  ]
+}

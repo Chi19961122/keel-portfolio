@@ -47,7 +47,7 @@ public abstract class TradeFieldsParameter
     public string? Notes { get; init; }
 
     /// <summary>
-    /// 明確帶入的淨損益（選填；期貨等有合約乘數的商品可覆寫自動計算值）。
+    /// 明確帶入的淨損益（選填；有合約乘數的商品可覆寫自動計算值）。
     /// </summary>
     public decimal? Pnl { get; init; }
 

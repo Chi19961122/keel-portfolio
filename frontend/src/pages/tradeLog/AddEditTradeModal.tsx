@@ -1,3 +1,4 @@
+import { InvestmentModal } from './InvestmentModal';
 import { PORTFOLIO } from '@/lib/apiConfig';
 import { events, isStrategy, mergeStrategies, rankStrategies, strategyLabel } from '@/lib/strategy';
 import { TimePicker } from '@/components/TimePicker/TimePicker';
@@ -71,7 +72,12 @@ interface Props {
 }
 
 export function AddEditTradeModal(props: Props) {
-  return props.open ? <TradeForm key={props.editing?.id ?? props.initialDate ?? 'new'} {...props} /> : null;
+  if (!props.open) return null;
+  if (PORTFOLIO) return (
+    <InvestmentModal key={props.editing?.id ?? props.initialDate ?? 'new'} editing={props.editing}
+      initialDate={props.initialDate} onClose={props.onClose} />
+  );
+  return <TradeForm key={props.editing?.id ?? props.initialDate ?? 'new'} {...props} />;
 }
 
 function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus }: Props) {
@@ -173,7 +179,7 @@ function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus 
 
   const instrument = useMemo(() => findInstrument(sym, instruments), [sym, instruments]);
   const selecting = symbolQuery.trim() !== '';
-  // 不可把搜尋中的舊選取或尚未載入規格的 1× 價差當作期貨預覽。
+  // 不可把搜尋中的舊選取或尚未載入規格的 1× 價差當作有效預覽。
   const quantity = parseTradeQuantity(qty);
   const entryPrice = parseTradeDecimal(entry, 8);
   const exitPrice = parseTradeDecimal(exit, 8);
@@ -339,7 +345,7 @@ function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus 
     });
   };
 
-  const deleteButton = !PORTFOLIO && editing && (
+  const deleteButton = editing && (
     <ActionButton icon="trash" tone="danger" label={t('tradeForm.delete')} disabled={saving}
       onClick={() => setConfirmingDelete(true)} />
   );
@@ -586,7 +592,7 @@ function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus 
       />
     </div>
   );
-  const saveButton = !PORTFOLIO && (
+  const saveButton = (
     <ActionButton icon="check" tone="primary" label={t('tradeForm.save')} busy={saving}
       size="lg" disabled={demo} aria-disabled={!canSave || saving}
       onClick={handleSaveAttempt} />
@@ -654,16 +660,16 @@ function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus 
       title={
         editing ? (
           <span className={styles.titleRow}>
-            {t(PORTFOLIO ? 'portfolio.preview' : 'tradeForm.editTitle')}
+            {t('tradeForm.editTitle')}
             {deleteButton}
             <ActionButton icon="notebook" tone="soft" label={t('tradeForm.openJournal')}
               size="sm" disabled={saving} onClick={handleOpenJournal} />
           </span>
         ) : (
-          t(PORTFOLIO ? 'portfolio.preview' : 'tradeForm.addTitle')
+          t('tradeForm.addTitle')
         )
       }
-      subtitle={PORTFOLIO ? t('portfolio.previewHint') : demo && t('shell.demoShort')}
+      subtitle={demo && t('shell.demoShort')}
       footer={footer}
       stickyFooter
       width={568}
@@ -744,7 +750,7 @@ function TradeForm({ open, onClose, onSaved, editing, initialDate, initialFocus 
       </div>
 
       {confirmation}
-      {!PORTFOLIO && confirmingDelete && editing && (
+      {confirmingDelete && editing && (
         <TradeDeleteDialog
           trade={editing}
           onDeleted={() => { setConfirmingDelete(false); onClose(); }}

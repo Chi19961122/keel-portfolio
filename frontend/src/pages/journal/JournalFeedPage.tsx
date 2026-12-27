@@ -39,7 +39,8 @@ import {
 import { DateRangePicker, QuickRangePills } from '@/components/DateRangePicker/DateRangePicker';
 import { useLocalDate } from '@/lib/useLocalDate';
 import { EMPTY_RANGE, isoInRange, resolveDateRange, type DateSelection } from '@/lib/dateRange';
-import { fmtMoneyExact, fmtFullDate, fmtShortDate, fmtMonthYear } from '@/lib/format';
+import { journalMoney, simpleReturn } from './amounts';
+import { fmtFullDate, fmtShortDate, fmtMonthYear } from '@/lib/format';
 import { toMetricsLang } from '@/i18n';
 import { todayISO, parseISODate } from '@/lib/today';
 import { PORTFOLIO } from '@/lib/apiConfig';
@@ -496,7 +497,7 @@ function MiniCalendar({
               data-tone={entry?.pnl ? (entry.positive ? 'green' : 'red') : undefined}
               aria-current={today === iso ? 'date' : undefined}
               aria-pressed={isSelected}
-              aria-label={entry ? `${iso} · ${fmtMoneyExact(entry.pnl)}` : iso}
+              aria-label={entry ? `${iso} · ${journalMoney(entry.pnl)}` : iso}
               data-return-focus={`day-${iso}`}
               onClick={(event) => { setPivot(iso); onDayClick(iso, event.currentTarget); }}
             >
@@ -516,7 +517,7 @@ function MiniCalendar({
             className={`${styles.calStatValue} mono`}
             style={{ color: pnlColor(cal.netPnl) }}
           >
-            {fmtMoneyExact(cal.netPnl)}
+            {journalMoney(cal.netPnl)}
           </span>
         </div>
         <div className={styles.calScope}>{scopeLabel}</div>
@@ -573,9 +574,8 @@ function DayGroup({
             {(keyword || continued) && <span>{t('journal.fullDay')} </span>}
             <StatMark icon="trades" label={t('journal.dayTrades', { count: stats.trades })}>{stats.trades}</StatMark>
             <span className={styles.dayStatsDot}>·</span>
-            {stats.winRate}%
-            <span className={styles.dayStatsDot}>·</span>
-            <span style={{ color: pnlColor(stats.pnl) }}>{fmtMoneyExact(stats.pnl)}</span>
+            {!PORTFOLIO && <>{stats.winRate}%<span className={styles.dayStatsDot}>·</span></>}
+            <span style={{ color: pnlColor(stats.pnl) }}>{journalMoney(stats.pnl)}</span>
           </span>
         ) : (
           <span className={styles.dayNoTrades}>{t('journal.noTradesDay')}</span>
@@ -664,12 +664,14 @@ export function TradeCard({
           <span className="sr-only">{t(item.side === 'Long' ? 'side.long' : 'side.short')}</span>
         </span>
         <span className={styles.cardSym}>{highlight(item.sym, keyword)}</span>
-        <span className={`${styles.cardR} mono`} data-hint={t('tradelog.colR')}>{formatR(item.pnl, averageLoss)}</span>
+        <span className={`${styles.cardR} mono`} data-hint={t(PORTFOLIO ? 'journal.lotReturn' : 'tradelog.colR')}>
+          {PORTFOLIO ? simpleReturn([item.trade]) : formatR(item.pnl, averageLoss)}
+        </span>
         <span
           className={`${styles.cardPnl} mono`}
           style={{ color: pnlColor(item.pnl) }}
         >
-          {fmtMoneyExact(item.pnl)}
+          {journalMoney(item.pnl)}
         </span>
       </div>
 

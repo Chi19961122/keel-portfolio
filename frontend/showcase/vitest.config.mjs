@@ -9,7 +9,7 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./scripts/vitest.setup.ts'],
     include: ['showcase/app.test.mjs'],
-    env: { VITE_API_BASE_URL: '/', VITE_PORTFOLIO: 'true' },
+    env: { VITE_STATIC_DEMO: 'true', VITE_API_BASE_URL: '/', VITE_PORTFOLIO: 'true' },
     testTimeout: 60000,
   },
 });

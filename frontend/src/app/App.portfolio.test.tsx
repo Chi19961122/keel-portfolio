@@ -32,7 +32,6 @@ beforeEach(() => {
     requests.push((init?.method ?? 'GET') + ' ' + path);
     if (path === '/api/auth/login') return Response.json(session('true'));
     if (path === '/api/settings') return Response.json(settings);
-    if (path === '/api/trades/average-loss') return Response.json({ averageLoss: null, losingTradeCount: 0 });
     if (path.startsWith('/api/journal/daily/')) return new Response(null, { status: 404 });
     return Response.json([]);
   }));
@@ -88,11 +87,11 @@ async function openWorkspace() {
 }
 
 function expectReadOnlyRequests() {
-  expect(requests.some(path => /transactions|missing-journal|users|export|oauth|api-tokens/.test(path))).toBe(false);
+  expect(requests.some(path => /transactions|missing-journal|users|export|oauth|api-tokens|average-loss/.test(path))).toBe(false);
   expect(requests.every(path => path.startsWith('GET '))).toBe(true);
 }
 
-it('六頁導覽不含資金帳本，設定保留本機偏好，交易試算不開放上傳、儲存與刪除', async () => {
+it('六頁導覽不含資金帳本，設定保留本機偏好，投入試算不開放上傳、儲存與刪除', async () => {
   const nav = await openWorkspace();
   expect(nav.getAllByRole('button')).toHaveLength(6);
   expect(nav.queryByRole('button', { name: 'Funding' })).toBeNull();
@@ -101,11 +100,11 @@ it('六頁導覽不含資金帳本，設定保留本機偏好，交易試算不�
   fireEvent.click(await main.findByRole('switch', { name: 'Show cents' }));
   expect(useUiStore.getState().showCents).toBe(true);
   expect(main.queryByRole('button', { name: /profile|account|export|AI connection/i })).toBeNull();
-  fireEvent.click(nav.getByRole('button', { name: 'Trade Log' }));
+  fireEvent.click(nav.getByRole('button', { name: 'Purchases' }));
   await act(() => vi.dynamicImportSettled());
-  fireEvent.click(await main.findByRole('button', { name: 'Trade simulator' }));
+  fireEvent.click(await main.findByRole('button', { name: 'Investment calculator' }));
   await act(() => vi.dynamicImportSettled());
-  const dialog = within(await screen.findByRole('dialog', { name: 'Trade simulator' }));
+  const dialog = within(await screen.findByRole('dialog', { name: 'Investment calculator' }));
   expect(dialog.queryByRole('button', { name: /Save|Delete/ })).toBeNull();
   expect(document.querySelector('input[type=file]')).toBeNull();
   fireEvent.click(dialog.getByRole('button', { name: 'Close' }));
@@ -120,7 +119,7 @@ it('筆記不開放上傳或貼圖，總覽無淨現金流選項與交易流水�
   expect(document.querySelector('input[type=file]')).toBeNull();
   fireEvent.paste(editor, { clipboardData: { files: [new File(['test'], 'test.png', { type: 'image/png' })] } });
   expect(await screen.findByText('Images are unavailable in this demo.')).toBeTruthy();
-  fireEvent.click(nav.getByRole('button', { name: 'Dashboard' }));
+  fireEvent.click(nav.getByRole('button', { name: 'Overview' }));
   await act(() => vi.dynamicImportSettled());
   fireEvent.click(await screen.findByRole('button', { name: 'Customize' }));
   expect(screen.queryByText('Net Cashflow')).toBeNull();

@@ -13,7 +13,7 @@ export interface TradeFormInput {
   /** 交易日期（ISO <c>yyyy-MM-dd</c>）。 */
   date: string;
   tags: string[];
-  /** 明確帶入的淨損益（期貨等有合約乘數的商品；未帶入時以價差計算）。 */
+  /** 明確帶入的淨損益（有乘數的商品；未帶入時以價差計算）。 */
   pnl?: number;
   pnlSource?: Trade['pnlSource'];
   recalculatePnl?: boolean;
@@ -336,7 +336,7 @@ export function prefillAccountId(activeAccountIds: string[]): string {
   return activeAccountIds.length === 1 ? activeAccountIds[0] : '';
 }
 
-/** 由表單輸入建立一筆新的 Trade（mock 模式用；symbol 對得到 instruments 規格時自動算期貨損益）。 */
+/** 由表單輸入建立一筆新的 Trade（mock 模式用；symbol 對得到 instruments 規格時自動算含乘數的損益）。 */
 export function buildMockTrade(accountId: string, input: TradeFormInput, id: string, existing?: Trade): Trade {
   const openedAt = input.openedAt ?? (input.replaceTimes ? undefined : existing?.openedAt ?? undefined);
   const closedAt = input.closedAt ?? (input.replaceTimes ? undefined : existing?.closedAt ?? undefined);
